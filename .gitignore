@@ -1,0 +1,30 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+makefun-keypair.json
+*.pem
+*.key
+.makefun/
+
+# Private AI session data and Make.fun bundles
+transcripts/
+*.session
+*.jsonl
+*.jsonl.gz
+*.sqlite
+*.sqlite3
+*.vscdb
+*-transcripts.tar.gz
+transcripts.tar.gz
+makefun-run.json
+
+# Dependencies and local generated data
+node_modules/
+input/
+kit/
+out/
+output/
+coverage/
+*.log
+*.tmp

@@ -1,0 +1,2454 @@
+{
+  "schema": "tokenscope/protocol-research/v1",
+  "verification_date": "2026-12-01",
+  "snapshot_as_of": "2026-11-14",
+  "scope_note": "First-party URLs are discovery and verification references only. Checks after snapshot date do not feed Model B, ranks, ranges or implied values.",
+  "protocols": {
+    "armitage-by-wintermute": {
+      "verification_status": "verified",
+      "identity_status": "first_party_product_docs",
+      "evidence_quality": "A",
+      "product": "Wintermute Armitage risk-curated vaults",
+      "activity": "inspect the available Armitage strategies and eligibility; only consider a supported vault after its assets and risk parameters are understood",
+      "withdrawal": "follow each strategy's own redemption and unbonding terms",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot token fields null; no current protocol-token conclusion",
+      "risks": [
+        "strategy_and_curator_risk",
+        "smart_contract_risk",
+        "underlying_asset_risk"
+      ],
+      "sources": [
+        "https://armitage.wintermute.com/docs",
+        "https://armitage.wintermute.com/terms-of-use"
+      ],
+      "limitations": [
+        "The docs do not promise a token, rewards or airdrop."
+      ]
+    },
+    "axis": {
+      "verification_status": "partial",
+      "identity_status": "official_product_material",
+      "evidence_quality": "B",
+      "product": "Axis basis-trading strategy",
+      "activity": "read the official light paper and inspect funding, basis, venue and liquidation exposures; do not use leverage until liquidation paths are understood",
+      "withdrawal": "confirm strategy-specific exit and settlement terms in the live official interface",
+      "farm_plan_status": "research_only_until_live_terms_checked",
+      "token_status": "snapshot token fields null; no current protocol-token conclusion",
+      "risks": [
+        "basis_and_funding_risk",
+        "leverage_and_liquidation_risk",
+        "custody_or_venue_risk"
+      ],
+      "sources": [
+        "https://axisdefi.com/docs/Axis_DeFi_Light_Paper.pdf"
+      ],
+      "limitations": [
+        "The cited light paper is not a live fee or withdrawal schedule."
+      ]
+    },
+    "b14g": {
+      "verification_status": "partial",
+      "identity_status": "first_party_docs_available; current deployment status requires recheck",
+      "evidence_quality": "B",
+      "product": "b14g restaking and validator strategy",
+      "activity": "research supported assets, operator selection, slashing exposure and current contract status before considering any restaking",
+      "withdrawal": "confirm any unbonding, queue and slashing-window terms from current first-party documentation",
+      "farm_plan_status": "research_only_status_recheck_required",
+      "token_status": "snapshot token fields null; status unresolved",
+      "risks": [
+        "restaking_slashing_risk",
+        "smart_contract_risk",
+        "current_contract_status_not_reconfirmed"
+      ],
+      "sources": [
+        "https://docs.b14g.xyz"
+      ],
+      "limitations": [
+        "No post-snapshot operational incident is used here as a valuation input; current contract status is not represented as cleared."
+      ]
+    },
+    "bittensor-dtao": {
+      "verification_status": "verified",
+      "identity_status": "first_party_network_docs",
+      "evidence_quality": "A",
+      "product": "Bittensor dynamic TAO subnet-token system",
+      "activity": "research subnet mechanics and emissions before participating; dTAO subnet assets are themselves tokens, so this is not a clean pre-token farm candidate",
+      "withdrawal": "subnet-token liquidity and unstaking behavior depend on the subnet and current network rules",
+      "farm_plan_status": "research_only_token_status_conflict",
+      "token_status": "dTAO documentation describes existing subnet tokens; watchlist inclusion is mandatory and snapshot fields remain null",
+      "risks": [
+        "token_status_conflict",
+        "subnet_liquidity_and_emission_risk",
+        "protocol_and_network_risk"
+      ],
+      "sources": [
+        "https://www.bittensor.com/dtao-whitepaper"
+      ],
+      "limitations": [
+        "Mandatory watchlist inclusion overrides the candidate screen; this row must be visibly flagged in the later dashboard."
+      ]
+    },
+    "clearstar": {
+      "verification_status": "partial",
+      "identity_status": "official_homepage_identity_only",
+      "evidence_quality": "B",
+      "product": "Clearstar-branded vault and curation activity",
+      "activity": "use the homepage only to identify the product; verify exact supported vault, deployment, eligibility and curator role from first-party documentation before any action",
+      "withdrawal": "not verified; do not deposit before reading the exact vault's withdrawal terms",
+      "farm_plan_status": "research_only_docs_incomplete",
+      "token_status": "snapshot token fields null; no current token conclusion",
+      "risks": [
+        "vault_and_curator_risk",
+        "withdrawal_terms_unverified",
+        "asset_and_contract_risk"
+      ],
+      "sources": [
+        "https://clearstar.xyz"
+      ],
+      "limitations": [
+        "No complete official technical guide was confirmed."
+      ]
+    },
+    "curvance": {
+      "verification_status": "verified",
+      "identity_status": "first_party_transparency_and_terms",
+      "evidence_quality": "A",
+      "product": "Curvance lending markets and vaults",
+      "activity": "inspect the official market transparency panel and terms, compare collateral, borrow caps and liquidations, then consider a supply-only position if the asset and market are suitable",
+      "withdrawal": "check pool liquidity and market-specific supply withdrawal limits before supplying",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot token fields null; token status must be checked independently",
+      "risks": [
+        "collateral_and_liquidation_risk",
+        "smart_contract_risk",
+        "market_liquidity_risk"
+      ],
+      "sources": [
+        "https://app.curvance.com/transparency",
+        "https://www.curvance.com/terms-of-use"
+      ],
+      "limitations": [
+        "No rewards or token issuance claim is made."
+      ]
+    },
+    "doppler-finance": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "Doppler token-launch and liquidity tooling",
+      "activity": "research only: identify whether the page concerns a protocol launch, token auction or liquidity position; do not buy or provide liquidity to a launch solely to farm a possible token",
+      "withdrawal": "market-making and launch liquidity positions have pool-specific exit and price-impact conditions; verify them first",
+      "farm_plan_status": "research_only_token_status_conflict",
+      "token_status": "snapshot fields null; official docs describe token-related protocol functions, exact protocol-token status unresolved",
+      "risks": [
+        "token_status_conflict",
+        "launch_and_price_impact_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.doppler.finance"
+      ],
+      "limitations": [
+        "Token-related product functionality does not establish that Doppler itself has or lacks a token."
+      ]
+    },
+    "ember": {
+      "verification_status": "verified",
+      "identity_status": "first_party_product_docs",
+      "evidence_quality": "A",
+      "product": "Ember RWA and managed-asset products",
+      "activity": "check the official product's asset, eligibility and legal terms; use a read-only review first and do not treat a receipt token as a protocol token",
+      "withdrawal": "redemption depends on the underlying product and its documented liquidity terms",
+      "farm_plan_status": "research_only_eligibility_check",
+      "token_status": "snapshot token fields null; receipt-token products are distinct from a governance token",
+      "risks": [
+        "rwa_and_issuer_risk",
+        "eligibility_and_jurisdiction_risk",
+        "redemption_liquidity_risk"
+      ],
+      "sources": [
+        "https://learn.ember.so",
+        "https://ember.so"
+      ],
+      "limitations": [
+        "Public retail access and product-specific withdrawal terms require confirmation."
+      ]
+    },
+    "firelight": {
+      "verification_status": "verified",
+      "identity_status": "first_party_docs",
+      "evidence_quality": "A",
+      "product": "Firelight XRP staking and insurance-related phase",
+      "activity": "read the phase-specific technical participation guide and verify that the current phase accepts deposits; participation does not imply a reward or token",
+      "withdrawal": "check phase-specific unstake and claim conditions before entering",
+      "farm_plan_status": "research_only_phase_check",
+      "token_status": "snapshot token fields null; no issuance probability inferred",
+      "risks": [
+        "staking_and_slashing_risk",
+        "phase_and_claim_condition_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.firelight.finance"
+      ],
+      "limitations": [
+        "The documentation describes phased participation; availability and rewards can change."
+      ]
+    },
+    "galaxy-curation": {
+      "verification_status": "partial",
+      "identity_status": "official_product_page",
+      "evidence_quality": "B",
+      "product": "Galaxy-curated on-chain vaults",
+      "activity": "inspect the official curation page and identify a live vault, its underlying protocol, assets and access rules before deciding whether it is suitable",
+      "withdrawal": "follow the selected underlying vault's redemption rules; no universal Galaxy withdrawal term is assumed",
+      "farm_plan_status": "research_only_vault_specific_terms",
+      "token_status": "snapshot token fields null; no current token conclusion",
+      "risks": [
+        "curator_and_underlying_protocol_risk",
+        "vault_liquidity_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://curation.galaxy.com/"
+      ],
+      "limitations": [
+        "No vault is endorsed and no rewards are promised."
+      ]
+    },
+    "gami-labs": {
+      "verification_status": "partial",
+      "identity_status": "first_party_institutional_curator_site",
+      "evidence_quality": "B",
+      "product": "Gami Labs curated on-chain yield vaults for institutional allocators and partner platforms.",
+      "activity": "Research only: identify a currently public vault and its underlying protocol, access conditions, manager permissions and audit; no general retail farm route was confirmed.",
+      "withdrawal": "The exact underlying vault's liquidity, curator settings and host protocol determine withdrawal.",
+      "farm_plan_status": "research_only_public_access_and_vault_check",
+      "token_status": "Snapshot fields null; vault receipt assets are product shares and no native Gami token is assumed.",
+      "risks": [
+        "curator_and_strategy_risk",
+        "underlying_protocol_risk",
+        "public_access_and_fee_terms_unverified"
+      ],
+      "sources": [
+        "https://gamilabs.io/about",
+        "https://gamilabs.io/"
+      ],
+      "limitations": [
+        "Official identity and curation model are documented; a product-specific public deposit/withdraw guide was not confirmed."
+      ]
+    },
+    "gauntlet": {
+      "verification_status": "partial",
+      "identity_status": "official_vault_and_risk_services",
+      "evidence_quality": "B",
+      "product": "Gauntlet risk-curated vault strategies",
+      "activity": "research the specific vault and its underlying market; review collateral, exposure limits and liquidation parameters rather than depositing based on the curator name alone",
+      "withdrawal": "use the underlying protocol's liquidity and withdrawal controls",
+      "farm_plan_status": "research_only_vault_specific_terms",
+      "token_status": "snapshot token fields null; no current token conclusion",
+      "risks": [
+        "curator_and_market_risk",
+        "smart_contract_risk",
+        "withdrawal_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.gauntlet.xyz/defi"
+      ],
+      "limitations": [
+        "The cited public page does not establish retail access to every strategy."
+      ]
+    },
+    "hive-protocol": {
+      "verification_status": "partial",
+      "identity_status": "official_homepage_identity_only",
+      "evidence_quality": "B",
+      "product": "Hive / B² ecosystem product indicated by the snapshot entry",
+      "activity": "verify that the official Hive site maps to this exact snapshot slug and identify a user-facing product before considering a wallet action",
+      "withdrawal": "not verified for the exact slug",
+      "farm_plan_status": "research_only_identity_check",
+      "token_status": "snapshot token fields null; status unresolved",
+      "risks": [
+        "identity_mapping_unverified",
+        "chain_and_contract_unverified",
+        "withdrawal_unverified"
+      ],
+      "sources": [
+        "https://hive.bsquared.network/"
+      ],
+      "limitations": [
+        "The source does not fully establish that the snapshot slug is an independent protocol."
+      ]
+    },
+    "hyperithm": {
+      "verification_status": "partial",
+      "identity_status": "official_institutional_site",
+      "evidence_quality": "B",
+      "product": "Hyperithm institutional digital-asset management",
+      "activity": "research-only: confirm whether any product is open to individual on-chain users; the official public material is institutional and does not verify a retail farm route",
+      "withdrawal": "not applicable until a public on-chain product and terms are established",
+      "farm_plan_status": "research_only_no_retail_route_verified",
+      "token_status": "snapshot token fields null; no current token conclusion",
+      "risks": [
+        "retail_access_unverified",
+        "custody_and_counterparty_risk",
+        "identity_scope"
+      ],
+      "sources": [
+        "https://www.hyperithm.com"
+      ],
+      "limitations": [
+        "No retail farm instruction is inferred from an institutional services page."
+      ]
+    },
+    "infinifi": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "infiniFi iUSD / siUSD yield and locking products",
+      "activity": "compare liquid and locked products, queue status and governance controls in the official docs; select no lock period until exit terms are understood",
+      "withdrawal": "follow the documented queue or unlock path for the selected product; time to exit can depend on product liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; token status checked separately and not used in valuation",
+      "risks": [
+        "queue_and_duration_risk",
+        "strategy_and_smart_contract_risk",
+        "underlying_asset_risk"
+      ],
+      "sources": [
+        "https://docs.infinifi.xyz"
+      ],
+      "limitations": [
+        "Do not treat a product receipt asset as evidence of a protocol token."
+      ]
+    },
+    "k3-capital": {
+      "verification_status": "partial",
+      "identity_status": "first_party_document_repository",
+      "evidence_quality": "B",
+      "product": "K3 Capital vault documentation",
+      "activity": "review the official vault specifications and identify which products are actually deployed, eligible and open before considering any use",
+      "withdrawal": "confirm strategy-specific withdrawal conditions from the current vault documents",
+      "farm_plan_status": "research_only_deployment_check",
+      "token_status": "snapshot token fields null; no current token conclusion",
+      "risks": [
+        "vault_strategy_risk",
+        "deployment_status_unverified",
+        "withdrawal_terms"
+      ],
+      "sources": [
+        "https://github.com/K3-Capital/k3-vault-docs"
+      ],
+      "limitations": [
+        "Repository presence alone does not establish a live deployment or retail eligibility."
+      ]
+    },
+    "keyrock": {
+      "verification_status": "partial",
+      "identity_status": "official_institutional_services",
+      "evidence_quality": "B",
+      "product": "Keyrock institutional market-making and liquidity services",
+      "activity": "research-only: the official service page describes institutional market making, not a permissionless user farm; confirm any distinct public protocol before action",
+      "withdrawal": "not applicable until an open on-chain user product is identified",
+      "farm_plan_status": "research_only_no_retail_route_verified",
+      "token_status": "snapshot token fields null; no current token conclusion",
+      "risks": [
+        "not_a_verified_retail_protocol",
+        "counterparty_and_market_risk"
+      ],
+      "sources": [
+        "https://keyrock.com/service/market-making/"
+      ],
+      "limitations": [
+        "No public deposit route was verified."
+      ]
+    },
+    "lagoon": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "Lagoon asynchronous ERC-7540 vault infrastructure",
+      "activity": "inspect the exact vault's terms, manager, asset and request/claim lifecycle; only use a vault after reviewing its individual strategy and permissions",
+      "withdrawal": "asynchronous request and claim timing is vault-specific; check the queue and manager terms before deposit",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; share tokens are vault receipts, not proof of a protocol token",
+      "risks": [
+        "manager_and_strategy_risk",
+        "asynchronous_redemption_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.lagoon.finance"
+      ],
+      "limitations": [
+        "No universal fee or withdrawal time is assumed across vaults."
+      ]
+    },
+    "lightning-network": {
+      "verification_status": "verified",
+      "identity_status": "first_party_network_docs",
+      "evidence_quality": "A",
+      "product": "Bitcoin Lightning payment-channel network",
+      "activity": "research-only: this is payment-channel infrastructure, not a yield farm; learn channel liquidity, routing and channel-open mechanics without opening a funded channel",
+      "withdrawal": "channel close and settlement depend on the channel and Bitcoin confirmation rules",
+      "farm_plan_status": "research_only_not_a_yield_farm",
+      "token_status": "network has no protocol token field in snapshot; no token launch claim",
+      "risks": [
+        "channel_liquidity_and_routing_risk",
+        "bitcoin_fee_and_confirmation_risk",
+        "custody_if_using_a_hosted_wallet"
+      ],
+      "sources": [
+        "https://lightning.network/"
+      ],
+      "limitations": [
+        "Mandatory watchlist inclusion does not turn a payments network into a yield opportunity."
+      ]
+    },
+    "lofty": {
+      "verification_status": "partial",
+      "identity_status": "official_product_site",
+      "evidence_quality": "B",
+      "product": "Lofty fractional real-estate products",
+      "activity": "check property-level disclosures, eligibility, investor jurisdiction and redemption/resale rules; this is an investment product, not a token-farm task",
+      "withdrawal": "property-token resale/liquidity follows the product's disclosed marketplace terms",
+      "farm_plan_status": "research_only_eligibility_and_asset_review",
+      "token_status": "snapshot fields null; property asset tokens are distinct from protocol-token status",
+      "risks": [
+        "real_estate_and_issuer_risk",
+        "jurisdiction_and_eligibility_risk",
+        "secondary_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.lofty.ai/"
+      ],
+      "limitations": [
+        "No property purchase or expected yield is recommended."
+      ]
+    },
+    "mezo-earn": {
+      "verification_status": "verified",
+      "identity_status": "first_party_product_docs",
+      "evidence_quality": "A",
+      "product": "Mezo Earn lock, vote and earn flows",
+      "activity": "review the official Earn overview and voting/lock guide; separate the MEZO ecosystem token from any hypothetical new token valuation",
+      "withdrawal": "check lock duration and vote/unstake rules before entering; do not assume instant exit",
+      "farm_plan_status": "research_only_existing_token_conflict",
+      "token_status": "MEZO ecosystem token is documented; snapshot metadata fields null; mandatory watchlist row flagged",
+      "risks": [
+        "existing_token_conflict",
+        "lock_and_governance_risk",
+        "smart_contract_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://mezo.org/docs/users/mezo-earn/overview",
+        "https://mezo.org/blog/getting-started-with-mezo-how-to-lock-vote-and-earn/"
+      ],
+      "limitations": [
+        "No reward, airdrop or new protocol token is promised."
+      ]
+    },
+    "noble": {
+      "verification_status": "verified",
+      "identity_status": "first_party_chain_docs",
+      "evidence_quality": "A",
+      "product": "Noble chain and native stablecoin infrastructure",
+      "activity": "research-only: verify whether the exact Noble product offers a permissionless user activity; chain infrastructure alone is not a farm route",
+      "withdrawal": "depends on the specific asset issuer and transfer path; no generic withdrawal claim",
+      "farm_plan_status": "research_only_product_check",
+      "token_status": "snapshot fields null; chain and stablecoin assets are not treated as a protocol token",
+      "risks": [
+        "issuer_and_asset_risk",
+        "bridge_and_chain_risk",
+        "no_farm_route_verified"
+      ],
+      "sources": [
+        "https://docs.noble.xyz"
+      ],
+      "limitations": [
+        "No airdrop or incentive route is asserted."
+      ]
+    },
+    "nonce-capital": {
+      "verification_status": "unverified",
+      "identity_status": "snapshot_identity_only_first_party_docs_not_located",
+      "evidence_quality": "C",
+      "product": "Snapshot category Risk Curators; exact first-party product documentation was not confirmed.",
+      "activity": "Research only: identify a first-party Nonce Capital domain and verify the specific third-party vaults it curates; do not treat a partner vault as a Nonce deposit product.",
+      "withdrawal": "Not applicable until an underlying vault is identified; follow that vault's own redemption terms.",
+      "farm_plan_status": "research_only_first_party_identity_unconfirmed",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "identity_and_product_mapping_unverified",
+        "underlying_vault_and_liquidity_risk"
+      ],
+      "sources": [],
+      "limitations": [
+        "Nonce Capital is mandatory on the watchlist. No first-party source URL was confirmed, so no transaction route is proposed."
+      ]
+    },
+    "onre": {
+      "verification_status": "verified",
+      "identity_status": "first_party_reinsurance_yield_docs",
+      "evidence_quality": "A",
+      "product": "OnRe open-access ONyc product and separate institutional segregated accounts.",
+      "activity": "Read the capital-provider path and current jurisdiction restrictions; distinguish open-access minting from institutional KYC/KYB access. Points or rewards are not a token promise.",
+      "withdrawal": "ONyc redemption follows current NAV, liquidity and fee terms; institutional accounts have separate eligibility and redemption rules.",
+      "farm_plan_status": "research_only_eligibility_and_redemption_review",
+      "token_status": "Snapshot fields null; ONyc is a product asset, not proof of a separate OnRe governance token.",
+      "risks": [
+        "reinsurance_and_issuer_risk",
+        "jurisdiction_and_eligibility_risk",
+        "product_asset_liquidity_and_redemption_fee_risk"
+      ],
+      "sources": [
+        "https://docs.onre.finance/for-capital-providers/introduction",
+        "https://docs.onre.finance/technical-resources/token-configuration-and-reference",
+        "https://docs.onre.finance/legal"
+      ],
+      "limitations": [
+        "Post-snapshot product-token facts are verification context only and do not enter valuation."
+      ]
+    },
+    "opentrade": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "OpenTrade institutional tokenized-credit vaults",
+      "activity": "research-only: confirm accredited/institutional eligibility and asset terms; do not infer a retail deposit route from the protocol docs",
+      "withdrawal": "fund-specific redemption and liquidity conditions apply",
+      "farm_plan_status": "research_only_institutional_access",
+      "token_status": "snapshot fields null; tokenized fund shares are product assets, not proof of a protocol token",
+      "risks": [
+        "credit_and_issuer_risk",
+        "eligibility_and_jurisdiction_risk",
+        "redemption_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.opentrade.io"
+      ],
+      "limitations": [
+        "Public documentation does not establish that every product is open to retail users."
+      ]
+    },
+    "plume-vaults": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_docs",
+      "evidence_quality": "A",
+      "product": "Plume ecosystem vaults for tokenized real-world assets",
+      "activity": "compare live vault assets, issuer/manager, eligibility and underlying chain contracts in the official guide before considering a vault",
+      "withdrawal": "redemption and transferability are vault- and underlying-asset-specific",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; tokenized RWA shares are not equivalent to a protocol governance token",
+      "risks": [
+        "issuer_and_underlying_asset_risk",
+        "eligibility_risk",
+        "redemption_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.plume.org/vaults",
+        "https://app.plume.org/how-it-works"
+      ],
+      "limitations": [
+        "No rewards or airdrops are assumed."
+      ]
+    },
+    "r25": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_infrastructure_docs",
+      "evidence_quality": "A",
+      "product": "R25 multi-chain vault infrastructure for real-world credit, treasury and digital-asset strategies.",
+      "activity": "Inspect the exact vault, issuer, underlying assets, supported chain, access terms and audit before any participation; do not assume all vaults are permissionless.",
+      "withdrawal": "Follow the selected vault's settlement, liquidity and issuer/fund redemption conditions.",
+      "farm_plan_status": "research_only_vault_and_issuer_diligence",
+      "token_status": "Snapshot fields null; rcUSD-family assets are product tokens and do not establish a separate R25 token.",
+      "risks": [
+        "issuer_and_underlying_asset_risk",
+        "vault_strategy_and_contract_risk",
+        "redemption_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.r25.xyz/",
+        "https://docs.r25.xyz"
+      ],
+      "limitations": [
+        "The official site describes vault infrastructure; exact product availability and eligibility vary by vault."
+      ]
+    },
+    "reti-pooling": {
+      "verification_status": "verified",
+      "identity_status": "first_party_algorand_and_txnlab_docs",
+      "evidence_quality": "A",
+      "product": "Reti decentralized ALGO staking pools and validator participation on Algorand.",
+      "activity": "Compare validators' current entry minimum, commission and xGov settings; inspect pool rules before considering ALGO delegation.",
+      "withdrawal": "Review the pool's on-chain withdrawal and consensus participation rules; reward and release timing depend on pool configuration.",
+      "farm_plan_status": "plan_from_first_party_pool_docs",
+      "token_status": "Snapshot fields null; ALGO is the network asset, not a Reti protocol token.",
+      "risks": [
+        "validator_and_network_participation_risk",
+        "pool_operator_and_commission_risk",
+        "ALGO_price_risk"
+      ],
+      "sources": [
+        "https://txnlab.gitbook.io/reti-open-pooling/core-concepts/rewards",
+        "https://reti.nodely.io/",
+        "https://docs.xgov.algorand.co/specs/xgov-relation-types"
+      ],
+      "limitations": [
+        "No Reti token, airdrop or supplemental reward is inferred."
+      ]
+    },
+    "rockawayx": {
+      "verification_status": "partial",
+      "identity_status": "official_institutional_site",
+      "evidence_quality": "B",
+      "product": "RockawayX digital-asset investment and infrastructure services",
+      "activity": "research-only: confirm whether this exact listing has a permissionless user-facing protocol; the official company page alone does not establish one",
+      "withdrawal": "not applicable until a public on-chain product is verified",
+      "farm_plan_status": "research_only_no_retail_route_verified",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "identity_scope",
+        "retail_access_unverified",
+        "counterparty_risk"
+      ],
+      "sources": [
+        "https://rockawayx.com/"
+      ],
+      "limitations": [
+        "The official page describes a company; it is not a user farm guide."
+      ]
+    },
+    "saturn": {
+      "verification_status": "partial",
+      "identity_status": "first_party_docs_identity_requires_slug_match",
+      "evidence_quality": "B",
+      "product": "Saturn BTC trading and stablecoin-related product indicated by the snapshot",
+      "activity": "verify that the SaturnBTC documentation maps to this snapshot slug; inspect the exact product and custody/bridge route before any use",
+      "withdrawal": "confirm the asset-specific redemption and bridge path; do not assume a wrapped asset is redeemable at par",
+      "farm_plan_status": "research_only_identity_and_asset_check",
+      "token_status": "snapshot fields null; token status unresolved",
+      "risks": [
+        "identity_mapping",
+        "wrapper_and_peg_risk",
+        "bridge_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.saturnbtc.io"
+      ],
+      "limitations": [
+        "The snapshot category 'Stablecoin Wrapper' is a risk signal, not proof of the official product's exact structure."
+      ]
+    },
+    "steakhouse-financial": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_docs",
+      "evidence_quality": "A",
+      "product": "Steakhouse-curated lending and RWA vaults",
+      "activity": "compare the exact vault's curator, underlying lending market, assets and permissions in the official docs; choose no vault by brand alone",
+      "withdrawal": "follow the underlying vault and lending market's own redemption, liquidity and queue terms",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot token fields null; no current protocol-token conclusion",
+      "risks": [
+        "curator_and_strategy_risk",
+        "underlying_market_and_liquidity_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://www.steakhouse.financial/docs",
+        "https://www.steakhouse.financial/about"
+      ],
+      "limitations": [
+        "Vault share assets are not treated as a protocol token."
+      ]
+    },
+    "symbiotic": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "Symbiotic restaking collateral and operator markets",
+      "activity": "inspect collateral eligibility, operator exposure, slashing and withdrawal delay; only consider restaking assets after modeling the complete exit window",
+      "withdrawal": "withdrawal is subject to the documented network/epoch and vault-specific delay",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; receipt/collateral assets are not evidence of a protocol token",
+      "risks": [
+        "restaking_and_slashing_risk",
+        "withdrawal_delay_risk",
+        "smart_contract_and_operator_risk"
+      ],
+      "sources": [
+        "https://docs.symbiotic.fi/get-started/what/overview"
+      ],
+      "limitations": [
+        "No points or reward programme is inferred."
+      ]
+    },
+    "tori-finance": {
+      "verification_status": "partial",
+      "identity_status": "official_homepage_identity_only",
+      "evidence_quality": "B",
+      "product": "Tori basis-trading product indicated by the snapshot",
+      "activity": "use the official site to verify the current market, funding mechanics and user eligibility; do not open a leveraged basis position without understanding liquidation and venue risk",
+      "withdrawal": "confirm strategy-specific unwind, settlement and withdrawal terms in current first-party materials",
+      "farm_plan_status": "research_only_live_terms_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "basis_and_funding_risk",
+        "leverage_and_liquidation_risk",
+        "withdrawal_terms_unverified"
+      ],
+      "sources": [
+        "https://tori.finance"
+      ],
+      "limitations": [
+        "The homepage is not a complete fee or risk specification."
+      ]
+    },
+    "tulipa-capital": {
+      "verification_status": "partial",
+      "identity_status": "official_homepage_identity_only",
+      "evidence_quality": "B",
+      "product": "Tulipa Capital digital-asset strategy services",
+      "activity": "verify which strategy is live and whether individual users can participate; inspect underlying venues and risk controls before any action",
+      "withdrawal": "not verified for a specific public product",
+      "farm_plan_status": "research_only_product_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "strategy_and_counterparty_risk",
+        "retail_access_unverified",
+        "withdrawal_terms_unverified"
+      ],
+      "sources": [
+        "https://www.tulipa.capital/"
+      ],
+      "limitations": [
+        "No public deposit instruction was confirmed."
+      ]
+    },
+    "tydro": {
+      "verification_status": "verified",
+      "identity_status": "first_party_lending_docs",
+      "evidence_quality": "A",
+      "product": "Tydro lending markets",
+      "activity": "select an official market only after reviewing collateral factors, borrow limits, liquidation thresholds and available supply liquidity; a supply-only review is lower complexity than borrowing",
+      "withdrawal": "check market utilization and available liquidity before supplying; withdrawal is not guaranteed to be instant",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current protocol-token conclusion",
+      "risks": [
+        "lending_and_liquidation_risk",
+        "market_utilization_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.tydro.com"
+      ],
+      "limitations": [
+        "No incentive or token reward is promised."
+      ]
+    },
+    "upshift": {
+      "verification_status": "verified",
+      "identity_status": "first_party_curator_docs",
+      "evidence_quality": "A",
+      "product": "Upshift-curated strategy vaults",
+      "activity": "inspect the curator, strategy, underlying protocols and current vault state using the official docs; choose a specific vault only after checking asset and risk parameters",
+      "withdrawal": "the vault's own strategy and underlying protocol determine exit liquidity and redemption delay",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current protocol-token conclusion",
+      "risks": [
+        "curator_and_strategy_risk",
+        "underlying_protocol_risk",
+        "withdrawal_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.upshift.finance/curators/overview"
+      ],
+      "limitations": [
+        "Vault availability, fees and withdrawal conditions vary by vault."
+      ]
+    },
+    "usdd": {
+      "verification_status": "verified",
+      "identity_status": "first_party_stablecoin_docs",
+      "evidence_quality": "A",
+      "product": "USDD stablecoin mint, collateral and savings products",
+      "activity": "read the official mint/redeem and collateral rules; distinguish the USDD stablecoin from any hypothetical governance token and do not assume a peg is guaranteed",
+      "withdrawal": "redemption depends on the documented collateral, liquidity and supported network route",
+      "farm_plan_status": "research_only_existing_asset_and_peg_risk",
+      "token_status": "USDD is an existing stablecoin asset; snapshot token metadata fields null do not mean no tokenized asset",
+      "risks": [
+        "stablecoin_peg_and_collateral_risk",
+        "bridge_and_liquidity_risk",
+        "existing_asset_conflict"
+      ],
+      "sources": [
+        "https://docs.usdd.io/user-guide/getting-started"
+      ],
+      "limitations": [
+        "No yield or protocol-token launch is assumed."
+      ]
+    },
+    "valos": {
+      "verification_status": "partial",
+      "identity_status": "official_asset_manager_identity_product_access_unresolved",
+      "evidence_quality": "B",
+      "product": "Valos digital-asset investment management; snapshot maps it to Monad RWA/private-credit activity.",
+      "activity": "Research only: match the Monad deployment, issuer, vUSD product and investor eligibility to first-party materials; do not deposit through a third-party listing.",
+      "withdrawal": "Retail redemption terms were not verified; obtain the issuer's schedule, KYC terms and liquidity conditions first.",
+      "farm_plan_status": "research_only_institutional_access_unverified",
+      "token_status": "Snapshot fields null; product shares must not be conflated with a Valos protocol token.",
+      "risks": [
+        "private_credit_and_counterparty_risk",
+        "permissioned_access_and_redemption_risk",
+        "exact_snapshot_product_mapping_partial"
+      ],
+      "sources": [
+        "https://valos.io/",
+        "https://valos.io/legal/disclaimer"
+      ],
+      "limitations": [
+        "The official site establishes Valos as an asset manager but does not publish a complete public participation guide."
+      ]
+    },
+    "veda": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_infrastructure_docs",
+      "evidence_quality": "A",
+      "product": "Veda vault infrastructure and curator-managed vault products",
+      "activity": "identify a specific Veda vault, its curator, underlying strategy and asset; check roles and contract permissions from the official docs before interacting",
+      "withdrawal": "the vault implementation and underlying strategy define withdrawal timing and liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; vault share tokens are not evidence of a Veda protocol token",
+      "risks": [
+        "vault_manager_and_strategy_risk",
+        "smart_contract_and_role_risk",
+        "underlying_asset_risk"
+      ],
+      "sources": [
+        "https://docs.veda.tech"
+      ],
+      "limitations": [
+        "No reward programme or airdrop is inferred."
+      ]
+    },
+    "yuzu-money": {
+      "verification_status": "verified",
+      "identity_status": "first_party_app_docs",
+      "evidence_quality": "A",
+      "product": "Yuzu Money yield products",
+      "activity": "use the official app docs to identify the supported product, underlying protocol and asset; review the yield source and current liquidity before any future deposit",
+      "withdrawal": "confirm product-specific redemption and bridge conditions in the app docs",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current protocol-token conclusion",
+      "risks": [
+        "yield_strategy_risk",
+        "underlying_protocol_risk",
+        "liquidity_and_bridge_risk"
+      ],
+      "sources": [
+        "https://app.yuzu.money/docs"
+      ],
+      "limitations": [
+        "No fixed yield, airdrop or profit is promised."
+      ]
+    },
+    "anemoy-capital": {
+      "verification_status": "verified",
+      "identity_status": "first_party_asset_manager_site",
+      "evidence_quality": "A",
+      "product": "Anemoy tokenized institutional funds powered by Centrifuge",
+      "activity": "research-only: confirm investor eligibility, fund docs, subscriptions and issuer/administrator; fund-share tokens are not a permissionless launch-farming action",
+      "withdrawal": "fund-specific redemption, transfer and eligibility terms apply",
+      "farm_plan_status": "research_only_institutional_eligibility",
+      "token_status": "snapshot fields null; tokenized fund shares are distinct from a protocol token",
+      "risks": [
+        "fund_and_issuer_risk",
+        "eligibility_and_jurisdiction_risk",
+        "redemption_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.anemoy.io/"
+      ],
+      "limitations": [
+        "The public page establishes product identity, not retail eligibility or redemption terms."
+      ]
+    },
+    "arrakis-modular": {
+      "verification_status": "verified",
+      "identity_status": "first_party_liquidity_vault_docs",
+      "evidence_quality": "A",
+      "product": "Arrakis Modular automated liquidity vaults",
+      "activity": "choose a public vault only after checking pool, fee tier, price range, rebalance authority and underlying token risk; avoid private vaults without permission",
+      "withdrawal": "LP withdrawal returns assets at current pool composition and can realize impermanent loss; check the vault's access and exit rules",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; LP shares are not proof of an Arrakis token",
+      "risks": [
+        "impermanent_loss_and_range_risk",
+        "manager_permission_risk",
+        "smart_contract_and_asset_risk"
+      ],
+      "sources": [
+        "https://docs.arrakis.finance/text/arrakisModular/overview.html",
+        "https://docs.arrakis.finance/text/modules/hotAmm/publicVaults.html"
+      ],
+      "limitations": [
+        "No liquidity position is recommended without independent pool and fee analysis."
+      ]
+    },
+    "hylo-protocol": {
+      "verification_status": "verified",
+      "identity_status": "first_party_product_and_audit",
+      "evidence_quality": "A",
+      "product": "Hylo dual-token stablecoin and collateral system",
+      "activity": "read the official product and audit materials, understand the two-token collateral mechanism and liquidation/depeg paths before considering any collateral action",
+      "withdrawal": "redemption depends on collateral health, system liquidity and product-specific terms",
+      "farm_plan_status": "research_only_mechanism_check",
+      "token_status": "snapshot fields null; product assets do not prove a protocol token is absent",
+      "risks": [
+        "stablecoin_and_depeg_risk",
+        "collateral_and_liquidation_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://hylo.so",
+        "https://hylo-audits.s3.us-east-2.amazonaws.com/Accretion-Hylo-Dec2025.pdf"
+      ],
+      "limitations": [
+        "Audit material is not a guarantee of security or a token reward."
+      ]
+    },
+    "current": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_site",
+      "evidence_quality": "B",
+      "product": "Current isolated lending markets and Multiply strategy on Sui",
+      "activity": "inspect the Sui market's collateral, utilization and flash-loan looping mechanics; prefer reading the isolated market first and avoid leverage unless liquidation and unwind costs are understood",
+      "withdrawal": "supply withdrawals depend on available market liquidity; unwind Multiply positions before collateral withdrawal",
+      "farm_plan_status": "research_only_risk_review",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "isolated_market_and_liquidation_risk",
+        "leverage_and_flash_loan_risk",
+        "Sui_network_risk"
+      ],
+      "sources": [
+        "https://www.current.finance/"
+      ],
+      "limitations": [
+        "The official home page identifies the product; a complete public risk/withdrawal guide was not confirmed."
+      ]
+    },
+    "zoo-finance": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "Zoo Finance future-asset/right-claim vaults",
+      "activity": "research only: inspect the specific claim, maturity, counterparty, settlement and transfer terms; do not treat a right-claim share as cash or a guaranteed payout",
+      "withdrawal": "claim and settlement are asset/maturity-specific; liquidity may be absent before settlement",
+      "farm_plan_status": "research_only_claim_asset_risk",
+      "token_status": "snapshot fields null; tokenized claim products do not settle protocol-token status",
+      "risks": [
+        "claim_and_counterparty_risk",
+        "maturity_and_settlement_risk",
+        "secondary_liquidity_risk"
+      ],
+      "sources": [
+        "https://doc.zoofi.io/"
+      ],
+      "limitations": [
+        "Official documentation states that claims do not guarantee payment to buyers."
+      ]
+    },
+    "estate-protocol": {
+      "verification_status": "verified",
+      "identity_status": "first_party_property_token_docs",
+      "evidence_quality": "A",
+      "product": "Estate Protocol fractional property tokens",
+      "activity": "research-only: read KYC, jurisdiction, property and transfer restrictions; confirm investor eligibility before considering a property token",
+      "withdrawal": "property-token exit depends on the disclosed transfer/resale route and underlying property liquidity",
+      "farm_plan_status": "research_only_eligibility_and_asset_review",
+      "token_status": "snapshot fields null; property tokens are product assets, not protocol-token status",
+      "risks": [
+        "property_and_issuer_risk",
+        "KYC_and_jurisdiction_risk",
+        "secondary_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.estateprotocol.com/",
+        "https://docs.estateprotocol.com/whitepaper/how-to-get-started/how-to-buy-a-property-token-on-estate-protocol"
+      ],
+      "limitations": [
+        "No property purchase, return or airdrop is recommended."
+      ]
+    },
+    "y10k-capital": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_and_risk_docs",
+      "evidence_quality": "A",
+      "product": "Y10K USDC strategy vault",
+      "activity": "check whitelist and jurisdiction, read the vault risk and redemption terms, then decide whether the lock/liquidity profile suits you; do not rely on a displayed yield",
+      "withdrawal": "the official material describes typical T+3 redemption and warns stressed exits may extend to 90 days or longer",
+      "farm_plan_status": "research_only_whitelist_and_lock_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "strategy_and_counterparty_risk",
+        "redemption_extension_risk",
+        "eligibility_and_jurisdiction_risk"
+      ],
+      "sources": [
+        "https://www.y10k.capital/"
+      ],
+      "limitations": [
+        "The published timing is a target/description, not guaranteed liquidity."
+      ]
+    },
+    "makina": {
+      "verification_status": "verified",
+      "identity_status": "first_party_architecture_docs",
+      "evidence_quality": "A",
+      "product": "Makina automated machine/deposit vaults",
+      "activity": "select only a live machine whose strategy, deposit caps, oracle and withdrawal terms are documented; use the official deposit and withdraw path without assuming a reward programme",
+      "withdrawal": "follow the machine's withdrawal flow and liquidity constraints; confirm any cooldown before deposit",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current protocol-token conclusion",
+      "risks": [
+        "strategy_and_oracle_risk",
+        "smart_contract_risk",
+        "withdrawal_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.makina.finance/concepts/architecture/overview"
+      ],
+      "limitations": [
+        "Machine-specific terms and asset eligibility must be checked at the time of use."
+      ]
+    },
+    "strato-cdp": {
+      "verification_status": "verified",
+      "identity_status": "first_party_user_guides",
+      "evidence_quality": "A",
+      "product": "STRATO USDST collateralized debt positions",
+      "activity": "review the supported collateral, minting fee and liquidation ratio; only open a conservative CDP after verifying oracle value and your ability to repay",
+      "withdrawal": "repay debt before releasing collateral; bridge-out timing is documented as 1–3 business days",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; USDST is a product stablecoin, not proof of a protocol token",
+      "risks": [
+        "collateral_liquidation_risk",
+        "oracle_and_depeg_risk",
+        "bridge_delay_risk"
+      ],
+      "sources": [
+        "https://docs.strato.nexus/guides/mint-cdp/",
+        "https://docs.strato.nexus/guides/borrow/"
+      ],
+      "limitations": [
+        "Documented fee and bridge delay are network/product-specific and may change."
+      ]
+    },
+    "steer-protocol": {
+      "verification_status": "verified",
+      "identity_status": "first_party_pool_docs",
+      "evidence_quality": "A",
+      "product": "Steer smart pools and managed liquidity strategies",
+      "activity": "inspect a live pool's underlying DEX, range-management authority and token pair; provide liquidity only after checking impermanent-loss and fee assumptions",
+      "withdrawal": "withdraw from the specific pool and confirm how range position is converted back to assets",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no reward or token status inferred",
+      "risks": [
+        "impermanent_loss",
+        "manager_and_contract_permissions",
+        "pool_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.steer.finance/"
+      ],
+      "limitations": [
+        "Points or incentive mechanics are not included without a specific official active program."
+      ]
+    },
+    "d2-finance": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_architecture",
+      "evidence_quality": "A",
+      "product": "D2 Finance tactical strategy and funding vaults",
+      "activity": "read strategy allocation, funding and trade epochs; assess the trading/venue risks and request a strategy-specific quote before any position",
+      "withdrawal": "some strategy unwinds can take up to 72 hours or up to 30 days per official strategy terms",
+      "farm_plan_status": "research_only_long_unwind_review",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "active_strategy_and_market_risk",
+        "counterparty_and_venue_risk",
+        "long_unwind_delay"
+      ],
+      "sources": [
+        "https://gitbook.d2.finance/protocol/architecture"
+      ],
+      "limitations": [
+        "Exit timing varies by strategy and is not a guarantee."
+      ]
+    },
+    "neutral-trade": {
+      "verification_status": "verified",
+      "identity_status": "first_party_faq_and_docs",
+      "evidence_quality": "A",
+      "product": "Neutral Trade non-custodial Solana strategy vaults",
+      "activity": "compare vault strategy, underlying assets and terms; the official FAQ says there is no project token to buy or trade today, which is not a promise of a future token",
+      "withdrawal": "use the vault-specific withdrawal path and confirm liquidity before deposit",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "official FAQ states no project token currently available; snapshot fields also null; post-snapshot check does not change valuation",
+      "risks": [
+        "strategy_and_underlying_asset_risk",
+        "Solana_and_smart_contract_risk",
+        "vault_specific_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.neutral.trade/",
+        "https://www.neutral.trade/faq"
+      ],
+      "limitations": [
+        "No future token, airdrop or profit is promised."
+      ]
+    },
+    "lulo": {
+      "verification_status": "verified",
+      "identity_status": "first_party_product_docs",
+      "evidence_quality": "A",
+      "product": "Lulo Solana yield routing, Protected and Boost products",
+      "activity": "compare Protected and Boost lockup and source-protocol exposures; verify the routing destinations and current fee disclosure before choosing an asset",
+      "withdrawal": "Protected and Boost have different withdrawal/lockup conditions; check the selected product's current exit flow",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "underlying_lending_protocol_risk",
+        "lockup_and_withdrawal_risk",
+        "variable_yield_and_fee_risk"
+      ],
+      "sources": [
+        "https://www.lulo.fi/",
+        "https://www.lulo.fi/docs/integrated-protocols"
+      ],
+      "limitations": [
+        "Rates and integrations can change; no fixed return or token reward is assumed."
+      ]
+    },
+    "syntetika": {
+      "verification_status": "verified",
+      "identity_status": "first_party_faq",
+      "evidence_quality": "B",
+      "product": "Syntetika ERC-4626 tokenized-fund vaults",
+      "activity": "research-only: confirm the exact deployment is mainnet and live rather than demo/testnet; read the fund's subscription and redemption calendar before use",
+      "withdrawal": "vault redemption follows fund calendar and asset settlement; do not assume instant liquidity",
+      "farm_plan_status": "research_only_deployment_and_calendar_check",
+      "token_status": "snapshot fields null; fund shares are product assets",
+      "risks": [
+        "fund_and_issuer_risk",
+        "deployment_status_uncertain",
+        "redemption_calendar_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://syntetika.io/faq",
+        "https://stage.syntetika.io/"
+      ],
+      "limitations": [
+        "The available interface includes a stage/test route; live production status must be confirmed."
+      ]
+    },
+    "9summits": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_pages",
+      "evidence_quality": "A",
+      "product": "9Summits curated Lagoon vaults",
+      "activity": "open the specific 9Summits vault and review its underlying Lagoon strategy, management, assets and performance fee before considering a deposit",
+      "withdrawal": "withdraw through the underlying vault subject to its terms and liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; vault receipts are product assets",
+      "risks": [
+        "curator_and_underlying_strategy_risk",
+        "performance_fee_and_liquidity_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://9summits.io/",
+        "https://vaults.9summits.io/"
+      ],
+      "limitations": [
+        "Fees and products vary; confirm current disclosures at the vault."
+      ]
+    },
+    "rocksolid-network": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_docs",
+      "evidence_quality": "A",
+      "product": "RockSolid asynchronous ERC-7540 vaults",
+      "activity": "review manager, strategy, deposit cap and asynchronous request/claim lifecycle for the exact vault before deciding whether it is suitable",
+      "withdrawal": "withdrawal is asynchronous and depends on manager execution and available liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; vault receipt assets do not establish a protocol token",
+      "risks": [
+        "manager_and_strategy_risk",
+        "asynchronous_redemption_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.rocksolid.network/"
+      ],
+      "limitations": [
+        "No fixed withdrawal time is assumed."
+      ]
+    },
+    "templar-lending": {
+      "verification_status": "verified",
+      "identity_status": "first_party_testnet_docs",
+      "evidence_quality": "A",
+      "product": "Templar lending alpha testnet",
+      "activity": "use the documented testnet only if continuing research; official docs say alpha/testnet assets have no real value, so do not deposit real funds",
+      "withdrawal": "testnet reset and asset availability are not guaranteed",
+      "farm_plan_status": "research_only_testnet",
+      "token_status": "snapshot fields null; testnet coins are not a market token",
+      "risks": [
+        "testnet_reset_risk",
+        "no_real_value",
+        "deployment_and_contract_risk"
+      ],
+      "sources": [
+        "https://templar.red/en/docs/"
+      ],
+      "limitations": [
+        "No real-money farming route is recommended."
+      ]
+    },
+    "agni-finance": {
+      "verification_status": "partial",
+      "identity_status": "official_product_site",
+      "evidence_quality": "B",
+      "product": "Agni Finance AMM and liquidity pools",
+      "activity": "inspect a live pool, token pair and fee tier; provide liquidity only after checking asset quality and impermanent-loss exposure",
+      "withdrawal": "remove liquidity from the selected pool and account for current price range and slippage",
+      "farm_plan_status": "research_only_live_pool_check",
+      "token_status": "snapshot fields null; current token status is not inferred from future-tokenomics wording",
+      "risks": [
+        "impermanent_loss",
+        "token_and_pool_liquidity_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://agni.finance/"
+      ],
+      "limitations": [
+        "The public page does not establish a token launch or reward eligibility."
+      ]
+    },
+    "noon": {
+      "verification_status": "verified",
+      "identity_status": "first_party_strategy_docs",
+      "evidence_quality": "A",
+      "product": "Noon diversified yield vaults across tokenized credit and DeFi strategies",
+      "activity": "inspect the current allocation and underlying protocols; compare credit, lending and leverage exposures before selecting any vault",
+      "withdrawal": "redemption timing depends on strategy liquidity and the underlying venue",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "multi_strategy_and_custodian_risk",
+        "credit_and_liquidity_risk",
+        "underlying_protocol_risk"
+      ],
+      "sources": [
+        "https://docs.noon.capital/",
+        "https://noon.capital/yield"
+      ],
+      "limitations": [
+        "No yield forecast or incentive eligibility is promised."
+      ]
+    },
+    "paimon": {
+      "verification_status": "verified",
+      "identity_status": "first_party_launchpad_and_faq",
+      "evidence_quality": "A",
+      "product": "Paimon tokenized SPV and real-world-asset offerings",
+      "activity": "research-only: verify the issuer, SPV, offering, KYC and transfer restrictions; do not treat a security/asset subscription as a token-farming task",
+      "withdrawal": "SPV transfer and redemption follow offering-specific legal terms",
+      "farm_plan_status": "research_only_eligibility_and_offering_review",
+      "token_status": "snapshot fields null; product share assets are not protocol-token status",
+      "risks": [
+        "issuer_and_SPV_risk",
+        "KYC_and_transfer_restrictions",
+        "illiquidity_and_legal_risk"
+      ],
+      "sources": [
+        "https://www.paimon.finance/launchpad",
+        "https://www.paimon.finance/faq"
+      ],
+      "limitations": [
+        "No airdrop or return is implied by an offering."
+      ]
+    },
+    "mystic-finance-lending": {
+      "verification_status": "partial",
+      "identity_status": "official_site_and_audit_reference",
+      "evidence_quality": "B",
+      "product": "Mystic Finance lending and curated vaults on Plume",
+      "activity": "inspect pool asset, KYC/permission settings, oracle, supply caps and curator before any use; do not borrow or use leverage in an unreviewed market",
+      "withdrawal": "pool liquidity and permissions affect withdrawal; verify current docs and live pool conditions",
+      "farm_plan_status": "research_only_current_pool_terms",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "permissioned_pool_and_custody_risk",
+        "oracle_and_liquidation_risk",
+        "Plume_chain_risk"
+      ],
+      "sources": [
+        "https://mysticfinance.xyz/",
+        "https://hacken.io/audits/mystic-finance/sca-mystic-finance-mystic-finance-contracts-dec2024/"
+      ],
+      "limitations": [
+        "Audit page confirms a reviewed code scope but is not a safety guarantee; full first-party operating docs were not confirmed."
+      ]
+    },
+    "nemo-trading": {
+      "verification_status": "partial",
+      "identity_status": "official_product_site",
+      "evidence_quality": "B",
+      "product": "NEMO non-custodial quantitative vaults",
+      "activity": "compare the vault strategy, underlying assets, manager and stated maximum withdrawal period before choosing any vault",
+      "withdrawal": "official materials state standard withdrawals can take up to 30 days",
+      "farm_plan_status": "research_only_strategy_and_lock_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "quant_strategy_risk",
+        "up_to_30_day_withdrawal_risk",
+        "underlying_asset_risk"
+      ],
+      "sources": [
+        "https://nemo.trading/"
+      ],
+      "limitations": [
+        "The homepage is not a full contract or fee specification."
+      ]
+    },
+    "hyperbeat-earn": {
+      "verification_status": "verified",
+      "identity_status": "first_party_docs_and_product_site",
+      "evidence_quality": "A",
+      "product": "Hyperbeat Earn vaults on HyperEVM and supported networks",
+      "activity": "inspect the exact vault, supported chain, underlying strategy and curator; compare leverage/bridge exposure and current liquidity before considering a position",
+      "withdrawal": "use the vault-specific exit route and account for underlying protocol queues",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no points or token reward inferred",
+      "risks": [
+        "curator_and_strategy_risk",
+        "bridge_and_chain_risk",
+        "vault_withdrawal_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.hyperbeat.org/",
+        "https://hyperbeat.co/earn/"
+      ],
+      "limitations": [
+        "No points program is included without a specific official active campaign."
+      ]
+    },
+    "tau-labs": {
+      "verification_status": "partial",
+      "identity_status": "official_strategy_site",
+      "evidence_quality": "B",
+      "product": "TAU Labs risk curation and strategy services",
+      "activity": "research-only: verify whether a specific underlying vault is public and independently farmable; read that vault's strategy rather than trading based on the curator's name",
+      "withdrawal": "terms belong to the underlying vault and are not established by the curator homepage",
+      "farm_plan_status": "research_only_underlying_vault_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "curator_and_underlying_protocol_risk",
+        "identity_and_product_scope",
+        "withdrawal_terms_unverified"
+      ],
+      "sources": [
+        "https://www.628labs.xyz/"
+      ],
+      "limitations": [
+        "A curatorial service page does not establish a direct deposit product."
+      ]
+    },
+    "mev-capital": {
+      "verification_status": "partial",
+      "identity_status": "official_institutional_strategy_site",
+      "evidence_quality": "B",
+      "product": "MEV Capital institutional DeFi strategies and curated vaults",
+      "activity": "verify public access, the underlying vault and strategy documents; read leverage, counterparty and market exposures before any participation",
+      "withdrawal": "strategy- and vault-specific; check current terms rather than assuming immediate redemption",
+      "farm_plan_status": "research_only_access_and_strategy_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "strategy_and_counterparty_risk",
+        "retail_access_unverified",
+        "vault_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.mevcapital.com/solutions"
+      ],
+      "limitations": [
+        "Institutional strategy descriptions do not imply retail eligibility."
+      ]
+    },
+    "flux-finance": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "Flux Finance lending markets, including permissioned tokenized assets",
+      "activity": "check asset eligibility and whether a market is permissioned; review collateral factors, utilization, oracle and liquidation parameters before supplying",
+      "withdrawal": "withdrawal depends on supply utilization and market liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; Ondo-related assets and market tokens are not treated as Flux governance token",
+      "risks": [
+        "permissioned_asset_risk",
+        "lending_and_liquidation_risk",
+        "market_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.fluxfinance.com/"
+      ],
+      "limitations": [
+        "No reward or token launch is inferred."
+      ]
+    },
+    "byreal": {
+      "verification_status": "verified",
+      "identity_status": "first_party_dex_docs",
+      "evidence_quality": "A",
+      "product": "Byreal Solana DEX swaps and concentrated-liquidity pools",
+      "activity": "inspect pool tokens, range, fees and liquidity before using swaps or LP; do not copy trades or manufacture volume for incentives",
+      "withdrawal": "remove liquidity through the selected pool; price movement and range composition can change returned assets",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no incentive or token assumption",
+      "risks": [
+        "impermanent_loss",
+        "Solana_and_contract_risk",
+        "pool_liquidity_and_slippage"
+      ],
+      "sources": [
+        "https://docs.byreal.io/"
+      ],
+      "limitations": [
+        "No wash trading, Sybil activity or reward optimization is proposed."
+      ]
+    },
+    "defindex": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_roles_and_terms",
+      "evidence_quality": "A",
+      "product": "DeFindex strategy vaults with role-based control",
+      "activity": "inspect vault manager/strategy roles, assets, and who may change allocations; only consider a vault after understanding the access and withdrawal permissions",
+      "withdrawal": "manager role and strategy contract can affect withdrawal; read the exact vault's terms",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; vault shares are product assets",
+      "risks": [
+        "role_and_manager_risk",
+        "strategy_and_smart_contract_risk",
+        "withdrawal_permission_risk"
+      ],
+      "sources": [
+        "https://docs.defindex.io/getting-started/getting-started/vault-roles",
+        "https://www.defindex.io/terms"
+      ],
+      "limitations": [
+        "No live vault or financial product is endorsed."
+      ]
+    },
+    "bucket-cdp": {
+      "verification_status": "verified",
+      "identity_status": "first_party_cdp_docs",
+      "evidence_quality": "A",
+      "product": "Bucket Protocol CDP, USDB and savings products",
+      "activity": "review collateral ratio, debt ceiling, liquidation and savings mechanics for a specific market; do not open a CDP without a repayment and liquidation plan",
+      "withdrawal": "repay USDB debt before releasing collateral; savings redemption depends on the product's liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "USDB is a product stablecoin; snapshot fields null do not imply no asset token",
+      "risks": [
+        "collateral_and_liquidation_risk",
+        "stablecoin_peg_risk",
+        "market_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.bucketprotocol.io/"
+      ],
+      "limitations": [
+        "No yield or governance-token launch is assumed."
+      ]
+    },
+    "perena-vaults": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_docs",
+      "evidence_quality": "A",
+      "product": "Perena USD* and vault strategies",
+      "activity": "identify the exact vault, asset, access requirements and redemption queue; distinguish USD* from a fixed peg and check any disclosed redemption fee",
+      "withdrawal": "vault-specific queue and redemption terms apply; official docs disclose a redemption fee for applicable flows",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; USD* and vault shares are product assets",
+      "risks": [
+        "stablecoin_and_depeg_risk",
+        "vault_and_underlying_strategy_risk",
+        "redemption_fee_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://perena.org/vaults",
+        "https://perena.gitbook.io/perena/use-perena"
+      ],
+      "limitations": [
+        "Do not use illustrative vault examples as live offerings."
+      ]
+    },
+    "bima-cdp": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "BIMA CDP, USBD and savings/stability products",
+      "activity": "review supported collateral, liquidation ratio, stability-pool mechanics and fees; avoid minting debt without an explicit repayment plan",
+      "withdrawal": "repay debt to release collateral; savings and stability exits depend on current pool liquidity",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "USBD is a product stablecoin; snapshot fields null do not imply no tokenized asset",
+      "risks": [
+        "collateral_and_liquidation_risk",
+        "stablecoin_peg_risk",
+        "pool_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.bima.money/terms-of-use"
+      ],
+      "limitations": [
+        "No protocol-token or airdrop claim is made."
+      ]
+    },
+    "waterline": {
+      "verification_status": "partial",
+      "identity_status": "official_curator_site",
+      "evidence_quality": "B",
+      "product": "Waterline partner-defined and curated vaults",
+      "activity": "verify the partner, strategy specification and live-vault status; compare the underlying protocol and manager before considering a specific vault",
+      "withdrawal": "underlying vault terms govern redemption; confirm the exact partner vault's route",
+      "farm_plan_status": "research_only_partner_and_vault_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "partner_and_curator_risk",
+        "underlying_strategy_risk",
+        "vault_specific_withdrawal_risk"
+      ],
+      "sources": [
+        "https://waterline.build/"
+      ],
+      "limitations": [
+        "The official site says vaults are developed to partner specifications; no single generic term applies."
+      ]
+    },
+    "yieldfi": {
+      "verification_status": "verified",
+      "identity_status": "first_party_vault_docs",
+      "evidence_quality": "A",
+      "product": "YieldFi vault tokens and queued redemption products",
+      "activity": "check the exact vault's assets, NAV, compliance and redemption SLA before subscribing; do not assume a vault receipt redeems instantly",
+      "withdrawal": "submit a redemption request and follow the vault-specific queue/SLA",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; receipt tokens are product shares",
+      "risks": [
+        "nav_and_underlying_asset_risk",
+        "compliance_and_access_risk",
+        "redemption_queue_risk"
+      ],
+      "sources": [
+        "https://docs.yield.fi/",
+        "https://docs.yield.fi/how-it-works"
+      ],
+      "limitations": [
+        "SLA and fee terms vary by vault."
+      ]
+    },
+    "nucleus": {
+      "verification_status": "verified",
+      "identity_status": "first_party_architecture_docs",
+      "evidence_quality": "A",
+      "product": "Nucleus network-asset vaults and yield routing",
+      "activity": "inspect the exact supported network asset, whitelisted strategy and bridge route; separate underlying incentives from any protocol-token or points programme",
+      "withdrawal": "withdrawal depends on strategy and network settlement; check the current route and any lock/claim process",
+      "farm_plan_status": "research_only_incentive_and_bridge_check",
+      "token_status": "snapshot fields null; official docs describe incentive/reward mechanisms but do not establish a guaranteed future token",
+      "risks": [
+        "bridge_and_network_risk",
+        "strategy_and_oracle_risk",
+        "incentive_value_and_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.nucleusearn.io/",
+        "https://docs.nucleusearn.io/overview/faq",
+        "https://docs.nucleusearn.io/nucleus-architecture/revenue-strategies"
+      ],
+      "limitations": [
+        "Official reward descriptions are not a promise of future token allocation or profit."
+      ]
+    },
+    "vesu": {
+      "verification_status": "verified",
+      "identity_status": "first_party_protocol_docs",
+      "evidence_quality": "A",
+      "product": "Vesu isolated lending pools on Starknet",
+      "activity": "compare pool collateral, oracle, borrow utilization and liquidation parameters; supply only after verifying the exact pool and exit liquidity",
+      "withdrawal": "pool utilization and available liquidity determine whether supplied assets can be withdrawn immediately",
+      "farm_plan_status": "plan_from_official_docs",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "isolated_lending_and_liquidation_risk",
+        "oracle_and_smart_contract_risk",
+        "pool_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.vesu.xyz/"
+      ],
+      "limitations": [
+        "No reward or token issuance is inferred."
+      ]
+    },
+    "predict-fun": {
+      "verification_status": "verified",
+      "identity_status": "first_party_market_and_points_docs",
+      "evidence_quality": "A",
+      "product": "Predict.fun BNB Chain prediction markets and official Predict Points",
+      "activity": "research-only or use a small discretionary market position only after reviewing market resolution, orderbook, trading fees and the official points criteria; never trade for artificial volume",
+      "withdrawal": "positions settle after market resolution; order removal and asset redemption depend on the market contracts",
+      "farm_plan_status": "plan_from_official_docs_no_token_promise",
+      "token_status": "snapshot fields null; official points programme is not evidence of a future token",
+      "risks": [
+        "market_and_resolution_risk",
+        "orderbook_and_liquidity_risk",
+        "jurisdiction_and_smart_contract_risk"
+      ],
+      "sources": [
+        "https://dev.predict.fun/introduction",
+        "https://docs.predict.fun/the-basics/quickstart",
+        "https://predict.fun/points"
+      ],
+      "limitations": [
+        "No wash trading, Sybil activity, artificial volume or token/airdrop expectation is proposed."
+      ]
+    },
+    "granite": {
+      "verification_status": "verified",
+      "identity_status": "first_party_lending_docs",
+      "evidence_quality": "A",
+      "product": "Granite Bitcoin-backed lending and stablecoin liquidity pools on Stacks",
+      "activity": "review the sBTC route, single-market collateral, loan-to-value and soft-liquidation rules; liquidity providers should inspect pool utilization and safety-module exposure",
+      "withdrawal": "LP withdrawal depends on available stablecoin liquidity; borrowers repay to release collateral",
+      "farm_plan_status": "research_only_bridge_and_pool_check",
+      "token_status": "snapshot fields null; no current token conclusion",
+      "risks": [
+        "sBTC_bridge_and_bitcoin_risk",
+        "collateral_and_liquidation_risk",
+        "pool_bad_debt_risk"
+      ],
+      "sources": [
+        "https://docs.granite.world/",
+        "https://docs.granite.world/introduction/key-benefits",
+        "https://docs.granite.world/protocol-mechanics/no-rehypothecation"
+      ],
+      "limitations": [
+        "The source describes the intended mechanism; confirm current deployment and live pool status."
+      ]
+    },
+    "3jane-lending": {
+      "verification_status": "verified",
+      "identity_status": "first_party_token_and_protocol_site",
+      "evidence_quality": "A",
+      "product": "3Jane credit markets and JANE-denominated liquidity products",
+      "activity": "excluded from the board after first-party token evidence; research the credit mechanism only, without treating this row as pre-token",
+      "withdrawal": "market-specific credit and liquidity conditions apply",
+      "farm_plan_status": "not_selected_token_conflict",
+      "token_status": "official site shows JANE balances/rewards; snapshot fields null do not establish token absence",
+      "risks": [
+        "existing_token_conflict",
+        "credit_and_underwriting_risk",
+        "market_liquidity_risk"
+      ],
+      "sources": [
+        "https://3jane.global/",
+        "https://3jane.global/docs/developers/architecture/"
+      ],
+      "limitations": [
+        "Excluded from board; no current token fact is used in valuation."
+      ]
+    },
+    "block-analitica": {
+      "verification_status": "verified",
+      "identity_status": "first_party_analytics_site",
+      "evidence_quality": "A",
+      "product": "Block Analitica risk dashboards and advisory",
+      "activity": "not a retail farm plan: use official analytics materials for research and verify any underlying vault directly with its protocol",
+      "withdrawal": "not applicable to the advisory service",
+      "farm_plan_status": "not_selected_not_a_farmable_protocol",
+      "token_status": "snapshot fields null; no protocol token conclusion",
+      "risks": [
+        "not_a_user_deposit_protocol",
+        "underlying_vault_risk_if_following_research"
+      ],
+      "sources": [
+        "https://blockanalitica.com/",
+        "https://docs.blockanalitica.com/"
+      ],
+      "limitations": [
+        "Official site describes risk intelligence and advisory services."
+      ]
+    },
+    "temple": {
+      "verification_status": "verified",
+      "identity_status": "first_party_token_docs",
+      "evidence_quality": "A",
+      "product": "TempleDAO treasury and lending products",
+      "activity": "excluded from the outsider board because official materials document the existing TEMPLE token; do not classify as pre-token based on snapshot nulls",
+      "withdrawal": "product-specific; legacy vaults and staking flows have separate terms",
+      "farm_plan_status": "not_selected_existing_token",
+      "token_status": "official Temple pages document TEMPLE; snapshot fields null are inconsistent with current token status",
+      "risks": [
+        "existing_token_conflict",
+        "treasury_and_market_risk",
+        "legacy_product_risk"
+      ],
+      "sources": [
+        "https://templedao.link/",
+        "https://docs.templedao.link/legacy-functions/buying-and-selling-temple"
+      ],
+      "limitations": [
+        "Current source review is separate from snapshot-date estimation."
+      ]
+    },
+    "set-protocol": {
+      "verification_status": "partial",
+      "identity_status": "first_party_project_family_material",
+      "evidence_quality": "B",
+      "product": "Set Protocol basket-token infrastructure / TokenSets",
+      "activity": "held out: determine whether the snapshot maps to active infrastructure or a particular Set share; share-token mechanics are not proof of a distinct native governance token",
+      "withdrawal": "specific basket-token redemption follows its own constituents and liquidity",
+      "farm_plan_status": "not_selected_identity_and_product_scope",
+      "token_status": "snapshot fields null; native protocol-token status not resolved",
+      "risks": [
+        "legacy_status_unresolved",
+        "basket_asset_and_liquidity_risk",
+        "product_vs_protocol_token_ambiguity"
+      ],
+      "sources": [
+        "https://docs.tokensets.com/",
+        "https://github.com/setprotocol"
+      ],
+      "limitations": [
+        "No unsupported claim that SET is a native governance token is made."
+      ]
+    },
+    "syncswap": {
+      "verification_status": "partial",
+      "identity_status": "official_site_available_token_status_unresolved",
+      "evidence_quality": "B",
+      "product": "SyncSwap DEX and liquidity pools",
+      "activity": "held out: confirm current protocol-token status and live product identity from first-party docs before treating it as pre-token",
+      "withdrawal": "pool-specific exit and price impact apply",
+      "farm_plan_status": "not_selected_token_status_check",
+      "token_status": "snapshot fields null; protocol-token status unresolved in this review",
+      "risks": [
+        "token_status_unresolved",
+        "impermanent_loss",
+        "smart_contract_and_pool_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.syncswap.xyz/"
+      ],
+      "limitations": [
+        "No current token claim is used in valuation."
+      ]
+    },
+    "re7-labs": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_brand_and_morpho_vault_mapping_verified",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Re7 Labs is a risk-curation and vault-management business; official Re7 materials and Morpho's own vault UI expose Re7-curated vault products.",
+      "activity": "Research only: open the exact Re7 vault in the official Morpho app, verify its curator, network, collateral markets, caps, fee, timelock, and immediately withdrawable liquidity; do not use unrelated vaults as a Re7 activity.",
+      "withdrawal": "Use the selected Morpho vault's official withdrawal flow and check available liquidity, market utilization, and any timelock before supplying assets.",
+      "farm_plan_status": "documented_product_research_only",
+      "token_status": "Snapshot token fields null; no conclusion about current Re7 native-token status.",
+      "risks": [
+        "underlying_market_and_collateral_risk",
+        "vault_curator_and_parameter_change_risk",
+        "withdrawal_liquidity_and_timelock_risk",
+        "network_and_bridge_risk"
+      ],
+      "sources": [
+        "https://re7labs.xyz/",
+        "https://app.morpho.org/"
+      ],
+      "limitations": [
+        "The Re7 site is not a complete per-vault user guide; verify the exact vault page and current parameters in Morpho before action.",
+        "No token, airdrop, or reward program is inferred."
+      ]
+    },
+    "exponent-yield-exchange": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_exponent_protocol_and_canonical_family_representative",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Exponent is a Solana yield-trading protocol with principal/yield positions, rate markets, strategy vaults, and liquidity venues; this row represents the Exponent family, not its sibling snapshot products.",
+      "activity": "Read the official market and risk docs; inspect each underlying asset, maturity, PT/YT payoff, liquidity, fees, and strategy-vault disclosures. Do not trade for volume or assume rewards from the current rewards hub.",
+      "withdrawal": "For a selected position, follow its market-specific redemption or maturity path; verify app, underlying asset, maturity, liquidity, contract and current withdrawal rules before any deposit.",
+      "farm_plan_status": "documented_product_review_no_rewards_assumed",
+      "token_status": "Snapshot token fields null; official product documentation reviewed does not establish a native governance-token launch status.",
+      "risks": [
+        "principal_and_yield_token_price_risk",
+        "maturity_and_liquidity_risk",
+        "underlying_asset_risk",
+        "smart_contract_and_oracle_risk",
+        "strategy_vault_manager_risk"
+      ],
+      "sources": [
+        "https://docs.exponent.finance/user-documentation/overview.md",
+        "https://docs.exponent.finance/user-documentation/yield-trading-explained.md",
+        "https://docs.exponent.finance/user-documentation/protocol-risks-fees.md",
+        "https://docs.exponent.finance/user-documentation/security.md",
+        "https://app.exponent.finance/en"
+      ],
+      "limitations": [
+        "Current app/rewards information is post-snapshot research only and does not change the snapshot valuation.",
+        "No token launch probability or airdrop eligibility is inferred."
+      ]
+    },
+    "monarq": {
+      "verification_status": "partially_verified_category_mismatch",
+      "identity_status": "official_docs_identify_programmable_escrow_product_not_snapshot_risk_curator_mapping",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Monarq's first-party documentation describes programmable escrow contracts with templates for milestone, time-lock, and conditional release arrangements.",
+      "activity": "Research only: map the exact Flare deployment and escrow preset, parties, funding asset, release conditions, dispute controls, and contract address; do not treat this as a risk-curated yield vault.",
+      "withdrawal": "There is no general vault redemption documented; escrowed assets follow the selected contract's release conditions. Verify who can release or recover funds before any use.",
+      "farm_plan_status": "research_only_category_and_user_route_mismatch; excluded_from_board",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "snapshot_category_mismatch",
+        "escrow_condition_and_counterparty_risk",
+        "contract_permission_and_release_risk"
+      ],
+      "sources": [
+        "https://monarq.gitbook.io/monarqpriv"
+      ],
+      "limitations": [
+        "The reviewed first-party docs do not document a retail yield-farming path or confirm that the snapshot Risk Curators classification maps to this escrow product."
+      ]
+    },
+    "defa-by-invoicemate": {
+      "verification_status": "verified_product_identity_access_limited",
+      "identity_status": "official_defa_payfi_and_trade_receivables_platform",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "DeFa describes private-mainnet liquidity backed by screened payment settlements and trade receivables, with access by application and institution-facing flows.",
+      "activity": "Research only: review the official PayFi/LIFT and TradeFi/STREAM descriptions, receivable verification, tenor, borrower and counterparty exposure, access eligibility, and current pool terms; do not submit capital through an access form.",
+      "withdrawal": "No public retail withdrawal guide was verified; confirm contractual maturity, settlement, and redemption with the issuer before considering an eligible allocation.",
+      "farm_plan_status": "research_only_access_application_and_terms_unverified",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "private_mainnet_and_eligibility_risk",
+        "receivable_and_counterparty_risk",
+        "maturity_and_settlement_risk",
+        "custody_and_underwriting_risk"
+      ],
+      "sources": [
+        "https://www.imdefa.com/",
+        "https://www.imdefa.com/contact-us"
+      ],
+      "limitations": [
+        "Official site states private mainnet and access application; no permissionless retail deposit route or definitive redemption guide was verified.",
+        "Published yield illustrations are not guaranteed returns."
+      ]
+    },
+    "vault-street": {
+      "verification_status": "verified_product_identity_partial_terms",
+      "identity_status": "official_vault_street_rwa_vault_marketplace",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Vault Street lists tokenized real-world-asset products including primeUSD and CARRY vaults with distinct liquidity and credit exposures.",
+      "activity": "Research only: compare each official product's underlying issuer/assets, legal eligibility, withdrawal window, valuation cadence, fees, leverage, and contract address; do not deposit based only on a headline yield.",
+      "withdrawal": "A complete public redemption procedure and eligibility terms were not verified; confirm product documents and issuer processing windows before allocating.",
+      "farm_plan_status": "research_only_product_terms_incomplete",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "issuer_and_underlying_asset_risk",
+        "credit_and_leverage_risk",
+        "withdrawal_and_secondary_liquidity_risk",
+        "eligibility_and_jurisdiction_risk"
+      ],
+      "sources": [
+        "https://www.vaultstreet.com/",
+        "https://app.vaultstreet.com/"
+      ],
+      "limitations": [
+        "Official product pages identify vaults but reviewed material did not establish all retail access, redemption, fee, or contract details."
+      ]
+    },
+    "snuggle": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_concentrated_liquidity_vault_docs_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Snuggle manages concentrated-liquidity vault positions; official docs cover Base and Arbitrum routes, position ownership, rebalance behavior, and a 15 percent performance fee.",
+      "activity": "Research only: inspect a specific supported pool's assets, fee tier, price range, rebalance behavior, contract, and fee schedule; provide liquidity only for an independent liquidity objective, never to manufacture volume.",
+      "withdrawal": "The official docs describe multiple exits including Snuggle's withdrawal page and direct verified contracts; confirm the live position identifier and pool before withdrawing. Position value can change with price and fees.",
+      "farm_plan_status": "documented_product_review; no_rewards_assumed",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "concentrated_liquidity_and_impermanent_loss",
+        "smart_contract_and_rebalance_risk",
+        "performance_fee_risk",
+        "token_and_pool_liquidity_risk"
+      ],
+      "sources": [
+        "https://www.snuggle.fi/docs",
+        "https://www.snuggle.fi/privacy"
+      ],
+      "limitations": [
+        "Snapshot includes Robinhood Chain, while the reviewed product documentation specifically confirmed Base and Arbitrum; do not infer support for the other snapshot chain.",
+        "No token, airdrop, or profit is promised."
+      ]
+    },
+    "damm-capital": {
+      "verification_status": "verified_product_identity_private_deposits",
+      "identity_status": "official_damm_tokenized_funds_and_institutional_daAS",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "DAMM operates tokenized funds and institutional DeFi-as-a-Service using Safe, Zodiac Roles, and Lagoon; its docs state fund deposits are private and require contacting DAMM.",
+      "activity": "Research only: read the relevant fund factsheet, assets and strategy, Lagoon deposit/redemption terms, Safe permissions, upgrade path, audit and eligibility; do not send a deposit request as a retail farm action.",
+      "withdrawal": "Fund redemptions are processed through the relevant Lagoon module and fund terms; obtain the current private fund documents and redemption schedule before any allocation.",
+      "farm_plan_status": "research_only_private_access",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "private_access_and_eligibility_risk",
+        "strategy_and_market_risk",
+        "vault_upgrade_and_multisig_risk",
+        "asynchronous_redemption_risk",
+        "underlying_protocol_risk"
+      ],
+      "sources": [
+        "https://docs.dammcap.finance/",
+        "https://docs.dammcap.finance/introduction",
+        "https://docs.dammcap.finance/funds-architecture",
+        "https://docs.dammcap.finance/security"
+      ],
+      "limitations": [
+        "Official docs say all fund deposits are private; no open retail onboarding route was verified.",
+        "Tokenized fund shares are product assets and are not evidence of a separate governance token."
+      ]
+    },
+    "hakutora": {
+      "verification_status": "partially_verified_identity_only",
+      "identity_status": "official_brand_found_exact_product_and_user_route_incomplete",
+      "evidence_quality": "C",
+      "verification_date": "2026-12-01",
+      "product": "The official Hakutora site identifies the project brand, but the reviewed public material did not provide enough technical documentation to confirm the exact Ethereum product and user flow mapped by the snapshot.",
+      "activity": "Research only: verify the official app, deployed Ethereum contract, product type, parent protocol, eligibility, audits, fees, and whether any action is publicly available; do not connect or deposit based on the snapshot label.",
+      "withdrawal": "Not verified. Obtain the exact contract and official redemption or withdrawal documentation before any asset transfer.",
+      "farm_plan_status": "research_only_first_party_product_details_missing",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "product_mapping_unverified",
+        "contract_and_security_details_missing",
+        "withdrawal_terms_unverified"
+      ],
+      "sources": [
+        "https://hakutora.xyz/"
+      ],
+      "limitations": [
+        "A first-party landing page was found, but no reliable public user guide, contract register, or exit procedure was confirmed."
+      ]
+    },
+    "btcfi-cdp": {
+      "verification_status": "partially_verified_product_mapping",
+      "identity_status": "official_btcusd_cdp_verified_base_other_snapshot_chains_unresolved",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "BTCFi describes a Bitcoin-collateralized CDP that mints BtcUSD, with adjacent supply and liquidity products; the reviewed official product page documents Base routes.",
+      "activity": "Research only: identify the exact BtcUSD collateral market and chain; inspect collateral type, oracle, loan-to-value, liquidation threshold, debt fees, bridge path, and contracts. Do not treat a supply/rewards tile as a guaranteed incentive.",
+      "withdrawal": "Repay the relevant BtcUSD debt before closing a collateralized position; confirm the exact market's supported collateral and withdrawal contract. Bridged collateral may require a separate bridge exit.",
+      "farm_plan_status": "documented_product_review_chain_mapping_incomplete",
+      "token_status": "Snapshot token fields null; BtcUSD is a product stablecoin, not evidence of a separate governance token.",
+      "risks": [
+        "collateral_and_liquidation_risk",
+        "stablecoin_peg_risk",
+        "bridge_and_wrapped_asset_risk",
+        "snapshot_chain_mapping_mismatch",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://base-ecosystem.btcfi.one/",
+        "https://btcfi.one/"
+      ],
+      "limitations": [
+        "Official page reviewed confirms Base product information; snapshot lists Bifrost Network, Bitcoin, Base, and CORE. Exact protocol contracts and route on all listed networks remain unverified."
+      ]
+    },
+    "t3tris-finance": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_permissionless_vault_infrastructure_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "T3tris provides strategy-agnostic tokenized vault infrastructure; depositor positions are request-based and require curator settlement before claim.",
+      "activity": "Research only: choose an existing vault, verify its curator, strategy, underlying asset, fees, oracle/NAV, roles, settlement cadence, and public/whitelisted status. Do not deploy a vault or deposit into an unreviewed curator product.",
+      "withdrawal": "The official flow is request redemption, wait for curator settlement, then claim; there is no guaranteed instant withdrawal, and timing depends on the vault settlement cadence.",
+      "farm_plan_status": "documented_product_review; vault_specific_terms_required",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "curator_and_strategy_risk",
+        "oracle_nav_and_settlement_risk",
+        "delayed_redemption_risk",
+        "admin_key_and_smart_contract_risk",
+        "external_counterparty_risk"
+      ],
+      "sources": [
+        "https://docs.t3tris.finance/",
+        "https://docs.t3tris.finance/concepts/overview/",
+        "https://docs.t3tris.finance/depositors/reading-a-vault/",
+        "https://docs.t3tris.finance/depositors/redeem/",
+        "https://docs.t3tris.finance/curators/risk-disclosure/"
+      ],
+      "limitations": [
+        "Chain availability and deposit eligibility are vault-specific; the protocol-level docs do not validate every snapshot chain or curator listing."
+      ]
+    },
+    "fluxion-network": {
+      "verification_status": "verified_product_identity_rewards_unconfirmed",
+      "identity_status": "official_mantle_spot_dex",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Fluxion's official documentation describes a spot DEX on Mantle. Its points-system page labels Season 1 as Live Soon, so no active points entitlement is assumed.",
+      "activity": "Research only: inspect the official spot pools, token contracts, fee terms, and liquidity; an ordinary swap or LP position should only be considered for its own purpose, never to create artificial volume or qualify for assumed points.",
+      "withdrawal": "For a selected LP position, verify the pool-specific remove-liquidity flow and current token balances before exiting; no special reward withdrawal is assumed.",
+      "farm_plan_status": "documented_product_review_no_points_claimed",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "pool_liquidity_and_price_risk",
+        "smart_contract_risk",
+        "mantle_asset_and_bridge_risk",
+        "points_program_not_confirmed_active"
+      ],
+      "sources": [
+        "https://fluxion-network.gitbook.io/fluxion-network",
+        "https://app.fluxion.network/disclaimer"
+      ],
+      "limitations": [
+        "Official docs list Season 1 as Live Soon; this is not treated as an active reward program or a token promise.",
+        "No token, airdrop, or artificial trading plan is included."
+      ]
+    },
+    "growihf": {
+      "verification_status": "partially_verified_vault_identity",
+      "identity_status": "official_hyperliquid_listing_confirms_growi_hf_but_strategy_terms_incomplete",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Growi HF is a trader-run Hyperliquid vault listing; the official vault page exposes current availability and performance, but reviewed first-party material does not explain a complete strategy methodology.",
+      "activity": "Research only: open the exact Growi HF vault in Hyperliquid, verify leader address, deposit capacity, historical drawdowns, current status, venue exposure, and the official withdrawal rules; do not use leverage or deposit solely for token expectations.",
+      "withdrawal": "Use Hyperliquid's vault withdrawal process after checking current vault capacity and any protocol withdrawal window; the exact current exit timing was not established by the reviewed listing.",
+      "farm_plan_status": "research_only_strategy_disclosure_incomplete",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "perpetual_futures_and_leverage_risk",
+        "manager_strategy_and_key_risk",
+        "performance_history_not_predictive",
+        "withdrawal_capacity_risk"
+      ],
+      "sources": [
+        "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults",
+        "https://hyperliquid.com/vaults",
+        "https://growi.fi/"
+      ],
+      "limitations": [
+        "The snapshot lists Hyperliquid L1 and Hibachi; official material reviewed confirms the Hyperliquid vault only. Hibachi mapping remains unverified."
+      ]
+    },
+    "gamma-research": {
+      "verification_status": "partially_verified_brand_and_curator_mapping",
+      "identity_status": "official_brand_found_mono_chain_vault_details_incomplete",
+      "evidence_quality": "C",
+      "verification_date": "2026-12-01",
+      "product": "Gamma Research presents as a DeFi risk curator; the snapshot maps it to Monad, but a detailed first-party user guide and exact product contracts were not verified.",
+      "activity": "Research only: confirm the Monad vault's official app, curator address, underlying market, collateral exposure, caps, fee, timelock, audit, and deposit eligibility; stop if the vault cannot be matched to Gamma Research.",
+      "withdrawal": "Not verified for the exact Gamma vault; check the specific vault's withdrawable liquidity, queue, and official exit path before any allocation.",
+      "farm_plan_status": "research_only_first_party_vault_details_missing",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "exact_vault_mapping_unverified",
+        "curator_and_underlying_market_risk",
+        "withdrawal_liquidity_unknown"
+      ],
+      "sources": [
+        "https://gammaresearch.xyz/"
+      ],
+      "limitations": [
+        "The reviewed first-party site did not provide a complete public vault list, contract registry, or withdrawal guide."
+      ]
+    },
+    "metalx-swap": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_xpr_network_amm_and_farms",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Metal X Swap is an XPR Network AMM with liquidity pools and optional farm contracts; official guides state network accounts and cross-chain wallet verification requirements.",
+      "activity": "Research only: inspect available XPR-wrapped pair, pool depth, fee, and farm contract; calculate equal-value asset exposure and impermanent-loss risk before considering liquidity. Never trade or farm to manufacture activity.",
+      "withdrawal": "Official docs state liquidity/farm positions can be withdrawn without a lockup; verify the exact farm and claimable assets, then exit via the pool/farm UI. Cross-chain wallet funding may require identity checks.",
+      "farm_plan_status": "documented_product_review_existing_tokens_and_access_controls",
+      "token_status": "Snapshot token fields null; Metal X supports existing XPR ecosystem assets, which is not proof of a separate Metal X governance token.",
+      "risks": [
+        "impermanent_loss_and_pool_liquidity",
+        "wrapped_cross_chain_asset_risk",
+        "farm_reward_token_price_risk",
+        "account_and_identity_verification_risk"
+      ],
+      "sources": [
+        "https://docs.metalx.com/swap-pools-and-farms/what-is-metal-x-swap",
+        "https://docs.metalx.com/swap-pools-and-farms/what-is-metal-x-swap/liquidity-pools",
+        "https://docs.metalx.com/swap-pools-and-farms/what-is-metal-x-swap/farming",
+        "https://docs.metalx.com/swap-pools-and-farms/what-is-metal-x-swap/metal-x-swap-faq"
+      ],
+      "limitations": [
+        "Protocol uses existing tokens and variable pool/farm incentives; the board does not imply a future token or positive return."
+      ]
+    },
+    "fira": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_ethereum_lending_protocol_docs_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Fira is an Ethereum lending protocol with fixed-maturity Bond/Coupon tokens, floating markets, and curated SisuVaults; market parameters and risk vary per deployment.",
+      "activity": "Research only: choose an exact market or vault and verify collateral, loan asset, oracle, LTV/LLTV, maturity, rate, fees, curator, caps, and audits. Do not borrow or supply solely for a prospective token.",
+      "withdrawal": "Fixed-maturity BT redemptions and variable-market withdrawals follow the selected contract's terms; close debt, check maturity and liquidity, and read the official exit guide before entering.",
+      "farm_plan_status": "documented_product_review_market_specific_risk_required",
+      "token_status": "Snapshot token fields null; market instruments BT/CT/FW are product tokens and do not establish a Fira governance-token launch.",
+      "risks": [
+        "collateral_liquidation_and_oracle_risk",
+        "maturity_and_rate_risk",
+        "rehypothecation_and_curator_risk",
+        "smart_contract_and_market_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.fira.money/getting-started/faq",
+        "https://docs.fira.money/protocol",
+        "https://docs.fira.money/guides/overview"
+      ],
+      "limitations": [
+        "Each Fira market is independent; do not transfer a product-level guide to a different market address."
+      ]
+    },
+    "vena-finance": {
+      "verification_status": "partially_verified_product",
+      "identity_status": "official_app_confirms_fluent_market_but_public_docs_limited",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Vena's official app identifies a Fluent lending market; the reviewed public first-party material did not expose a full standalone lending manual.",
+      "activity": "Research only: inspect the exact Fluent market, supplied and borrowed assets, utilization, oracle, collateral factors, liquidation rules, and contract links in the official app before considering supply.",
+      "withdrawal": "Check available liquidity and the market's current withdrawal restrictions in the official app; do not assume the snapshot TVL is withdrawable cash.",
+      "farm_plan_status": "research_only_market_risk_details_incomplete",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "market_parameters_and_oracle_unverified",
+        "collateral_and_liquidation_risk",
+        "liquidity_and_withdrawal_risk",
+        "new_chain_contract_risk"
+      ],
+      "sources": [
+        "https://app.vena.finance/",
+        "https://www.vena.finance/"
+      ],
+      "limitations": [
+        "The official app supports identity-to-market mapping, but current docs and complete contract/exit details were not verified."
+      ]
+    },
+    "stablehodl": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_stablecoin_term_yield_docs_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "StableHodl describes fixed-term stablecoin staking backed by funding/basis strategies and pays principal and rewards in HLUSD on HeLa at maturity.",
+      "activity": "Research only: compare supported asset, chain, stated maturity, conversion-to-HLUSD terms, custody/MPC controls, contract, and official unstaking schedule; do not infer a token from points or future-incentive language.",
+      "withdrawal": "The official guide says unstaking starts at maturity; principal is converted at the then-current market rate into HLUSD on HeLa, and rewards are paid in HLUSD.",
+      "farm_plan_status": "documented_product_review_term_and_asset_conversion_required",
+      "token_status": "Snapshot token fields null; current native-token status unverified. Points or partner perks do not establish a token or airdrop.",
+      "risks": [
+        "custody_and_counterparty_risk",
+        "funding_rate_and_strategy_risk",
+        "maturity_lockup_risk",
+        "hlusd_peg_and_conversion_risk",
+        "bridge_and_chain_risk"
+      ],
+      "sources": [
+        "https://docs.stablehodl.com/",
+        "https://docs.stablehodl.com/product",
+        "https://docs.stablehodl.com/product/unstaking",
+        "https://docs.stablehodl.com/platform-operations"
+      ],
+      "limitations": [
+        "Exact pool terms and maturity vary; conversion proceeds depend on the market price of HLUSD at exit."
+      ]
+    },
+    "superearn": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_yield_vault_and_async_crosschain_architecture_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "SuperEarn documents yield vaults with request/fulfill/claim flows and cross-chain accounting between Kaia and Ethereum; the snapshot uses the former chain name Klaytn.",
+      "activity": "Research only: verify the exact vault, underlying asset, strategy, chain, bridge path, fees, cooldown, and current deposit status; read the public contract repository and audit scope before considering an allocation.",
+      "withdrawal": "Withdrawals may be asynchronous: submit the vault's request, wait for fulfillment/bridge accounting, then claim; follow the exact vault's current cooldown and failed-message recovery rules.",
+      "farm_plan_status": "documented_product_review_crosschain_and_async_exit_required",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "crosschain_bridge_and_accounting_risk",
+        "asynchronous_withdrawal_and_cooldown_risk",
+        "strategy_and_underlying_protocol_risk",
+        "smart_contract_and_admin_key_risk"
+      ],
+      "sources": [
+        "https://www.superearn.com/",
+        "https://github.com/superearn-io/superearn-core-public"
+      ],
+      "limitations": [
+        "Official repository describes Kaia, the successor name to the snapshot's Klaytn label; this current naming does not alter snapshot values."
+      ]
+    },
+    "august-digital": {
+      "verification_status": "verified_product_identity_access_limited",
+      "identity_status": "official_institutional_credit_infrastructure_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "August offers institutional credit infrastructure, segregated permissioned lending, integrations, and operated public USDC/ETH/WBTC pools; borrowers pass KYC/KYB.",
+      "activity": "Research only: distinguish public pools from private segregated facilities, verify KYC/KYB and jurisdiction eligibility, loan terms, collateral, borrower, risk controls, fees, and exact public pool addresses.",
+      "withdrawal": "Withdrawal and maturity terms depend on the chosen pool or segregated facility; obtain current pool documents and confirm liquidity before any allocation.",
+      "farm_plan_status": "research_only_access_and_pool_terms_required",
+      "token_status": "Snapshot token fields null; current native-token status not established.",
+      "risks": [
+        "institutional_eligibility_and_kyc_risk",
+        "borrower_credit_and_counterparty_risk",
+        "offchain_risk_engine_dependency",
+        "pool_liquidity_and_redemption_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.augustdigital.io/",
+        "https://docs.augustdigital.io/protocol-overview",
+        "https://augustdigital.io/"
+      ],
+      "limitations": [
+        "The docs describe both private and public pool types; snapshot-level mapping to a specific pool and retail availability remains unverified."
+      ]
+    },
+    "mezzanine": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_tranche_vault_protocol_verified",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Mezzanine splits onchain yield strategies into senior, junior, and optional mezzanine tranches; its first described vault allocates to Hastra products and Morpho.",
+      "activity": "Research only: inspect the exact vault strategy, underlying protocols, tranche waterfall, first-loss allocation, target maturity, fees, audits, and current deposit status; senior status does not remove loss risk.",
+      "withdrawal": "Exit availability and timing depend on the selected tranche and underlying vault liquidity; confirm the vault-specific redemption mechanics and queue before allocating.",
+      "farm_plan_status": "documented_product_review_tranche_and_underlying_risk_required",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "junior_first_loss_and_tranche_waterfall_risk",
+        "underlying_strategy_and_protocol_risk",
+        "vault_liquidity_and_redemption_risk",
+        "smart_contract_and_oracle_risk"
+      ],
+      "sources": [
+        "https://mezz.finance/",
+        "https://docs.mezz.finance/",
+        "https://docs.mezz.finance/security-and-operational-controls/audits"
+      ],
+      "limitations": [
+        "The protocol distributes risk across tranches but does not eliminate strategy or contract losses; details are vault-specific."
+      ]
+    },
+    "manifest-trade": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_solana_orderbook_and_destiny_vault_docs_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Manifest is an onchain Solana orderbook; its official Destiny Vault documentation describes CLOB-native automated market-making vaults that issue share-like upTokens.",
+      "activity": "Research only: inspect the official vault's strategy, token composition, market-making behavior, fees, liquidity, and upToken redemption; do not create trades or volume for rewards.",
+      "withdrawal": "Check the exact Destiny Vault's official redemption instructions, upToken liquidity, and underlying balances before exiting; the reviewed orderbook whitepaper alone does not define every vault's redemption flow.",
+      "farm_plan_status": "documented_product_review_vault_specific_exit_required",
+      "token_status": "Snapshot token fields null; current native-token status unverified.",
+      "risks": [
+        "market_making_and_inventory_risk",
+        "solana_program_and_orderbook_risk",
+        "upToken_and_underlying_liquidity_risk",
+        "vault_specific_fee_and_exit_risk"
+      ],
+      "sources": [
+        "https://manifest.trade/",
+        "https://manifest.trade/whitepaper.pdf",
+        "https://manifest.trade/destiny-docs"
+      ],
+      "limitations": [
+        "Manifest's orderbook and Destiny Vaults have different mechanics; no orderbook activity should be presented as a reward campaign."
+      ]
+    },
+    "nuva": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_rwa_vault_marketplace_and_withdrawal_docs_verified",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "NUVA is an RWA vault marketplace where users exchange USDC for nvAsset shares; official docs describe points, AML/geographic screening, and issuer-dependent redemption processing.",
+      "activity": "Research only: compare the exact vault's issuer, asset backing, eligibility, audit, fees, and withdrawal route; official NUVA pages describe points for holding eligible nvAssets, but points are not a token or guaranteed airdrop.",
+      "withdrawal": "The official guide says redemptions can be initiated at any time; processing is intended to be instant but some issuers may take up to two US business days.",
+      "farm_plan_status": "documented_product_review_points_not_token_promise",
+      "token_status": "Snapshot token fields null; current native-token status unverified. NUVA Points are a separate program and do not establish a token launch.",
+      "risks": [
+        "rwa_issuer_and_legal_claim_risk",
+        "aml_and_geographic_eligibility_risk",
+        "issuer_dependent_redemption_delay",
+        "stablecoin_and_smart_contract_risk"
+      ],
+      "sources": [
+        "https://nuva.finance/docs",
+        "https://nuva.finance/how-it-works",
+        "https://nuva.finance/faqs"
+      ],
+      "limitations": [
+        "Current points and access terms were checked after snapshot and are shown only in evidence/farm research; they do not feed valuation or rank."
+      ]
+    },
+    "monolith-market": {
+      "verification_status": "verified_product_identity_details_partial",
+      "identity_status": "official_ethereum_permissionless_stablecoin_factory",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-01",
+      "product": "Monolith identifies itself as a permissionless stablecoin factory on Ethereum mainnet; users configure collateral, oracle, and parameters for a crypto-backed stablecoin.",
+      "activity": "Research only: review the official deployment guide, collateral and oracle options, liquidation parameters, peg mechanisms, admin permissions, audit, and contract addresses; creating a stablecoin is not a generic yield-farming action.",
+      "withdrawal": "No single protocol-wide withdrawal applies to user-created stablecoins; repay or liquidate the specific CDP and verify its collateral release rules and contract before any mint.",
+      "farm_plan_status": "research_only_product_is_deployment_infrastructure",
+      "token_status": "Snapshot token fields null; stablecoin products created through Monolith do not establish a separate Monolith governance token.",
+      "risks": [
+        "collateral_liquidation_and_oracle_risk",
+        "stablecoin_peg_and_liquidity_risk",
+        "parameter_and_admin_risk",
+        "smart_contract_risk"
+      ],
+      "sources": [
+        "https://www.monolith.market/",
+        "https://app.monolith.market/"
+      ],
+      "limitations": [
+        "Official homepage and app establish product identity; detailed risk, exact user eligibility, and exit documentation need further review before use."
+      ]
+    },
+    "felix-cdp": {
+      "verification_status": "verified_product_identity",
+      "identity_status": "official_felix_cdp_protocol_and_family_representative",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Felix CDP is a Hyperliquid lending and overcollateralized feUSD stablecoin market; this row represents the Felix family, while Felix Vaults is held out as a sibling dataset product.",
+      "activity": "Research only: verify approved collateral, branch contract, collateral ratio, borrower rate, redemption and liquidation rules. For stability-pool exposure, understand that deposited feUSD may be burned and replaced by volatile collateral during liquidations.",
+      "withdrawal": "Close or repay a borrowing position before withdrawing collateral; stability-pool deposits can be withdrawn through the selected pool contract, subject to current contract mechanics and liquidation exposure.",
+      "farm_plan_status": "documented_product_review_liquidation_risk_required",
+      "token_status": "Snapshot token fields null; feUSD and collateral assets are product tokens and do not establish a separate Felix governance-token launch.",
+      "risks": [
+        "collateral_liquidation_and_redemption_risk",
+        "feusd_peg_risk",
+        "stability_pool_loss_and_volatile_collateral_risk",
+        "smart_contract_and_oracle_risk"
+      ],
+      "sources": [
+        "https://usefelix.gitbook.io/docs",
+        "https://usefelix.gitbook.io/docs/lending-products/quickstart/how-it-works",
+        "https://usefelix.gitbook.io/docs/developers/market-1-feusd-cdp",
+        "https://usefelix.gitbook.io/docs/lending-products/quickstart/earning-feusd-yield"
+      ],
+      "limitations": [
+        "Documentation inspected after the snapshot is used for identity and risk research only; no current product data feeds the snapshot valuation."
+      ]
+    },
+    "syntropia": {
+      "verification_status": "verified_token_plan",
+      "identity_status": "official_syntropia_vault_and_token_roadmap",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Syntropia describes onchain vault infrastructure and SynUSD products; its official token documentation specifies a planned SIA token model with veSIA and oSIA.",
+      "activity": "Excluded from the outsider board: do not treat snapshot-null token metadata as pre-token evidence when official docs publish a planned token model.",
+      "withdrawal": "Product-vault redemption remains asset- and vault-specific; consult the official SynUSD vault terms before any use.",
+      "farm_plan_status": "not_selected_official_token_plan_signal",
+      "token_status": "Official Syntropia documentation describes planned SIA, veSIA, and oSIA token components.",
+      "risks": [
+        "planned_token_signal",
+        "vault_asset_and_smart_contract_risk"
+      ],
+      "sources": [
+        "https://docs.syntropia.ai/sia",
+        "https://docs.syntropia.ai/infrastructure",
+        "https://syntropia.ai/vault/synusd"
+      ],
+      "limitations": [
+        "Token roadmap evidence is recorded as a post-snapshot verification fact and is used only for candidate screening, not valuation."
+      ]
+    },
+    "strata-markets": {
+      "verification_status": "verified_token_generation_plan_signal",
+      "identity_status": "official_strata_protocol_and_season_docs",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Strata provides fixed-yield markets and tokenized yield products; its official FAQ links the Season 1 points program to the protocol's planned TGE.",
+      "activity": "Excluded from the outsider board: the official points/TGE linkage is an explicit token-launch signal; no farm plan is prepared.",
+      "withdrawal": "Not applicable to this excluded board row; any live product requires its own market-specific exit terms.",
+      "farm_plan_status": "not_selected_official_tge_and_points_signal",
+      "token_status": "Official Strata materials describe a points season continuing until the protocol TGE.",
+      "risks": [
+        "explicit_token_generation_event_signal",
+        "maturity_and_market_liquidity_risk"
+      ],
+      "sources": [
+        "https://docs.strata.markets/resources/faqs",
+        "https://docs.strata.markets/technical-documentation/contracts-details"
+      ],
+      "limitations": [
+        "Current official TGE/points evidence is used to exclude the outsider and is not injected into snapshot valuation."
+      ]
+    },
+    "shift-defi": {
+      "verification_status": "verified_future_governance_token_signal",
+      "identity_status": "official_shift_protocol_faq",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "Shift documents a protocol product with a governance token planned in connection with a future token generation event.",
+      "activity": "Excluded from the outsider board under the official planned-token screen; do not present current protocol activity as a pre-token farming plan.",
+      "withdrawal": "Official FAQ states withdrawal can take up to seven days to unwind; verify the current product's exact exit status before any user action.",
+      "farm_plan_status": "not_selected_official_future_token_signal",
+      "token_status": "Official Shift FAQ states governance follows the future token TGE.",
+      "risks": [
+        "explicit_future_token_signal",
+        "up_to_seven_day_withdrawal_window",
+        "underlying_strategy_and_smart_contract_risk"
+      ],
+      "sources": [
+        "https://shiftprotocol.gitbook.io/shift/resources/faq"
+      ],
+      "limitations": [
+        "Current official token roadmap is separate from the 2026-11-14 snapshot and is used for selection only."
+      ]
+    },
+    "theo-network-thbill": {
+      "verification_status": "verified_existing_product_asset",
+      "identity_status": "official_theo_thbill_product_mapping",
+      "evidence_quality": "A",
+      "verification_date": "2026-12-01",
+      "product": "thBILL is a Theo tokenized Treasury product/asset, not an independent protocol identity for the outsider ranking.",
+      "activity": "Excluded as a product-level duplicate; no separate Theo thBILL protocol farm plan is created.",
+      "withdrawal": "Follow the thBILL product's issuer-specific redemption and settlement terms; those terms do not make the asset a separate protocol candidate.",
+      "farm_plan_status": "not_selected_product_asset_duplicate",
+      "token_status": "Official Theo documentation identifies thBILL as an existing product asset; this is not evidence of an independent native protocol token launch.",
+      "risks": [
+        "issuer_and_underlying_treasury_risk",
+        "product_asset_vs_protocol_identity"
+      ],
+      "sources": [
+        "https://docs.theo.xyz/thbill",
+        "https://docs.theo.xyz/technical-reference/deployments"
+      ],
+      "limitations": [
+        "The snapshot row is treated as a product-level asset rather than a distinct protocol; no valuation or farm plan is assigned."
+      ]
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema": "tokenscope/selection-policy/v1",
+  "snapshot_sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+  "selected_model": "robust_log_linear_ridge",
+  "mandatory_watchlist": "include every snapshot.watchlist slug",
+  "outsider_scope": "stage-2 core_candidate rows only; all 100 reviewed; never infer token absence from null fields",
+  "outsider_board_rows": 60,
+  "outsider_order": "Model B estimated_token_valuation_usd descending; slug ascending as deterministic tie-break",
+  "exclusions": [
+    {
+      "slug": "3jane-lending",
+      "reason": "Official 3Jane pages show JANE-denominated liquidity/reward balances; snapshot-null token metadata is not proof of a pre-token status."
+    },
+    {
+      "slug": "abstract",
+      "reason": "The snapshot category is Chain; this is chain infrastructure rather than a distinct DeFi protocol for a user farm plan."
+    },
+    {
+      "slug": "aftermath-aflp",
+      "reason": "The slug names an Aftermath LP receipt/product token, not an independent protocol identity."
+    },
+    {
+      "slug": "agua",
+      "reason": "Exact snapshot slug-to-project identity and official product documentation could not be verified."
+    },
+    {
+      "slug": "alphagrowth",
+      "reason": "No distinct permissionless protocol or user-facing on-chain product was verified for this risk-curation service entry."
+    },
+    {
+      "slug": "anthias-labs",
+      "reason": "Available first-party materials identify a research/advisory curator; no distinct user-facing on-chain farm product was verified."
+    },
+    {
+      "slug": "avant-aveth",
+      "reason": "This is an Avant-branded receipt/asset product, not a separate protocol identity; parent-product relationship makes a distinct launch estimate misleading."
+    },
+    {
+      "slug": "bend",
+      "reason": "The official BendDAO organization documents a separate project family, but does not link it to this snapshot row named BEND on Berachain; exact identity and token status remain unresolved, so hold out pending first-party mapping."
+    },
+    {
+      "slug": "binaryx-platform",
+      "reason": "The exact Polygon RWA snapshot row could not be mapped to a BinaryX first-party product; the official site could not be inspected in this review, so identity and token status remain unresolved."
+    },
+    {
+      "slug": "bisonfi",
+      "reason": "Exact snapshot slug-to-project identity and official product documentation could not be verified."
+    },
+    {
+      "slug": "block-analitica",
+      "reason": "Official materials describe risk analytics/advisory and dashboards, not an independently farmable user protocol."
+    },
+    {
+      "slug": "chain-fusion",
+      "reason": "Official Internet Computer documentation describes Chain Fusion as a native network capability, not a standalone protocol."
+    },
+    {
+      "slug": "flowdesk",
+      "reason": "Official company materials describe an institutional trading, OTC and market-making service, not a permissionless protocol with a user farm action."
+    },
+    {
+      "slug": "flying-tulip-ftusd",
+      "reason": "The slug names a specific FTUSD product/asset rather than an independent protocol; product-level duplication is excluded."
+    },
+    {
+      "slug": "fstswap",
+      "reason": "Official project material exposes the FIST token; token fields being null in this snapshot do not establish a pre-token status."
+    },
+    {
+      "slug": "goonfi",
+      "reason": "The exact GoonFi identity and official user-facing instructions could not be verified from first-party docs; no swap-volume or artificial-activity farm plan is acceptable."
+    },
+    {
+      "slug": "goose",
+      "reason": "The exact snapshot slug could refer to different projects, including GooseFX; first-party evidence did not resolve the identity or token/product relationship, so it is held out.",
+      "sources": [
+        "https://docs.goosefx.io/"
+      ]
+    },
+    {
+      "slug": "icarus-cl",
+      "reason": "No first-party source was found for the exact Icarus CL snapshot slug or its pool/contract identity; excluded rather than inventing a liquidity-farming route."
+    },
+    {
+      "slug": "kava-mint",
+      "reason": "Kava documentation describes this as native chain/CDP functionality rather than a separate protocol identity."
+    },
+    {
+      "slug": "loopscale-curation",
+      "reason": "Official Loopscale materials identify vaults as part of the Loopscale lending product, with strategies curated by experts; it is a product/family duplicate rather than a distinct protocol candidate.",
+      "sources": [
+        "https://loopscale.com/"
+      ]
+    },
+    {
+      "slug": "marginfi-lending",
+      "reason": "Official Project 0 documentation says P0 is built on mrgnLendv2; this lending row overlaps the same product family. The reviewed source does not establish an existing Marginfi token, so no token claim is made."
+    },
+    {
+      "slug": "monarq",
+      "reason": "First-party Monarq documentation maps the exact product to programmable escrow architecture, not the risk-curation product indicated by the snapshot category; no distinct retail DeFi farm route was verified, so exclude it pending corrected identity mapping.",
+      "sources": [
+        "https://monarq.gitbook.io/monarqpriv"
+      ]
+    },
+    {
+      "slug": "native-credit-pool",
+      "reason": "Official Native docs identify Credit Pool as a core product/component of Native's liquidity platform, not a separate protocol identity; exclude as a product-level family duplicate."
+    },
+    {
+      "slug": "pangolins",
+      "reason": "The first-party site describes monitoring and curator risk controls, not a user deposit/farming product; no independent farm route is verified.",
+      "sources": [
+        "https://pangolins.io/",
+        "https://pangolins.io/monitoring/"
+      ]
+    },
+    {
+      "slug": "project-0",
+      "reason": "Official docs identify Project 0 as a permissionless Solana prime-broker product built on mrgnLendv2; hold it out beside the related Marginfi lending product to avoid counting overlapping product rows as independent protocols. No token-status claim is made."
+    },
+    {
+      "slug": "project-x",
+      "reason": "The official site identifies a DEX on HyperEVM, while the snapshot labels the row Hyperliquid L1; the reviewed source does not resolve the exact snapshot-chain mapping or native-token status, so the candidate remains held out pending verification."
+    },
+    {
+      "slug": "rif-on-chain",
+      "reason": "Official protocol materials identify governance through the parent MoC token; this is a token-governed product rather than an independent pre-token protocol."
+    },
+    {
+      "slug": "set-protocol",
+      "reason": "The first-party materials describe basket/share-token infrastructure and a legacy product family; separate native protocol-token status and current product identity were not resolved."
+    },
+    {
+      "slug": "sharpbyte-capital",
+      "reason": "Exact snapshot slug-to-project identity and official product documentation could not be verified."
+    },
+    {
+      "slug": "shift-defi",
+      "reason": "First-party Shift docs state governance follows the token TGE and describe a future governance token; exclude this outsider under the official planned-token signal screen.",
+      "sources": [
+        "https://shiftprotocol.gitbook.io/shift/resources/faq"
+      ]
+    },
+    {
+      "slug": "strata-markets",
+      "reason": "First-party Strata docs tie the official points season to the planned protocol TGE; exclude this outsider because a protocol-token launch is an explicit part of its published roadmap.",
+      "sources": [
+        "https://docs.strata.markets/resources/faqs"
+      ]
+    },
+    {
+      "slug": "subfrost",
+      "reason": "First-party docs describe FUEL as a planned governance token; the user asked to hold out candidates with official token-launch signals rather than imply a clean no-token state.",
+      "sources": [
+        "https://docs.subfrost.io/tokens-economics/overview"
+      ]
+    },
+    {
+      "slug": "swan-dao",
+      "reason": "Exact identity and whether this is an independent protocol or a parent/community product could not be established from first-party documentation."
+    },
+    {
+      "slug": "sygnum-fiusd-liquidity-fund",
+      "reason": "This is a named institutional liquidity fund/product, not a distinct protocol launch candidate with a public farm action."
+    },
+    {
+      "slug": "syncswap",
+      "reason": "The first-party docs confirm a DEX product, but this review did not verify protocol-token status; hold out rather than claim a clean pre-token identity."
+    },
+    {
+      "slug": "syntropia",
+      "reason": "First-party Syntropia docs describe the planned $SIA, veSIA and oSIA token model and token-generation incentives; exclude this outsider under the token-launch-signal screen rather than treat it as an unambiguous pre-token candidate.",
+      "sources": [
+        "https://docs.syntropia.ai/sia"
+      ]
+    },
+    {
+      "slug": "temple",
+      "reason": "Official Temple materials identify the existing TEMPLE token; retain the snapshot evidence in audit notes but do not present it as an unambiguously pre-token outsider."
+    },
+    {
+      "slug": "tempo-stablecoin-dex",
+      "reason": "Snapshot identity points to a chain-native system DEX; a distinct independent protocol and separate token launch could not be established."
+    },
+    {
+      "slug": "theo-network-thbill",
+      "reason": "The exact snapshot slug is Theo's thBILL tokenized Treasury product, a product-level asset rather than an independent protocol candidate; exclude it to avoid ranking an existing product token as a separate protocol launch.",
+      "sources": [
+        "https://docs.theo.xyz/thbill",
+        "https://docs.theo.xyz/technical-reference/deployments"
+      ]
+    },
+    {
+      "slug": "vfat.io",
+      "reason": "Official docs describe a portfolio-management interface aggregating interactions across protocols; it is not a distinct protocol candidate."
+    },
+    {
+      "slug": "xion-finance",
+      "reason": "Exact project identity could not be distinguished from the XION network and similarly named projects using first-party evidence."
+    },
+    {
+      "slug": "xrpl-dex",
+      "reason": "The XRPL documentation describes its decentralized exchange as a native network feature, not a separate protocol launch candidate."
+    }
+  ],
+  "promoted_ambiguous_outsiders": [
+    {
+      "slug": "exponent-yield-exchange",
+      "reason": "Official Exponent docs establish this as the canonical Solana yield-trading protocol identity. Retain this one family representative and hold out the sibling risk-tranching and strategy-vault product slugs to avoid counting the same protocol family multiple times.",
+      "held_out_family_slugs": [
+        "exponent-risk-tranching",
+        "exponent-strategy-vaults"
+      ],
+      "sources": [
+        "https://docs.exponent.finance/user-documentation/overview.md",
+        "https://docs.exponent.finance/user-documentation/yield-trading-explained.md",
+        "https://docs.exponent.finance/user-documentation/protocol-risks-fees.md"
+      ]
+    },
+    {
+      "slug": "felix-cdp",
+      "reason": "First-party Felix docs establish Felix CDP as a live Hyperliquid lending/stablecoin protocol product, distinct from the sibling Felix Vaults dataset row within the same family. Retain one documented family representative and hold out the sibling row to avoid counting the same parent protocol twice.",
+      "held_out_family_slugs": [
+        "felix-vaults"
+      ],
+      "sources": [
+        "https://usefelix.gitbook.io/docs",
+        "https://usefelix.gitbook.io/docs/lending-products/quickstart/how-it-works",
+        "https://usefelix.gitbook.io/docs/developers/market-1-feusd-cdp"
+      ]
+    }
+  ],
+  "ambiguous_stage2_rows": "Review all 27; promote one canonical Exponent yield-trading protocol and one canonical Felix CDP family representative after first-party identity review; hold out the other 25 ambiguous rows."
+}

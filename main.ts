@@ -1,0 +1,82 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runResearch } from './src/engine.mjs';
+import { boardBytes, buildBoard, buildDashboardData, dashboardBytes } from './src/board.mjs';
+
+const repoRoot = dirname(fileURLToPath(import.meta.url));
+
+function argument(names, fallback) {
+  for (const name of names) {
+    const index = process.argv.indexOf('--' + name);
+    if (index < 0) continue;
+    if (index + 1 >= process.argv.length || process.argv[index + 1].startsWith('--')) {
+      throw new Error('missing value for --' + name);
+    }
+    return process.argv[index + 1];
+  }
+  return fallback;
+}
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function usage() {
+  process.stdout.write('TokenScope offline research and board generator\n');
+  process.stdout.write('Usage: node main.ts [--input <snapshot.json|directory>] [--output <directory>]\n');
+  process.stdout.write('Aliases: --snapshot <file> and --out-dir <directory>.\n');
+  process.stdout.write('Defaults: --input /input --output /output (MAKEFUN_OUTPUT_DIR can set output locally).\n');
+  process.stdout.write('Writes board.json and dashboard-data.json plus reproducible research artifacts; no network, dashboard, screenshots or dossier.\n');
+}
+
+if (process.argv.includes('--help')) {
+  usage();
+} else {
+  try {
+    const inputArg = argument(['input', 'snapshot'], '/input');
+    const inputPath = resolve(inputArg.toLowerCase().endsWith('.json') ? inputArg : join(inputArg, 'snapshot.json'));
+    const outputDir = resolve(argument(['output', 'out-dir'], process.env.MAKEFUN_OUTPUT_DIR ?? '/output'));
+    const policy = readJson(join(repoRoot, 'data', 'selection-policy.json'));
+    const researchData = readJson(join(repoRoot, 'data', 'protocol-research.json'));
+    const snapshot = readJson(inputPath);
+    const result = runResearch(inputPath, outputDir, (policy.promoted_ambiguous_outsiders ?? []).map((row) => row.slug));
+    const board = buildBoard(snapshot, result.intelligence, result.candidateReview, policy, researchData);
+    const dashboardData = buildDashboardData(snapshot, result.intelligence, board, researchData, policy);
+    const promotedSlugs = new Set(board.selection.promotedRows.map((row) => row.slug));
+    const ambiguousRows = result.candidateReview.rows.filter((row) =>
+      (row.decision === 'ambiguous_watchlist_omission' || row.decision === 'ambiguous_name_family') && !promotedSlugs.has(row.slug));
+    const selectionReview = {
+      schema: 'tokenscope/selection-review/v1',
+      snapshot_sha256: result.intelligence.snapshot.sha256,
+      mandatory_watchlist_count: snapshot.watchlist.length,
+      outsider_core_reviewed: board.selection.outsiderCoreCount,
+      outsider_excluded_by_policy: policy.exclusions.length,
+      outsider_eligible_after_policy: board.selection.eligibleOutsiderCount,
+      outsider_selected: board.selection.selected.filter((row) => !row.watchlist).length,
+      outsider_reserve: board.selection.selectionRows.filter((row) => row.decision === 'eligible_reserve_by_value_cutoff').length,
+      ambiguous_stage2_rows_held: ambiguousRows.length,
+      ambiguous_stage2_rows: ambiguousRows.map((row) => ({ slug: row.slug, name: row.name, decision: row.decision, reason_codes: row.reason_codes })),
+      promoted_ambiguous_outsiders: board.selection.promotedRows,
+      outsider_decisions: board.selection.selectionRows,
+    };
+    mkdirSync(outputDir, { recursive: true });
+    writeFileSync(join(outputDir, 'board.json'), boardBytes(board.rows));
+    writeFileSync(join(outputDir, 'dashboard-data.json'), dashboardBytes(dashboardData));
+    writeFileSync(join(outputDir, 'candidate-selection.json'), JSON.stringify(selectionReview, null, 2) + '\n', 'utf8');
+    process.stdout.write(JSON.stringify({
+      snapshot_as_of: snapshot.as_of,
+      snapshot_sha256: result.intelligence.snapshot.sha256,
+      rows: board.rows.length,
+      watchlist: snapshot.watchlist.length,
+      outsider_core_reviewed: board.selection.outsiderCoreCount,
+      outsider_selected: board.selection.selected.filter((row) => !row.watchlist).length,
+      selected_model: result.intelligence.model.selected_model,
+      top10: board.rows.slice(0, 10).map((row) => ({ rank: row.rank, slug: row.slug, name: row.name, implied_value_usd: row.implied_value_usd })),
+      output_dir: outputDir,
+    }, null, 2) + '\n');
+  } catch (error) {
+    process.stderr.write('TokenScope error: ' + (error && error.message ? error.message : String(error)) + '\n');
+    process.exitCode = 1;
+  }
+}

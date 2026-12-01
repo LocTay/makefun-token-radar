@@ -1,0 +1,42 @@
+# TokenScope - DeFi Launch Intelligence
+
+TokenScope is an offline research engine and board generator for Make.fun's **Build the best token launch radar** bounty. It ranks a mandatory watchlist plus reviewed outsider protocols by hypothetical token market capitalization, with empirical error ranges and source-backed research plans.
+
+**Stage 3A status:** the 100-row board and evidence sidecar are implemented and validated against the frozen snapshot. The full dashboard, screenshots and dossier are not part of this stage.
+
+## Project files
+
+- `main.ts`: offline board and research-output generator.
+- `src/`: deterministic candidate, valuation, validation and board logic.
+- `data/selection-policy.json`: explicit outsider exclusions and ambiguous-family promotions.
+- `data/protocol-research.json`: official source references, product notes, evidence status, risks and limitations.
+- `docs/`: Kit requirements, data audit, selection, model validation, farm research, verification, methodology and checklist.
+- `LICENSE`: MIT.
+
+The official Kit and frozen snapshot stay outside this repository. `output/` is generated locally and ignored by Git.
+
+## Run offline
+
+Requires Node.js 22.18 or later. Pass the Kit snapshot explicitly:
+
+```powershell
+node main.ts --input <KIT_DIR>/input/snapshot.json --output output/local-run
+```
+
+The output includes `board.json`, `dashboard-data.json`, `candidate-selection.json`, `intelligence.json`, `model-validation.json` and candidate review files. No network access is used by the program. The board uses the validated Model B and Kit's exact `BoardRow` field shape.
+
+## Tests
+
+Set `MAKEFUN_SNAPSHOT` and `TOKENSCOPE_SNAPSHOT` to the official snapshot path, then run:
+
+```powershell
+node --test test/*.test.mjs
+```
+
+Tests cover snapshot validation, full watchlist/row coverage, board shape, ordering, farm-step constraints and byte-for-byte repeatability.
+
+## Method and limits
+
+Implied value is a hypothetical token market capitalization, not a token price, launch probability, airdrop estimate or profit forecast. Model validation uses cross-sectional out-of-fold tests because the snapshot has no time series. First-party research checked after the snapshot is used for identity, candidate screening and farm-plan evidence only; it does not alter snapshot features, model fitting, valuation range or rank.
+
+See [model validation](docs/MODEL_VALIDATION.md), [candidate selection](docs/CANDIDATE_SELECTION.md), [farm research](docs/FARM_RESEARCH.md), [protocol verification](docs/PROTOCOL_VERIFICATION.md), [source registry](docs/SOURCE_REGISTRY.md) and [validation checklist](docs/VALIDATION_CHECKLIST.md).
