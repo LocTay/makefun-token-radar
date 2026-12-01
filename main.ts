@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runResearch } from './src/engine.mjs';
@@ -27,7 +27,7 @@ function usage() {
   process.stdout.write('Usage: node main.ts [--input <snapshot.json|directory>] [--output <directory>]\n');
   process.stdout.write('Aliases: --snapshot <file> and --out-dir <directory>.\n');
   process.stdout.write('Defaults: --input /input --output /output (MAKEFUN_OUTPUT_DIR can set output locally).\n');
-  process.stdout.write('Writes board.json and dashboard-data.json plus reproducible research artifacts; no network, dashboard, screenshots or dossier.\n');
+  process.stdout.write('Writes board.json, dashboard data, dashboard assets, screenshots, dossier and reproducible research artifacts offline.\n');
 }
 
 if (process.argv.includes('--help')) {
@@ -63,6 +63,12 @@ if (process.argv.includes('--help')) {
     mkdirSync(outputDir, { recursive: true });
     writeFileSync(join(outputDir, 'board.json'), boardBytes(board.rows));
     writeFileSync(join(outputDir, 'dashboard-data.json'), dashboardBytes(dashboardData));
+    cpSync(join(repoRoot, 'dashboard'), join(outputDir, 'dashboard'), { recursive: true });
+    cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });
+    writeFileSync(join(outputDir, 'data.js'), `window.TOKENSCOPE_DATA=${JSON.stringify(dashboardData)};\n`, 'utf8');
+    writeFileSync(join(outputDir, 'dashboard', 'data.js'), `window.TOKENSCOPE_DATA=${JSON.stringify(dashboardData)};\n`, 'utf8');
+    const { buildDossier } = await import('./vendor/makefun-board.ts');
+    writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, { text_max_bytes: 65536, screenshots: { max: 4, max_bytes: 524288 }, dashboard: { max_files: 400, max_bytes: 4194304 } }));
     writeFileSync(join(outputDir, 'candidate-selection.json'), JSON.stringify(selectionReview, null, 2) + '\n', 'utf8');
     process.stdout.write(JSON.stringify({
       snapshot_as_of: snapshot.as_of,
