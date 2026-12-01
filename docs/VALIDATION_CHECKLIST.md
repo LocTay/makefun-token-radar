@@ -43,7 +43,7 @@ Updated 2026-12-01. `[x]` records an executed or directly verified check. A `[ ]
 
 - [x] `.gitignore` covers local Kit/snapshot/output, transcript bundles, key material, environment secrets, and run files.
 - [x] No wallet/account, signature, transaction, remote repository, upload, or submission was created or used.
-- [ ] Local Git commit is pending final file/sensitive-data review.
+- [x] Completed the sensitive-data scan and created a local Git commit after `git diff --cached --check`; no Git remote is configured.
 
 ## Giai đoạn 4 readiness
 
