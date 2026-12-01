@@ -4,10 +4,12 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { bootDashboard } from '../test-support/dashboard-harness.mjs';
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const mainPath = join(repoRoot, 'main.ts');
+const networkGuardPath = pathToFileURL(join(repoRoot, 'scripts', 'offline-network-guard.mjs')).href;
 
 test('official board is schema-shaped, complete, sorted, offline and byte-reproducible', (t) => {
   const snapshotPath = process.env.MAKEFUN_SNAPSHOT;
@@ -18,19 +20,27 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   const tempRoot = mkdtempSync(join(tmpdir(), 'tokenscope-stage3a-'));
   const outputDirs = [join(tempRoot, 'first'), join(tempRoot, 'second')];
   for (const outputDir of outputDirs) {
-    execFileSync(process.execPath, [mainPath, '--input', snapshotPath, '--output', outputDir], {
+    execFileSync(process.execPath, [
+      '--import', networkGuardPath,
+      mainPath, '--input', snapshotPath, '--output', outputDir,
+    ], {
       cwd: repoRoot,
       stdio: 'pipe',
       env: { ...process.env, MAKEFUN_OFFLINE: '1' },
       timeout: 120_000,
     });
   }
-  const files = ['board.json', 'dashboard-data.json', 'candidate-selection.json', 'intelligence.json', 'model-validation.json', 'candidate-review.json'];
+  const files = [
+    'board.json', 'dashboard-data.json', 'candidate-selection.json', 'intelligence.json', 'model-validation.json', 'candidate-review.json',
+    'data.js', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/data.js', 'dossier.json',
+    'screenshots/01-board.png', 'screenshots/02-detail.png', 'screenshots/03-filtered.png',
+  ];
   for (const file of files) assert.deepEqual(readFileSync(join(outputDirs[0], file)), readFileSync(join(outputDirs[1], file)), `${file} must be byte-identical`);
 
   const boardText = readFileSync(join(outputDirs[0], 'board.json'), 'utf8');
   const board = JSON.parse(boardText).rows;
   const sidecar = JSON.parse(readFileSync(join(outputDirs[0], 'dashboard-data.json'), 'utf8'));
+  const dossier = JSON.parse(readFileSync(join(outputDirs[0], 'dossier.json'), 'utf8'));
   const selection = JSON.parse(readFileSync(join(outputDirs[0], 'candidate-selection.json'), 'utf8'));
   const policy = JSON.parse(readFileSync(join(repoRoot, 'data', 'selection-policy.json'), 'utf8'));
   const exclusionEvidence = JSON.parse(readFileSync(join(repoRoot, 'data', 'exclusion-evidence.json'), 'utf8')).protocols;
@@ -66,6 +76,33 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.equal(selection.mandatory_watchlist_count, 40);
   assert.equal(sidecar.valuation.model, 'robust_log_linear_ridge');
   assert.equal(sidecar.rows.length, board.length);
+  assert.equal(dossier.schema, 'makefun/dossier/v1');
+  assert.deepEqual(dossier.images.map((image) => image.name), ['01-board.png', '02-detail.png', '03-filtered.png']);
+  for (const file of ['index.html', 'app.js', 'app.css']) {
+    assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', file)), readFileSync(join(repoRoot, 'dashboard', file)));
+  }
+  const generatedDataJs = Buffer.from(`window.TOKENSCOPE_DATA=${JSON.stringify(sidecar)};\n`);
+  assert.deepEqual(readFileSync(join(outputDirs[0], 'data.js')), generatedDataJs);
+  assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'data.js')), generatedDataJs);
+  for (const image of dossier.images) {
+    assert.deepEqual(Buffer.from(image.base64, 'base64'), readFileSync(join(repoRoot, 'screenshots', image.name)));
+  }
+  assert(statSync(join(outputDirs[0], 'dossier.json')).size <= 4 * 1024 * 1024);
+  const dashboard = bootDashboard(sidecar);
+  assert.equal(dashboard.total.textContent, '100');
+  assert.equal(dashboard.rows.children.length, 100);
+  assert.equal(dashboard['top-chart'].children.length, 10);
+  assert.equal(dashboard['top-name'].textContent, board[0].name);
+  dashboard.watch.value = 'mandatory_watchlist'; dashboard.watch.dispatch('change');
+  assert.equal(dashboard.rows.children.length, 40);
+  dashboard.watch.value = 'screened_outsider'; dashboard.watch.dispatch('change');
+  assert.equal(dashboard.rows.children.length, 60);
+  dashboard.reset.click();
+  dashboard.search.value = sidecar.rows[0].slug; dashboard.search.dispatch('input');
+  assert.equal(dashboard.rows.children.length, 1);
+  dashboard.rows.children[0].children.at(-1).children[0].click();
+  assert.equal(dashboard.detail.hidden, false);
+  assert.match(dashboard.detail.textContent, new RegExp(sidecar.rows[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.equal(sidecar.rows.every((row) => row.token_issuance_probability === null && row.airdrop_profit_estimate_usd === null), true);
   assert.equal(new Set(board.map((row) => JSON.stringify(row.farm_steps))).size, board.length);
   for (const row of sidecar.rows) {
