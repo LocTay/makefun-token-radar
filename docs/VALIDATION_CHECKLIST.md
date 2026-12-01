@@ -34,7 +34,7 @@ Updated 2026-12-01. `[x]` records an executed or directly verified check. A `[ ]
 - [x] `makefun check --worktree --json` passed the competition-open, snapshot/intake size, MIT license, and `main.ts` entrypoint checks. The local check does not grade the entry.
 - [x] Kit says there is no local grade for this competition; the server grades entries.
 - [x] Official CLI transcript bundle was generated from the native Codex session for local checking only. Run record, well-formed/in-window transcript, usage pricing, revision, own-work, and session-recording checks passed.
-- [ ] Official CLI `thinking_reproduces` failed: it attributed 1,113 of 5,335 counted deliverable lines (20.8%), below the 30% threshold. The original transcript was not edited or reconstructed; this remains a transcript-gate blocker for submission.
+- [ ] Official CLI `thinking_reproduces` failed: it attributed 1,116 of 5,338 counted deliverable lines (20.9%), below the 30% threshold. The original transcript was not edited or reconstructed; this remains a transcript-gate blocker for submission.
 - [x] The temporary transcript bundle was not put in the repository or uploaded.
 - [ ] Node.js 22.18 exact-version execution remains untested.
 - [ ] GitHub public ownership/creation/push checks are submission-time checks; no remote exists and no source was pushed.
