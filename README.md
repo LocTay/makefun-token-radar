@@ -1,5 +1,9 @@
 # TokenScope - DeFi Launch Intelligence
 
+[![Make.fun bounty](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![Make.fun rank](https://make.fun/badge/token-radar-01/LocTay/makefun-token-radar/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![Make.fun reward](https://make.fun/badge/token-radar-01/LocTay/makefun-token-radar/reward.svg)](https://make.fun/bounty/token-radar-01)
+
 TokenScope is an offline research engine and board generator for Make.fun's **Build the best token launch radar** bounty. It ranks a mandatory watchlist plus reviewed outsider protocols by hypothetical token market capitalization, with empirical error ranges and source-backed research plans.
 
 **Stage 4 status:** TokenScope covers 100 protocols, including all 40 watchlist entries. The offline dashboard compares up to three protocols, filters and exports results as CSV, and presents Model B uncertainty, snapshot comparables and research roadmaps.
