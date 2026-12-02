@@ -8,6 +8,8 @@ TokenScope is an offline research engine and board generator for Make.fun's **Bu
 
 **Stage 4 status:** TokenScope covers 100 protocols, including all 40 watchlist entries. The offline dashboard compares up to three protocols, filters and exports results as CSV, and presents Model B uncertainty, snapshot comparables and research roadmaps.
 
+**V2 audit:** The Pre-token Radar lists every required Kit slug and its board rank. Recorded Tokens separates priced and unpriced token records from uncertain evidence. The Model panel recomputes each board valuation from frozen inputs and the full fitted parameters. See the [Stage 6A audit](docs/STAGE6A_AUDIT.md).
+
 ## Project files
 
 - `main.ts`: offline board and research-output generator.
@@ -27,7 +29,7 @@ Requires Node.js 22.18 or later. Pass the Kit snapshot explicitly:
 node main.ts --input <KIT_DIR>/input/snapshot.json --output output/local-run
 ```
 
-Open `output/local-run/dashboard/index.html` in a browser after generation. The output includes `board.json`, `dashboard-data.json`, `dossier.json`, three browser screenshots and the underlying research files. The program runs offline and maintains the Kit's `BoardRow` schema.
+Open `output/local-run/dashboard/index.html` in a browser after generation. The output includes `board.json`, `snapshot-audit.json`, `dashboard-data.json`, `dossier.json`, three browser screenshots and the underlying research files. The program runs offline and maintains the Kit's `BoardRow` schema.
 
 ## Tests
 

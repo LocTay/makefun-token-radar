@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runResearch } from './src/engine.mjs';
 import { boardBytes, buildBoard, buildDashboardData, dashboardBytes } from './src/board.mjs';
+import { auditSnapshotCoverage } from './src/snapshot-audit.mjs';
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 
@@ -42,7 +43,14 @@ if (process.argv.includes('--help')) {
     const snapshot = readJson(inputPath);
     const result = runResearch(inputPath, outputDir, (policy.promoted_ambiguous_outsiders ?? []).map((row) => row.slug));
     const board = buildBoard(snapshot, result.intelligence, result.candidateReview, policy, researchData);
+    const audit = auditSnapshotCoverage(snapshot, result.intelligence.snapshot.sha256, board, result.candidateReview);
     const dashboardData = buildDashboardData(snapshot, result.intelligence, board, researchData, policy);
+    dashboardData.audit = audit;
+    dashboardData.valuation.parameters = result.intelligence.model.parameters;
+    dashboardData.valuation.metrics = {
+      loo: result.validation.leave_one_out.metrics.robust_log_linear_ridge,
+      category_holdout: result.validation.leave_category_out.group_metrics.robust_log_linear_ridge,
+    };
     const promotedSlugs = new Set(board.selection.promotedRows.map((row) => row.slug));
     const ambiguousRows = result.candidateReview.rows.filter((row) =>
       (row.decision === 'ambiguous_watchlist_omission' || row.decision === 'ambiguous_name_family') && !promotedSlugs.has(row.slug));
@@ -62,6 +70,7 @@ if (process.argv.includes('--help')) {
     };
     mkdirSync(outputDir, { recursive: true });
     writeFileSync(join(outputDir, 'board.json'), boardBytes(board.rows));
+    writeFileSync(join(outputDir, 'snapshot-audit.json'), JSON.stringify(audit, null, 2) + '\n');
     writeFileSync(join(outputDir, 'dashboard-data.json'), dashboardBytes(dashboardData));
     cpSync(join(repoRoot, 'dashboard'), join(outputDir, 'dashboard'), { recursive: true });
     cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });

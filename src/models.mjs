@@ -199,6 +199,7 @@ export function fitModelB(train, asOf) {
       coefficients: beta,
       category_baseline: prep.baseline,
       frequent_categories: [...prep.frequent].sort(),
+      standardization: prep.numeric,
       age_imputation_log_median: prep.ageMedian,
       transformations: {
         tvl: 'log(tvl_usd), standardized on training fold',

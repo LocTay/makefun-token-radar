@@ -206,3 +206,9 @@ footer strong { color: var(--teal); font-size: 16px; }
   footer { flex-direction: column; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.watchlist-proof { columns: 3 13rem; padding-left: 1.4rem; font-size: .875rem; }
+.audit-controls { margin: 1rem 0; align-items: end; }
+.audit-controls label { display: grid; gap: .25rem; }
+.audit-table { min-width: 650px; }
+.audit-table td { overflow-wrap: anywhere; }
+@media (max-width: 520px) { .top nav { flex-wrap: wrap; } }

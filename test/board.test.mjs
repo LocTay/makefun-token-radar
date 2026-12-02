@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bootDashboard } from '../test-support/dashboard-harness.mjs';
+import { snapshotTokenStatus } from '../src/snapshot-audit.mjs';
+import { fitModelB } from '../src/models.mjs';
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const mainPath = join(repoRoot, 'main.ts');
@@ -32,7 +34,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   const files = [
     'board.json', 'dashboard-data.json', 'candidate-selection.json', 'intelligence.json', 'model-validation.json', 'candidate-review.json',
-    'data.js', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/z-data.js', 'dossier.json',
+    'data.js', 'snapshot-audit.json', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/audit.js', 'dashboard/z-data.js', 'dossier.json',
     'screenshots/01-board.png', 'screenshots/02-detail.png', 'screenshots/03-filtered.png',
   ];
   for (const file of files) assert.deepEqual(readFileSync(join(outputDirs[0], file)), readFileSync(join(outputDirs[1], file)), `${file} must be byte-identical`);
@@ -79,13 +81,14 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.equal(sidecar.rows.length, board.length);
   assert.equal(dossier.schema, 'makefun/dossier/v1');
   assert.deepEqual(dossier.images.map((image) => image.name), ['01-board.png', '02-detail.png', '03-filtered.png']);
-  for (const file of ['index.html', 'app.js', 'app.css', 'research.js']) {
+  for (const file of ['index.html', 'app.js', 'app.css', 'research.js', 'audit.js']) {
     assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', file)), readFileSync(join(repoRoot, 'dashboard', file)));
   }
   const generatedDataJs = Buffer.from(`window.TOKENSCOPE_DATA=${JSON.stringify(sidecar)};\n`);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'data.js')), generatedDataJs);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'z-data.js')), generatedDataJs);
-  for (const file of ['app.css', 'app.js', 'index.html', 'research.js']) {
+  assert(Buffer.byteLength(dossier.text, 'utf8') <= 65_536);
+  for (const file of ['app.css', 'app.js', 'audit.js', 'index.html', 'research.js']) {
     assert(dossier.text.includes(readFileSync(join(repoRoot, 'dashboard', file), 'utf8')), `${file} must fit whole in the dossier text`);
   }
   for (const image of dossier.images) {
@@ -98,6 +101,35 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   assert(statSync(join(outputDirs[0], 'dossier.json')).size <= 1.5 * 1024 * 1024);
   const dashboard = bootDashboard(sidecar);
+  const audit = JSON.parse(readFileSync(join(outputDirs[0], 'snapshot-audit.json'), 'utf8'));
+  assert.deepEqual(audit, sidecar.audit);
+  assert.equal(audit.total, 758);
+  assert.equal(new Set(audit.rows.map((row) => row.slug)).size, 758);
+  assert.equal(Object.values(audit.group_counts).reduce((sum, n) => sum + n, 0), 758);
+  assert.deepEqual(audit.watchlist.map((row) => row.slug), snapshot.watchlist);
+  assert.deepEqual(audit.missing_watchlist, []);
+  const ranks = new Map(board.map((row) => [row.slug, row.rank]));
+  const protocols = new Map(snapshot.protocols.map((row) => [row.slug, row]));
+  for (const row of audit.rows) {
+    assert.equal(row.rank, ranks.get(row.slug) ?? null);
+    assert.equal(row.status, snapshotTokenStatus(protocols.get(row.slug)));
+    if (row.rank !== null) assert.equal(row.status, 'no_token_recorded');
+  }
+  for (const { slug, board_rank } of audit.watchlist) assert.equal(board_rank, ranks.get(slug));
+  assert.match(dashboard['kit-coverage'].textContent, /40\/40.*0 missing/);
+  assert.equal(dashboard['kit-watchlist'].children.length, 40);
+  assert.match(dashboard['replay-metrics'].textContent, /100\/100 browser recalculations/);
+  assert.match(dashboard['replay-result'].textContent, /Exact match/);
+  dashboard['audit-status'].value = 'all'; dashboard['audit-status'].dispatch('change');
+  assert.equal(dashboard['audit-rows'].children.length, 758);
+  const rankedValues = new Map(board.map((row) => [row.slug, row.implied_value_usd]));
+  const model = dashboard.$model;
+  for (const [slug, expected] of rankedValues) {
+    assert.equal(model.calculate(protocols.get(slug), snapshot.as_of, sidecar.valuation.parameters).value, expected, slug);
+  }
+  const fitted = fitModelB(snapshot.protocols.filter((row) => row.mcap_usd > 0 && (row.gecko_id !== null || row.symbol !== null)), snapshot.as_of);
+  const sparse = { ...protocols.get(board[0].slug), listed_at: null, change_7d: null, category: 'Unseen category', chains: [] };
+  assert.equal(model.calculate(sparse, snapshot.as_of, sidecar.valuation.parameters).log, fitted.predict(sparse).log_value);
   assert.equal(dashboard.total.textContent, '100');
   assert.equal(dashboard.rows.children.length, 100);
   assert.equal(dashboard['top-chart'].children.length, 10);
@@ -134,4 +166,14 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   assert.equal(sidecar.rows.find((row) => row.slug === 'nonce-capital').evidence.quality, 'C');
   assert(statSync(join(outputDirs[0], 'board.json')).size <= 8 * 1024 * 1024);
+});
+
+test('token status separates priced, identified without price, absent and conflicting records', () => {
+  const classify = (mcap_usd, gecko_id, symbol) => snapshotTokenStatus({ mcap_usd, gecko_id, symbol });
+  assert.equal(classify(10, null, 'ABC'), 'recorded_market_cap');
+  assert.equal(classify(null, 'example', null), 'recorded_no_market_cap');
+  assert.equal(classify(null, null, null), 'no_token_recorded');
+  for (const fields of [[10, null, null], [null, null, 'ABC'], [0, 'example', 'ABC'], [-1, 'example', 'ABC']]) {
+    assert.equal(classify(...fields), 'uncertain_token_evidence');
+  }
 });

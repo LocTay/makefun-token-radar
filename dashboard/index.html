@@ -11,7 +11,7 @@
   <a class="skip-link" href="#radar">Skip to explorer</a>
   <header class="top">
     <a class="brand" href="#"><span class="mark">T</span><span>TokenScope<small>DEFI LAUNCH INTELLIGENCE</small></span></a>
-    <nav aria-label="Main navigation"><a href="#radar">Explorer</a><button id="compare-nav" type="button">Compare</button><a href="#method">Method</a></nav>
+    <nav aria-label="Main navigation"><a href="#radar">Explorer</a><a href="#token-records">Tokens</a><a href="#model-replay">Model</a><button id="compare-nav" type="button">Compare</button></nav>
     <span class="snapshot" id="snapshot-label">OFFLINE SNAPSHOT</span>
   </header>
   <main>
@@ -32,7 +32,9 @@
     </section>
     <section id="detail" class="panel detail" aria-label="Protocol research dossier" hidden></section>
     <section id="radar" class="panel" aria-labelledby="explorer-title">
-      <div class="section-head"><div><p class="eyebrow">OPPORTUNITY EXPLORER</p><h2 id="explorer-title">Launch radar</h2></div><span class="count" id="shown" role="status" aria-live="polite"></span></div>
+      <div class="section-head"><div><p class="eyebrow">OPPORTUNITY EXPLORER</p><h2 id="explorer-title">Pre-token Radar</h2></div><span class="count" id="shown" role="status" aria-live="polite"></span></div>
+      <p id="kit-coverage" class="value"></p>
+      <details><summary>Required Kit slugs and board ranks</summary><p id="kit-snapshot" class="note"></p><ul id="kit-watchlist" class="watchlist-proof"></ul></details>
       <div class="controls">
         <label class="search-field">Search<input id="search" type="search" placeholder="Protocol, category or blockchain"></label>
         <label>Category<select id="category"><option value="">All categories</option></select></label>
@@ -61,6 +63,25 @@
       <p class="note">Shared logarithmic USD axis. The line is the full empirical error envelope; the diamond is the Model B estimate. Wide overlap makes fine rank differences uncertain.</p>
       <div id="chart-axis" class="chart-axis"></div><div id="top-chart" class="top-chart"></div>
     </section>
+    <section id="token-records" class="panel" aria-labelledby="records-title">
+      <h2 id="records-title">Recorded Tokens &amp; Snapshot Audit</h2>
+      <p class="note">Positive snapshot market cap with a token identifier is evidence of a priced token at the snapshot date. A CoinGecko ID with missing market cap is a recorded token without valuation. Symbol-only evidence, nonpositive cap and cap without an identifier are uncertain. Null fields indicate no token was recorded. No live status is inferred.</p>
+      <p id="token-totals"></p>
+      <details><summary>How all protocols were classified</summary><ul id="audit-groups"></ul></details>
+      <div class="actions audit-controls"><label>Token status<select id="audit-status"></select></label><label>Protocol or slug<input id="audit-query" type="search"></label></div>
+      <p id="audit-count" role="status"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Snapshot audit results"><table class="audit-table"><thead><tr><th scope="col">Protocol</th><th scope="col">Token evidence</th><th scope="col">Snapshot MCAP</th><th scope="col">Board disposition and reason</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+    </section>
+    <section id="model-replay" class="panel" aria-labelledby="replay-title">
+      <h2 id="replay-title">Reproduce Model B</h2>
+      <p id="replay-metrics"></p>
+      <p class="note">Huber IRLS with ridge on natural log market cap. Cross-sectional leave-one-out and leave-category-out use the frozen comparable sample. Out-of-fold error envelopes do not guarantee future coverage, and the snapshot supplies no time series.</p>
+      <p><code>log(MCAP) = Σ coefficient × feature</code>. Clamp the log prediction to the USD bounds, exponentiate, then round to whole dollars.</p>
+      <p class="note">Standardize each numeric input by subtracting its training mean and dividing by its training scale. Inputs are ln(TVL), asinh(7d growth / 10), ln(1 + age in days), ln(1 + chain count), and binary missing indicators. Impute growth with its transformed mean and age with its transformed median. Category uses one-hot encoding with a baseline and a pooled rare or unseen category.</p>
+      <div class="actions audit-controls"><label>Ranked protocol<select id="replay-protocol"></select></label></div>
+      <p id="replay-result" class="value" role="status"></p>
+      <details><summary>Full fitted coefficients and protocol inputs</summary><p id="replay-inputs" class="note"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Model coefficients"><table class="audit-table"><thead><tr><th scope="col">Feature</th><th scope="col">Training mean / scale</th><th scope="col">Coefficient</th><th scope="col">Transformed input</th><th scope="col">Contribution</th></tr></thead><tbody id="replay-terms"></tbody></table></div></details>
+    </section>
     <section id="method" class="method">
       <p class="eyebrow">RESEARCH FRAMEWORK</p><h2>Useful estimates.<br><em>Honest uncertainty.</em></h2>
       <div class="method-grid">
@@ -73,6 +94,6 @@
     </section>
   </main>
   <footer><strong>TokenScope</strong><span>OFFLINE RESEARCH · NO LIVE PRICES</span></footer>
-  <script src="z-data.js"></script><script src="research.js"></script><script src="app.js"></script>
+  <script src="z-data.js"></script><script src="research.js"></script><script src="app.js"></script><script src="audit.js"></script>
 </body>
 </html>
