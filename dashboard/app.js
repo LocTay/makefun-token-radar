@@ -88,18 +88,26 @@ function readFilters() {
     tvlMin: filters['tvl-min'], tvlMax: filters['tvl-max'] };
 }
 
-function renderGroups(id, groups, total) {
-  const content = document.createDocumentFragment();
-  for (const group of groups) {
-    const line = node('div', undefined, 'group-row');
-    const track = node('span', undefined, 'group-track');
-    const fill = node('span', undefined, 'group-fill');
-    fill.style.width = `${total ? group.count / total * 100 : 0}%`;
-    track.append(fill);
-    line.append(node('span', group.name), track, node('b', group.count));
-    content.append(line);
+function barRow(label, value, total, text = value) {
+  const line = node('div', undefined, 'group-row');
+  const track = node('span', undefined, 'group-track');
+  const fill = node('span', undefined, 'group-fill');
+  fill.style.width = `${total ? value / total * 100 : 0}%`;
+  track.append(fill); line.append(node('span', label), track, node('b', text));
+  return line;
+}
+
+function dataTable(headers, rows, className) {
+  const table = node('table', undefined, className);
+  const head = node('thead'), heading = node('tr'), body = node('tbody');
+  for (const label of headers) { const th = node('th', label); th.scope = 'col'; heading.append(th); }
+  head.append(heading);
+  for (const values of rows) {
+    const row = node('tr'); row.append(...values.map((value) => node('td', value))); body.append(row);
   }
-  $(id).replaceChildren(content);
+  table.append(head, body);
+  const wrap = node('div', undefined, 'table-wrap'); wrap.tabIndex = 0; wrap.append(table);
+  return wrap;
 }
 
 function renderTable() {
@@ -278,9 +286,9 @@ function driversCard(row) {
     drivers.append(line);
   }
   const intercept = row.valuation_drivers?.find((item) => item.driver === 'model_intercept');
-  content.append(node('p', 'Signed contributions to log(MCAP), relative to the fitted baseline. Zero is centered; bar lengths share a scale within this protocol.', 'note'), drivers);
+  content.append(node('p', 'Signed log(MCAP) contributions from the fitted baseline, on a shared scale.', 'note'), drivers);
   if (intercept) content.append(node('p', `Model baseline: ${intercept.log_contribution.toFixed(3)} log USD.`, 'note'));
-  content.append(node('p', 'Missingness terms are shown separately, including centered effects. Contributions explain this fitted prediction; they are not causal impacts or percentage returns.', 'note'));
+  content.append(node('p', 'Missingness has separate terms. Contributions are not causal impacts or returns.', 'note'));
   return card('Valuation drivers', content);
 }
 
@@ -289,25 +297,15 @@ function peersCard(row) {
   const content = node('div');
   content.append(node('p', peers.selection_method || 'Same-category snapshot peers selected by the existing feature-distance ordering.', 'note'));
   if (!peers.slugs?.length) {
-    content.append(node('p', 'No same-category training comparable. Model B uses its pooled fit; treat category transfer as an additional limitation.'));
+    content.append(node('p', 'No same-category training peer. Model B uses its pooled fit.'));
   } else if (!peers.details?.length) {
     content.append(node('p', peers.slugs.join(', ')), node('p', 'Peer metrics are not included in this data export.', 'note'));
   } else {
-    const table = node('table', undefined, 'peer-table');
-    const head = node('thead'); const titles = node('tr');
-    for (const label of ['Comparable', 'Category', 'TVL', 'Token MCAP', '7d TVL']) { const th = node('th', label); th.scope = 'col'; titles.append(th); }
-    head.append(titles); const body = node('tbody');
-    for (const peer of peers.details) {
-      const tr = node('tr');
-      const identity = node('td', peer.name);
-      identity.append(node('span', peer.slug, 'sub'));
-      tr.append(identity, node('td', peer.category), node('td', R.money(peer.tvl_usd)), node('td', R.money(peer.mcap_usd)), node('td', R.percent(peer.change_7d)));
-      body.append(tr);
-    }
-    table.append(head, body);
-    const scroll = node('div', undefined, 'table-wrap'); scroll.tabIndex = 0; scroll.append(table); content.append(scroll);
+    content.append(dataTable(['Comparable', 'Category', 'TVL', 'Token MCAP', '7d TVL'], peers.details.map((p) => [
+      `${p.name} · ${p.slug}`, p.category, R.money(p.tvl_usd), R.money(p.mcap_usd), R.percent(p.change_7d),
+    ]), 'peer-table'));
   }
-  content.append(node('p', 'Distance prioritizes log TVL, then chain breadth, transformed growth and log age. Shared category is a screening rule, not proof of identical token economics.', 'note'));
+  content.append(node('p', 'Ranking uses TVL, chain breadth, growth and age. Token economics may differ.', 'note'));
   return card('Comparable context · snapshot facts', content, true);
 }
 
@@ -374,11 +372,15 @@ function showDetail(row, focus = true) {
   });
   compare.disabled = !chosen && comparisonSlugs.length >= 3;
   const farm = node('a', 'Farm roadmap'); farm.href = '#farm-roadmap';
-  if (row.farm_plan) actions.append(farm);
+  if (row.farm_plan) {
+    const sim = node('a', 'Farm Simulator'); sim.href = '#farm-simulator';
+    actions.append(farm, sim);
+  }
   actions.append(compare, button('Close dossier', () => closeDetail(true)));
   head.append(identity, actions);
   const grid = node('div', undefined, 'detail-grid');
   grid.append(valuationCard(row), driversCard(row), peersCard(row), roadmapCard(row), evidenceCard(row));
+  if (row.farm_plan) grid.append(window.FarmSimulator.render(row));
   $('detail').replaceChildren(head, grid);
   $('detail').hidden = false;
   if (focus) focusSection($('detail'), title);
@@ -394,8 +396,8 @@ function render() {
   $('export').disabled = !filteredRows.length || !!result.error;
   const stats = R.summarize(filteredRows);
   $('filter-summary').textContent = `${stats.watchlist} watchlist · ${stats.verified} verified sources · Median implied MCAP ${R.shortMoney(stats.medianValue)}`;
-  renderGroups('category-stats', stats.categories, stats.count);
-  renderGroups('chain-stats', stats.chains, stats.count);
+  $('category-stats').replaceChildren(...stats.categories.map(({ name, count }) => barRow(name, count, stats.count)));
+  $('chain-stats').replaceChildren(...stats.chains.map(({ name, count }) => barRow(name, count, stats.count)));
   if (selectedSlug && !filteredRows.some((row) => row.slug === selectedSlug)) closeDetail();
   renderTable();
   renderSelection();

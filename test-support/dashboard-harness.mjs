@@ -7,6 +7,7 @@ const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const appSource = readFileSync(join(repoRoot, 'dashboard', 'app.js'), 'utf8');
 const researchSource = readFileSync(join(repoRoot, 'dashboard', 'research.js'), 'utf8');
 const auditSource = readFileSync(join(repoRoot, 'dashboard', 'audit.js'), 'utf8');
+const simulatorSource = readFileSync(join(repoRoot, 'dashboard', 'simulator.js'), 'utf8');
 const html = readFileSync(join(repoRoot, 'dashboard', 'index.html'), 'utf8');
 
 class Element {
@@ -71,6 +72,8 @@ export function bootDashboard(data) {
   vm.runInContext(researchSource, context);
   vm.runInContext(appSource, context);
   vm.runInContext(auditSource, context);
+  vm.runInContext(simulatorSource, context);
+  elements.$sim = window.FarmSimulator;
   elements.$model = window.TokenScopeModel;
   elements.$document = document;
   elements.$downloads = downloads;

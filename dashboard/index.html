@@ -15,7 +15,7 @@
   </header>
   <main>
     <section class="hero">
-      <div><p class="eyebrow">RESEARCH TERMINAL / MODEL B</p><h1>Find the signal.<br><em>Understand the uncertainty.</em></h1><p class="lede">Explore emerging DeFi protocols, compare hypothetical token valuations and investigate the evidence behind each opportunity.</p></div>
+      <div><h1>DeFi <em>Launch Intelligence</em></h1><p class="lede">Explore hypothetical valuations, evidence and farm scenarios across the frozen snapshot.</p></div>
       <div class="hero-stat"><span>PROTOCOLS IN SCOPE</span><b id="total">—</b><small id="coverage-label">Snapshot-based research</small></div>
     </section>
     <section class="summary" aria-label="Research overview">
@@ -53,8 +53,8 @@
       <details class="breakdowns"><summary>Category &amp; blockchain distribution</summary><p class="note">Counts reflect the filtered set. A protocol can belong to several chains; chain counts overlap.</p><div class="breakdown-grid"><div><h3>By category</h3><div id="category-stats"></div></div><div><h3>By blockchain</h3><div id="chain-stats"></div></div></div></details>
       <div class="compare-tray"><div><strong id="compare-count">0 / 3 selected</strong><div id="selection-chips" class="chips"></div></div><div class="actions"><button id="compare-open" class="primary" type="button" disabled>Compare selected</button><button id="compare-clear" type="button" disabled>Clear selection</button></div></div>
       <p id="selection-status" class="note" role="status" aria-live="polite"></p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Protocol results; scroll for additional columns and rows">
-        <table class="radar-table"><caption class="sr-only">Hypothetical valuations from the frozen snapshot. Select up to three protocols for comparison.</caption><thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Category / chain</th><th scope="col">TVL / 7d</th><th scope="col">Implied MCAP</th><th scope="col">Sources</th><th scope="col">Compare</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="rows"></tbody></table>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Protocol results">
+        <table class="radar-table"><thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Category / chain</th><th scope="col">TVL / 7d</th><th scope="col">Implied MCAP</th><th scope="col">Sources</th><th scope="col">Compare</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="rows"></tbody></table>
       </div>
       <div id="empty" class="empty" hidden>No protocols match. Widen the ranges or reset your filters.</div>
     </section>
@@ -89,6 +89,6 @@
     </section>
   </main>
   <footer><strong>TokenScope</strong><span>OFFLINE RESEARCH · NO LIVE PRICES</span></footer>
-  <script src="z-data.js"></script><script src="research.js"></script><script src="app.js"></script><script src="audit.js"></script>
+  <script src="z-data.js"></script><script src="research.js"></script><script src="app.js"></script><script src="audit.js"></script><script src="simulator.js"></script>
 </body>
 </html>

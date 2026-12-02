@@ -198,3 +198,52 @@ test('roadmaps distinguish reviewed sources from live verification and Escape re
   assert.equal(ui.rows.children.length, 1);
   assert.match(ui.rows.textContent, /Alpha/);
 });
+
+test('farm simulator reconciles net, break-even, no-airdrop and marginal changes', () => {
+  const { calculate, variants, sensitivity, parse, assess } = bootDashboard(fixture).$sim;
+  const input = { capital: 100, days: 365, gas: 2, bridge: 3, trade: 5, minutes: 30, rate: 10, reward: 40, loss: 5 };
+  const result = calculate(input);
+  assert.deepEqual({ ...result }, { costs: 10, opportunity: 10, lost: 5, breakEven: 25, net: 15, noAirdrop: -25, hourly: 30, onCapital: 15 });
+  assert.equal(calculate({ ...input, reward: 0 }).net, result.noAirdrop);
+  assert.equal(calculate({ ...input, reward: result.breakEven }).net, 0);
+  const cases = variants(input);
+  assert.deepEqual(Array.from(cases, ([label, row]) => [label, row.net]), [['Conservative', -10], ['Base', 15], ['Optimistic', 40]]);
+  assert.equal(variants({ ...input, loss: 90 })[0][1].lost, 100);
+  assert.deepEqual(Array.from(sensitivity(input), (row) => Array.from(row)), [
+    ['Capital', 18.75, 15, 11.25], ['Direct fees', 17.5, 15, 12.5], ['Reward', 5, 15, 25],
+  ]);
+  assert.equal(calculate({ ...input, minutes: 0 }).hourly, null);
+  assert.equal(calculate({ ...input, capital: 0 }).onCapital, null);
+  assert.deepEqual(Array.from(parse({ ...input, gas: '', loss: 101, days: -1 }).missing), ['Holding (days)', 'Gas (USD)', 'Principal loss (%)']);
+  assert.equal(parse({ ...input, gas: '0' }).valid.gas, 0);
+  assert.equal(assess('documented_path'), 'Insufficient evidence');
+  assert.equal(assess('conditional_review', result), 'Insufficient evidence');
+  assert.equal(assess('research_required', result), 'Research required');
+  assert.equal(assess('documented_path', result), 'Positive scenario');
+  assert.equal(assess('documented_path', calculate({ ...input, reward: 0 })), 'Below break-even');
+});
+
+test('simulator preserves protocol inputs, updates live and resets unknown fees to blank', () => {
+  const data = structuredClone(fixture);
+  for (const row of data.rows.slice(0, 2)) row.farm_plan = buildFarmPlan(row, { evidence_quality: 'A', farm_plan_status: 'plan_from_official_docs', sources: ['https://example.invalid/docs'] });
+  const ui = bootDashboard(data);
+  function find(root, predicate) {
+    if (predicate(root)) return root;
+    return root.children.map((child) => find(child, predicate)).find(Boolean);
+  }
+  const byId = (id) => find(ui.detail, (el) => el.id === id);
+  const byText = (term) => find(ui.detail, (el) => el.tagName === 'BUTTON' && el.textContent === term);
+  const open = (index) => ui.rows.children[index].children.at(-1).children[0].click();
+  open(0);
+  assert.equal(byId('sim-gas').value, '');
+  assert.match(byId('sim-output').textContent, /Insufficient evidence/);
+  byText('Load illustration').click();
+  assert.match(byId('sim-output').textContent, /Positive scenario/);
+  const reward = byId('sim-reward'); reward.value = '0'; reward.dispatch('input');
+  assert.match(byId('sim-output').textContent, /Below break-even/);
+  open(1); assert.equal(byId('sim-reward').value, '');
+  open(0); assert.equal(byId('sim-reward').value, '0');
+  byText('Reset Scenario').click();
+  assert.equal(byId('sim-gas').value, '');
+  assert.doesNotMatch(byId('sim-output').textContent, /\$0\.00/);
+});

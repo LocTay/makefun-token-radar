@@ -35,7 +35,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   const files = [
     'board.json', 'dashboard-data.json', 'candidate-selection.json', 'intelligence.json', 'model-validation.json', 'candidate-review.json',
-    'data.js', 'snapshot-audit.json', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/audit.js', 'dashboard/z-data.js', 'dossier.json',
+    'data.js', 'snapshot-audit.json', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/audit.js', 'dashboard/simulator.js', 'dashboard/z-data.js', 'dossier.json',
     'screenshots/01-board.png', 'screenshots/02-detail.png', 'screenshots/03-filtered.png',
   ];
   for (const file of files) assert.deepEqual(readFileSync(join(outputDirs[0], file)), readFileSync(join(outputDirs[1], file)), `${file} must be byte-identical`);
@@ -82,15 +82,15 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.equal(sidecar.rows.length, board.length);
   assert.equal(dossier.schema, 'makefun/dossier/v1');
   assert.deepEqual(dossier.images.map((image) => image.name), ['01-board.png', '02-detail.png', '03-filtered.png']);
-  for (const file of ['index.html', 'app.js', 'app.css', 'research.js', 'audit.js']) {
+  for (const file of ['index.html', 'app.js', 'app.css', 'research.js', 'audit.js', 'simulator.js']) {
     assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', file)), readFileSync(join(repoRoot, 'dashboard', file)));
   }
   const generatedDataJs = Buffer.from(`window.TOKENSCOPE_DATA=${JSON.stringify(sidecar)};\n`);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'data.js')), generatedDataJs);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'z-data.js')), generatedDataJs);
   assert(Buffer.byteLength(dossier.text, 'utf8') <= 65_536);
-  assert(Buffer.byteLength(dossier.text, 'utf8') < 55_000);
-  for (const file of ['app.css', 'app.js', 'audit.js', 'index.html', 'research.js']) {
+  assert(Buffer.byteLength(dossier.text, 'utf8') < 62_000);
+  for (const file of ['app.css', 'app.js', 'audit.js', 'index.html', 'research.js', 'simulator.js']) {
     assert(dossier.text.includes(readFileSync(join(repoRoot, 'dashboard', file), 'utf8')), `${file} must fit whole in the dossier text`);
   }
   for (const image of dossier.images) {
