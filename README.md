@@ -6,11 +6,11 @@
 
 TokenScope is an offline research engine and board generator for Make.fun's **Build the best token launch radar** bounty. It ranks a mandatory watchlist plus reviewed outsider protocols by hypothetical token market capitalization, with empirical error ranges and source-backed research plans.
 
-**Stage 4 status:** TokenScope covers 100 protocols, including all 40 watchlist entries. The offline dashboard compares up to three protocols, filters and exports results as CSV, and presents Model B uncertainty, snapshot comparables and research roadmaps.
-
-**V2 audit:** The Pre-token Radar lists every required Kit slug and its board rank. Recorded Tokens separates priced and unpriced token records from uncertain evidence. The Model panel recomputes each board valuation from frozen inputs and the full fitted parameters. See the [Stage 6A audit](docs/STAGE6A_AUDIT.md).
+**V2 coverage:** The Pre-token Radar ranks 100 protocols, including all 40 watchlist slugs in the official 2026-11-14 snapshot. The snapshot audit accounts for all 758 protocols. Recorded Tokens separates priced and unpriced records from uncertain token evidence. The Model panel recomputes all 100 implied market caps from frozen inputs and the fitted parameters. The board supports sorting, filtering, comparison of up to three protocols and filtered CSV export. See the [final V2 audit](docs/STAGE6D_FINAL_AUDIT.md).
 
 **Farm Intelligence:** Every ranked protocol has a source-linked plan with deployment checks, fees versus principal, preflight time and stop conditions. Use Farm readiness to filter by documentation coverage. See [Farm research](docs/FARM_RESEARCH.md).
+
+**Farm Simulator:** Open a protocol's details to model capital, time, fees, opportunity cost, a hypothetical reward and principal loss. The simulator shows break-even, no-airdrop results, three scenarios and sensitivity to capital, fees and reward. Unknown fees start blank. Inputs and results run entirely in the browser without a wallet.
 
 ## Project files
 
@@ -41,7 +41,7 @@ Set `MAKEFUN_SNAPSHOT` and `TOKENSCOPE_SNAPSHOT` to the official snapshot path, 
 node --test test/*.test.mjs
 ```
 
-Tests cover snapshot validation, watchlist coverage, farm steps, offline byte-for-byte reproducibility, dossier content, comparison limits, filter intersections, CSV and missing values.
+Tests cover snapshot and board validation, watchlist coverage, offline byte-for-byte reproducibility, dossier content, valuation replay, filtering, comparison, safe CSV export, missing data and simulator calculations.
 
 ## Method and limits
 
