@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bootDashboard } from '../test-support/dashboard-harness.mjs';
+import { bootDashboard, bootResearch } from '../test-support/dashboard-harness.mjs';
 
 function protocol(rank, slug, name, category, chains, tvl, value, watchlist = false) {
   return {
@@ -69,4 +69,126 @@ test('dashboard renders a protocol dossier and closes it when filters exclude th
   ui.category.value = 'Lending'; ui.category.dispatch('change');
   assert.equal(ui.detail.hidden, true);
   assert.equal(ui.rows.children.length, 2);
+});
+
+test('numeric filters are inclusive, intersect with evidence and reject inverted or invalid bounds', () => {
+  const core = bootResearch();
+  const data = structuredClone(fixture);
+  data.rows[1].evidence.quality = 'B';
+  const before = structuredClone(data);
+  const match = core.explore(data.rows, { valueMin: '200', valueMax: '600', tvlMin: '300', tvlMax: '500', evidence: 'partial' });
+  assert.deepEqual(Array.from(match.rows, (row) => row.slug), ['beta']);
+  for (const filters of [{ valueMin: '601', valueMax: '600' }, { tvlMin: '-1' }, { tvlMax: 'Infinity' }, { valueMax: 'garbage' }]) {
+    const result = core.explore(data.rows, filters);
+    assert(result.error.length > 0);
+    assert.equal(result.rows.length, 0);
+  }
+  assert.equal(core.explore(data.rows, { valueMin: '0' }).rows.length, 4);
+  assert.deepEqual(data, before);
+});
+
+test('growth sorting retains missing values at the end and statistics count each chain once per protocol', () => {
+  const core = bootResearch();
+  const data = structuredClone(fixture);
+  data.rows[0].change_7d = null;
+  data.rows[1].change_7d = -7;
+  data.rows[2].change_7d = 0;
+  data.rows[1].chains.push('Base');
+  assert.deepEqual(Array.from(core.explore(data.rows, { sort: 'growth' }).rows, (row) => row.slug), ['unsafe-name', 'gamma', 'beta', 'alpha']);
+  const stats = core.summarize(data.rows);
+  assert.equal(stats.medianValue, 400);
+  assert.equal(stats.categories.find((group) => group.name === 'DEXs').count, 2);
+  assert.equal(stats.chains.find((group) => group.name === 'Base').count, 2);
+  assert.equal(stats.chains.reduce((sum, group) => sum + group.count, 0), 5);
+  assert.equal(core.summarize([]).medianValue, null);
+});
+
+test('comparison caps selection at three, persists through filtering and renders the selected values', () => {
+  const ui = bootDashboard(fixture);
+  const choose = (index, checked) => {
+    const checkbox = ui.rows.children[index].children[6].children[0];
+    checkbox.checked = checked; checkbox.dispatch('change');
+  };
+  choose(0, true); choose(1, true); choose(2, true);
+  assert.equal(ui.$document.activeElement, ui.rows.children[2].children[6].children[0]);
+  assert.equal(ui['compare-count'].textContent, '3 / 3 selected');
+  assert.equal(ui.rows.children[3].children[6].children[0].disabled, true);
+  choose(3, true);
+  assert.equal(ui['compare-count'].textContent, '3 / 3 selected');
+  assert.match(ui['selection-status'].textContent, /up to 3/);
+  ui['compare-open'].click();
+  assert.equal(ui.comparison.hidden, false);
+  assert.match(ui['comparison-content'].textContent, /Alpha/);
+  assert.match(ui['comparison-content'].textContent, /\$1,000/);
+  assert.match(ui['comparison-content'].textContent, /Contract risk/);
+  assert.match(ui['comparison-content'].textContent, /peer-one/);
+  ui.search.value = 'no match'; ui.search.dispatch('input');
+  assert.equal(ui['compare-count'].textContent, '3 / 3 selected');
+  assert.match(ui['selection-status'].textContent, /3 selected protocol/);
+  ui['selection-chips'].children[0].click();
+  assert.equal(ui['compare-count'].textContent, '2 / 3 selected');
+  assert.doesNotMatch(ui['comparison-content'].textContent, /Alpha/);
+  ui['compare-clear'].click();
+  assert.equal(ui['compare-open'].disabled, true);
+  assert.match(ui['comparison-content'].textContent, /at least two/);
+});
+
+test('shared log scale preserves endpoints and includes missingness contributions without changing source data', () => {
+  const core = bootResearch();
+  const rows = structuredClone(fixture.rows);
+  const before = structuredClone(rows);
+  const axis = core.rangeAxis(rows);
+  assert.equal(core.rangePosition(10 ** axis.min, axis), 0);
+  assert.equal(core.rangePosition(10 ** axis.max, axis), 100);
+  assert.equal(core.rangePosition(10 ** ((axis.min + axis.max) / 2), axis), 50);
+  assert.equal(core.rangePosition(null, axis), null);
+  assert(rows.every((row) => core.rangePosition(row.valuation_range_usd.lower, axis) < core.rangePosition(row.valuation_range_usd.upper, axis)));
+  const drivers = core.driverRows({ valuation_drivers: [
+    { driver: 'protocol_age', log_contribution: -0.2, missing_indicator_effect: 0.04 },
+    { driver: 'model_intercept', log_contribution: 12 },
+  ] });
+  assert.equal(drivers.length, 2);
+  assert.equal(drivers[1].value, 0.04);
+  assert.deepEqual(rows, before);
+});
+
+test('CSV exports the current filtered set with exact raw values, escaped cells and safe spreadsheet text', async () => {
+  const data = structuredClone(fixture);
+  data.rows[1].name = ' =HYPERLINK("unsafe")\nquoted, name';
+  const core = bootResearch();
+  const csv = core.csv([data.rows[1]], '2026-11-14');
+  assert.match(csv, /"' =HYPERLINK\(""unsafe""\)/);
+  assert.match(csv, /"300","2.5","600","300","1200"/);
+  const ui = bootDashboard(data);
+  ui.chain.value = 'Solana'; ui.chain.dispatch('change');
+  ui.export.click();
+  assert.equal(ui.$downloads.length, 1);
+  const downloaded = await ui.$downloads[0].text();
+  assert.match(downloaded, /"beta"/);
+  assert.doesNotMatch(downloaded, /"alpha"/);
+  ui['value-min'].value = '900'; ui['value-max'].value = '800'; ui['value-max'].dispatch('input');
+  assert.equal(ui.export.disabled, true);
+  assert.equal(ui['filter-error'].hidden, false);
+  ui.export.click();
+  assert.equal(ui.$downloads.length, 1);
+});
+
+test('roadmaps distinguish reviewed sources from live verification and Escape returns to the opener', () => {
+  const data = structuredClone(fixture);
+  data.rows[0].evidence.farm_plan_status = 'plan_from_official_docs';
+  data.rows[0].farm_steps[0] += ' Cost: $0 read-only; 15 min.';
+  const ui = bootDashboard(data);
+  const opener = ui.rows.children[0].children.at(-1).children[0];
+  opener.click();
+  assert.match(ui.detail.textContent, /Source-backed research plan/);
+  assert.match(ui.detail.textContent, /Planning time: 15 min/);
+  assert.match(ui.detail.textContent, /not verified transaction costs/);
+  assert.match(ui.detail.textContent, /Live terms require verification/);
+  assert.match(ui.detail.textContent, /not causal impacts/);
+  ui.$document.dispatch('keydown', { key: 'Escape' });
+  assert.equal(ui.detail.hidden, true);
+  assert.equal(ui.$document.activeElement, opener);
+  ui.rows.children[1].children.at(-1).children[0].click();
+  assert.match(ui.detail.textContent, /Further research required/);
+  assert.doesNotMatch(ui.detail.textContent, /Source-backed research plan/);
 });

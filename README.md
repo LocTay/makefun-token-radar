@@ -2,7 +2,7 @@
 
 TokenScope is an offline research engine and board generator for Make.fun's **Build the best token launch radar** bounty. It ranks a mandatory watchlist plus reviewed outsider protocols by hypothetical token market capitalization, with empirical error ranges and source-backed research plans.
 
-**Stage 3A status:** the 100-row board and evidence sidecar are implemented and validated against the frozen snapshot. The full dashboard, screenshots and dossier are not part of this stage.
+**Stage 4 status:** TokenScope covers 100 protocols, including all 40 watchlist entries. The offline dashboard compares up to three protocols, filters and exports results as CSV, and presents Model B uncertainty, snapshot comparables and research roadmaps.
 
 ## Project files
 
@@ -23,7 +23,7 @@ Requires Node.js 22.18 or later. Pass the Kit snapshot explicitly:
 node main.ts --input <KIT_DIR>/input/snapshot.json --output output/local-run
 ```
 
-The output includes `board.json`, `dashboard-data.json`, `candidate-selection.json`, `intelligence.json`, `model-validation.json` and candidate review files. No network access is used by the program. The board uses the validated Model B and Kit's exact `BoardRow` field shape.
+Open `output/local-run/dashboard/index.html` in a browser after generation. The output includes `board.json`, `dashboard-data.json`, `dossier.json`, three browser screenshots and the underlying research files. The program runs offline and maintains the Kit's `BoardRow` schema.
 
 ## Tests
 
@@ -33,7 +33,7 @@ Set `MAKEFUN_SNAPSHOT` and `TOKENSCOPE_SNAPSHOT` to the official snapshot path, 
 node --test test/*.test.mjs
 ```
 
-Tests cover snapshot validation, full watchlist/row coverage, board shape, ordering, farm-step constraints and byte-for-byte repeatability.
+Tests cover snapshot validation, watchlist coverage, farm steps, offline byte-for-byte reproducibility, dossier content, comparison limits, filter intersections, CSV and missing values.
 
 ## Method and limits
 

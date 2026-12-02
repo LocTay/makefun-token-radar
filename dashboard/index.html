@@ -1,14 +1,78 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TokenScope — Launch Intelligence</title><link rel="stylesheet" href="app.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Offline DeFi research: compare hypothetical valuations, inspect uncertainty and plan source-backed research.">
+  <title>TokenScope — DeFi Launch Intelligence</title>
+  <link rel="stylesheet" href="app.css">
+</head>
 <body>
-<header class="top"><a class="brand" href="#radar"><span class="mark">T</span><span>TOKENSCOPE<small>DEFI LAUNCH INTELLIGENCE</small></span></a><nav><a href="#radar">Radar</a><a href="#method">Methodology</a></nav><span class="snapshot">SNAPSHOT · 14 NOV 2026</span></header>
-<main>
-<section class="hero"><div><p class="eyebrow">ONCHAIN RESEARCH TERMINAL <i></i> MODEL B</p><h1>Find the signal <em>before the launch.</em></h1><p class="lede">Snapshot-based estimates of hypothetical token market capitalization across emerging DeFi protocols.</p></div><div class="hero-stat"><span>PROTOCOLS TRACKED</span><b id="total">—</b><small>40 / 40 mandatory watchlist · 60 screened outsiders</small></div></section>
-<section class="summary"><article><span>TOP IMPLIED VALUE</span><b id="top-value">—</b><small id="top-name">—</small></article><article><span>MODEL</span><b>Robust Ridge</b><small>Cross-sectional comparable fit</small></article><article><span>VALIDATION</span><b>1.64 <small>log MAE</small></b><small>128 comparable protocols · LOO</small></article><article><span>UNCERTAINTY</span><b>Wide ranges</b><small>90th-percentile OOF error envelope</small></article></section>
-<section id="radar" class="panel"><div class="section-head"><div><p class="eyebrow">01 / MARKET MAP</p><h2>Launch radar</h2></div><span class="count" id="shown">100 protocols</span></div><div class="controls"><input id="search" type="search" placeholder="Search protocols, chains, categories…" aria-label="Search protocols"><select id="category"><option value="">All categories</option></select><select id="chain"><option value="">All chains</option></select><select id="watch"><option value="">All coverage</option><option value="mandatory_watchlist">Watchlist</option><option value="screened_outsider">Screened outsiders</option></select><select id="sort"><option value="rank">Ranked by value</option><option value="name">Name A–Z</option><option value="tvl">TVL high to low</option></select><button id="reset" class="reset" type="button">Reset filters</button></div><div class="table-wrap"><table><colgroup><col style="width:6%"><col style="width:22%"><col style="width:14%"><col style="width:17%"><col style="width:13%"><col style="width:14%"><col style="width:10%"><col style="width:7%"></colgroup><thead><tr><th>RANK</th><th>PROTOCOL</th><th>CATEGORY</th><th>CHAIN</th><th>TVL</th><th>IMPLIED MCAP</th><th>RESEARCH</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div id="empty" class="empty" hidden>No protocols match these filters.</div></section>
-<section class="panel chart-panel"><div class="section-head"><div><p class="eyebrow">TOP 10 · MODEL B</p><h2>Implied market capitalization</h2></div></div><div id="top-chart" class="top-chart"></div></section>
-<section id="detail" class="panel detail" hidden></section>
-<section id="method" class="method"><p class="eyebrow">02 / HOW TO READ THE RADAR</p><h2>Useful estimates. <em>Honest uncertainty.</em></h2><div class="method-grid"><article><b>01</b><h3>Model B</h3><p>Huber robust log-linear ridge using snapshot TVL, seven-day growth, protocol age, chain breadth and category effects. Missing fields stay explicit.</p></article><article><b>02</b><h3>Validated out of fold</h3><p>Leave-one-out and leave-one-category-out validation on 128 token-bearing comparables. This is cross-sectional validation, not a temporal backtest.</p></article><article><b>03</b><h3>Ranges are wide by design</h3><p>The interval uses the larger empirical 90th-percentile absolute log error. It is not a token-launch probability, airdrop forecast or profit estimate.</p></article><article><b>04</b><h3>Snapshot first</h3><p>Ranks use the 14 Nov 2026 snapshot only. Later source reviews help verify identity and risks; they do not change valuation.</p></article></div><p class="disclaimer">Research information only. No token launch, reward, safety or return is promised. Verify current contracts, eligibility, liquidity and withdrawal terms before interacting.</p></section>
-</main><footer>TOKENSCOPE <span>OFFLINE RESEARCH · MODEL B · SNAPSHOT 2026-11-14</span></footer><script src="data.js"></script><script src="app.js"></script>
-</body></html>
+  <a class="skip-link" href="#radar">Skip to explorer</a>
+  <header class="top">
+    <a class="brand" href="#"><span class="mark">T</span><span>TokenScope<small>DEFI LAUNCH INTELLIGENCE</small></span></a>
+    <nav aria-label="Main navigation"><a href="#radar">Explorer</a><button id="compare-nav" type="button">Compare</button><a href="#method">Method</a></nav>
+    <span class="snapshot" id="snapshot-label">OFFLINE SNAPSHOT</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">RESEARCH TERMINAL / MODEL B</p><h1>Find the signal.<br><em>Understand the uncertainty.</em></h1><p class="lede">Explore emerging DeFi protocols, compare hypothetical token valuations and investigate the evidence behind each opportunity.</p></div>
+      <div class="hero-stat"><span>PROTOCOLS IN SCOPE</span><b id="total">—</b><small id="coverage-label">Snapshot-based research</small></div>
+    </section>
+    <section class="summary" aria-label="Research overview">
+      <article><span>HIGHEST IMPLIED MCAP</span><b id="top-value">—</b><small id="top-name">—</small></article>
+      <article><span>VALUATION MODEL</span><b>Huber + ridge</b><small>Hypothetical token market cap</small></article>
+      <article><span>CALIBRATION SAMPLE</span><b id="sample-count">—</b><small>Cross-sectional, out of fold</small></article>
+      <article><span>ERROR ENVELOPE</span><b id="error-factor">Wide ranges</b><small>Not guaranteed future coverage</small></article>
+    </section>
+    <section id="comparison" class="panel comparison" aria-labelledby="comparison-title" hidden>
+      <div class="section-head"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="comparison-title" tabindex="-1">Protocol comparison</h2></div><button id="compare-close" type="button">Close comparison</button></div>
+      <p class="note">Select up to three protocols in the explorer. Comparison preserves snapshot values and the full empirical ranges.</p>
+      <div id="comparison-content"></div>
+    </section>
+    <section id="detail" class="panel detail" aria-label="Protocol research dossier" hidden></section>
+    <section id="radar" class="panel" aria-labelledby="explorer-title">
+      <div class="section-head"><div><p class="eyebrow">OPPORTUNITY EXPLORER</p><h2 id="explorer-title">Launch radar</h2></div><span class="count" id="shown" role="status" aria-live="polite"></span></div>
+      <div class="controls">
+        <label class="search-field">Search<input id="search" type="search" placeholder="Protocol, category or blockchain"></label>
+        <label>Category<select id="category"><option value="">All categories</option></select></label>
+        <label>Blockchain<select id="chain"><option value="">All blockchains</option></select></label>
+        <label>Source verification<select id="evidence"><option value="">All evidence</option><option value="verified">Verified sources</option><option value="partial">Partial evidence</option><option value="unverified">Unverified</option></select></label>
+        <label>Coverage<select id="watch"><option value="">All coverage</option><option value="mandatory_watchlist">Watchlist</option><option value="screened_outsider">Screened outsiders</option></select></label>
+      </div>
+      <div class="controls numeric-controls">
+        <fieldset><legend>Implied MCAP · USD</legend><label><span class="sr-only">Minimum implied market cap in USD</span><input id="value-min" type="number" min="0" step="any" placeholder="Minimum"></label><span>to</span><label><span class="sr-only">Maximum implied market cap in USD</span><input id="value-max" type="number" min="0" step="any" placeholder="Maximum"></label></fieldset>
+        <fieldset><legend>TVL · USD</legend><label><span class="sr-only">Minimum TVL in USD</span><input id="tvl-min" type="number" min="0" step="any" placeholder="Minimum"></label><span>to</span><label><span class="sr-only">Maximum TVL in USD</span><input id="tvl-max" type="number" min="0" step="any" placeholder="Maximum"></label></fieldset>
+        <label>Sort by<select id="sort"><option value="rank">Implied MCAP: high to low</option><option value="value-low">Implied MCAP: low to high</option><option value="tvl">TVL: high to low</option><option value="growth">7d TVL growth</option><option value="name">Name A–Z</option></select></label>
+        <button id="reset" type="button">Reset filters</button><button id="export" type="button">Export CSV</button>
+      </div>
+      <p id="filter-error" class="error" role="alert" hidden></p>
+      <div class="explorer-meta"><p id="filter-summary"></p><p class="note">Source verification describes research evidence, not safety or reward eligibility.</p></div>
+      <details class="breakdowns"><summary>Category &amp; blockchain distribution</summary><p class="note">Counts reflect the filtered set. A protocol can belong to several chains; chain counts overlap.</p><div class="breakdown-grid"><div><h3>By category</h3><div id="category-stats"></div></div><div><h3>By blockchain</h3><div id="chain-stats"></div></div></div></details>
+      <div class="compare-tray"><div><strong id="compare-count">0 / 3 selected</strong><div id="selection-chips" class="chips"></div></div><div class="actions"><button id="compare-open" class="primary" type="button" disabled>Compare selected</button><button id="compare-clear" type="button" disabled>Clear selection</button></div></div>
+      <p id="selection-status" class="note" role="status" aria-live="polite"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Protocol results; scroll for additional columns and rows">
+        <table class="radar-table"><caption class="sr-only">Hypothetical valuations from the frozen snapshot. Select up to three protocols for comparison.</caption><thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Category / chain</th><th scope="col">TVL / 7d</th><th scope="col">Implied MCAP</th><th scope="col">Sources</th><th scope="col">Compare</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div id="empty" class="empty" hidden>No protocols match. Widen the ranges or reset your filters.</div>
+    </section>
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="section-head"><div><p class="eyebrow">VALUATION INTELLIGENCE</p><h2 id="chart-title">Point estimates in context</h2></div><span class="count">Top 10 of filtered results</span></div>
+      <p class="note">Shared logarithmic USD axis. The line is the full empirical error envelope; the diamond is the Model B estimate. Wide overlap makes fine rank differences uncertain.</p>
+      <div id="chart-axis" class="chart-axis"></div><div id="top-chart" class="top-chart"></div>
+    </section>
+    <section id="method" class="method">
+      <p class="eyebrow">RESEARCH FRAMEWORK</p><h2>Useful estimates.<br><em>Honest uncertainty.</em></h2>
+      <div class="method-grid">
+        <article><h3>Conditional valuation</h3><p>Model B estimates market capitalization if a protocol had a token. It does not estimate token price, FDV, launch probability, airdrop eligibility or profit.</p></article>
+        <article><h3>Empirical error, not certainty</h3><p>Ranges use the 90th percentile of absolute out-of-fold log error. Sparse categories use the wider LOO or category-holdout calibration. This does not guarantee 90% coverage of future outcomes.</p></article>
+        <article><h3>Peers provide context</h3><p>Named peers share the snapshot category and are ordered by feature distance. Model B fits across the training set; it does not simply average the listed peers. Category labels can hide substantial economic differences.</p></article>
+        <article><h3>One snapshot, known limits</h3><p>There is no temporal backtest, revenue, token supply or tokenomics in this model. Model B was selected for valuation error, not superior rank stability. Later source reviews never change its estimates.</p></article>
+      </div>
+      <p class="disclaimer">Research information only. Null token fields do not prove a protocol has no token today. Farm roadmaps are due-diligence tasks; live access, fees, eligibility and exit terms require fresh verification.</p>
+    </section>
+  </main>
+  <footer><strong>TokenScope</strong><span>OFFLINE RESEARCH · NO LIVE PRICES</span></footer>
+  <script src="z-data.js"></script><script src="research.js"></script><script src="app.js"></script>
+</body>
+</html>

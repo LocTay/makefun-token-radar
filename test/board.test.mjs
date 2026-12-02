@@ -32,7 +32,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   const files = [
     'board.json', 'dashboard-data.json', 'candidate-selection.json', 'intelligence.json', 'model-validation.json', 'candidate-review.json',
-    'data.js', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/data.js', 'dossier.json',
+    'data.js', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/z-data.js', 'dossier.json',
     'screenshots/01-board.png', 'screenshots/02-detail.png', 'screenshots/03-filtered.png',
   ];
   for (const file of files) assert.deepEqual(readFileSync(join(outputDirs[0], file)), readFileSync(join(outputDirs[1], file)), `${file} must be byte-identical`);
@@ -45,6 +45,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   const policy = JSON.parse(readFileSync(join(repoRoot, 'data', 'selection-policy.json'), 'utf8'));
   const exclusionEvidence = JSON.parse(readFileSync(join(repoRoot, 'data', 'exclusion-evidence.json'), 'utf8')).protocols;
   const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8'));
+  const candidates = new Map(JSON.parse(readFileSync(join(outputDirs[0], 'intelligence.json'), 'utf8')).candidates.map((row) => [row.slug, row]));
   const expectedFields = ['rank', 'slug', 'name', 'category', 'chains', 'tvl_usd', 'change_7d', 'mcap_usd', 'listed_at', 'gecko_id', 'symbol', 'token_status', 'age_days', 'implied_value_usd', 'model', 'farm_steps'];
 
   assert.equal(board.length, 100);
@@ -78,16 +79,24 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.equal(sidecar.rows.length, board.length);
   assert.equal(dossier.schema, 'makefun/dossier/v1');
   assert.deepEqual(dossier.images.map((image) => image.name), ['01-board.png', '02-detail.png', '03-filtered.png']);
-  for (const file of ['index.html', 'app.js', 'app.css']) {
+  for (const file of ['index.html', 'app.js', 'app.css', 'research.js']) {
     assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', file)), readFileSync(join(repoRoot, 'dashboard', file)));
   }
   const generatedDataJs = Buffer.from(`window.TOKENSCOPE_DATA=${JSON.stringify(sidecar)};\n`);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'data.js')), generatedDataJs);
-  assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'data.js')), generatedDataJs);
-  for (const image of dossier.images) {
-    assert.deepEqual(Buffer.from(image.base64, 'base64'), readFileSync(join(repoRoot, 'screenshots', image.name)));
+  assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'z-data.js')), generatedDataJs);
+  for (const file of ['app.css', 'app.js', 'index.html', 'research.js']) {
+    assert(dossier.text.includes(readFileSync(join(repoRoot, 'dashboard', file), 'utf8')), `${file} must fit whole in the dossier text`);
   }
-  assert(statSync(join(outputDirs[0], 'dossier.json')).size <= 4 * 1024 * 1024);
+  for (const image of dossier.images) {
+    const bytes = Buffer.from(image.base64, 'base64');
+    assert.deepEqual(bytes, readFileSync(join(repoRoot, 'screenshots', image.name)));
+    assert(bytes.length <= 512 * 1024);
+    assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+    const dimensions = [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+    assert(Math.max(...dimensions) <= 1440 && Math.min(...dimensions) >= 800);
+  }
+  assert(statSync(join(outputDirs[0], 'dossier.json')).size <= 1.5 * 1024 * 1024);
   const dashboard = bootDashboard(sidecar);
   assert.equal(dashboard.total.textContent, '100');
   assert.equal(dashboard.rows.children.length, 100);
@@ -111,6 +120,17 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
     assert.equal(typeof row.evidence.protocol_identity, 'string');
     assert.equal(typeof row.evidence.token_metadata_status, 'string');
     assert.equal(row.evidence.post_snapshot_facts_used_in_valuation, false);
+    const candidate = candidates.get(row.slug);
+    assert.deepEqual(row.valuation_range_usd, candidate.valuation_range_usd);
+    assert.deepEqual(row.valuation_drivers, candidate.valuation_drivers);
+    assert.deepEqual(row.comparable_protocols.slugs, candidate.comparable_protocols.slugs);
+    for (const peer of row.comparable_protocols.details) {
+      const original = snapshot.protocols.find((protocol) => protocol.slug === peer.slug);
+      assert.equal(peer.category, row.category);
+      assert.equal(peer.tvl_usd, original.tvl_usd);
+      assert.equal(peer.mcap_usd, original.mcap_usd);
+      assert(peer.mcap_usd > 0);
+    }
   }
   assert.equal(sidecar.rows.find((row) => row.slug === 'nonce-capital').evidence.quality, 'C');
   assert(statSync(join(outputDirs[0], 'board.json')).size <= 8 * 1024 * 1024);

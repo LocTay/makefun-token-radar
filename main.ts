@@ -66,7 +66,8 @@ if (process.argv.includes('--help')) {
     cpSync(join(repoRoot, 'dashboard'), join(outputDir, 'dashboard'), { recursive: true });
     cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });
     writeFileSync(join(outputDir, 'data.js'), `window.TOKENSCOPE_DATA=${JSON.stringify(dashboardData)};\n`, 'utf8');
-    writeFileSync(join(outputDir, 'dashboard', 'data.js'), `window.TOKENSCOPE_DATA=${JSON.stringify(dashboardData)};\n`, 'utf8');
+    // Keep the large data payload after UI source files in the dossier's alphabetical text budget.
+    writeFileSync(join(outputDir, 'dashboard', 'z-data.js'), `window.TOKENSCOPE_DATA=${JSON.stringify(dashboardData)};\n`, 'utf8');
     const { buildDossier } = await import('./vendor/makefun-board.ts');
     writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, { text_max_bytes: 65536, screenshots: { max: 4, max_bytes: 524288 }, dashboard: { max_files: 400, max_bytes: 4194304 } }));
     writeFileSync(join(outputDir, 'candidate-selection.json'), JSON.stringify(selectionReview, null, 2) + '\n', 'utf8');

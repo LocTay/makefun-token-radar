@@ -221,6 +221,7 @@ export function buildBoard(snapshot, intelligence, candidateReview, policy, rese
 
 export function buildDashboardData(snapshot, intelligence, board, researchData, policy = {}) {
   const bySlug = new Map(intelligence.candidates.map((row) => [row.slug, row]));
+  const snapshotBySlug = new Map(snapshot.protocols.map((row) => [row.slug, row]));
   const promotedBySlug = new Map((policy.promoted_ambiguous_outsiders ?? []).map((row) => [row.slug, row]));
   return {
     schema: 'tokenscope/dashboard-data/v1',
@@ -242,7 +243,17 @@ export function buildDashboardData(snapshot, intelligence, board, researchData, 
         watchlist_status: snapshot.watchlist.includes(row.slug) ? 'mandatory_watchlist' : 'screened_outsider',
         valuation_range_usd: model.valuation_range_usd,
         valuation_drivers: model.valuation_drivers,
-        comparable_protocols: model.comparable_protocols,
+        comparable_protocols: {
+          ...model.comparable_protocols,
+          selection_method: 'Up to five same-category token-bearing training comparables, ordered by snapshot feature distance: log TVL, chain breadth, transformed growth and log age. These are context peers, not weights used to calculate Model B.',
+          details: model.comparable_protocols.slugs.map((slug) => {
+            const peer = snapshotBySlug.get(slug);
+            if (!peer || !(peer.mcap_usd > 0)) throw new Error(`invalid snapshot comparable: ${slug}`);
+            return { slug, name: peer.name, category: peer.category, chains: peer.chains,
+              tvl_usd: peer.tvl_usd, mcap_usd: peer.mcap_usd, change_7d: peer.change_7d,
+              reason: 'Same snapshot category; selected by the existing feature-distance ordering.' };
+          }),
+        },
         model_confidence: model.confidence_indicator,
         snapshot_candidate_evidence: promotion ? {
           decision: 'promoted_ambiguous_family_representative',
@@ -257,6 +268,9 @@ export function buildDashboardData(snapshot, intelligence, board, researchData, 
           sources: research.sources ?? [],
           verification_date: research.verification_date ?? researchData.verification_date ?? null,
           farm_plan_status: research.farm_plan_status ?? 'research_only_unverified',
+          product: research.product ?? null,
+          activity: research.activity ?? null,
+          withdrawal: research.withdrawal ?? null,
           risks: research.risks ?? ['research_not_completed'],
           data_limitations: research.limitations ?? [],
           snapshot_as_of: snapshot.as_of,

@@ -1,5 +1,11 @@
 # Stage 3A validation checklist
 
+## Stage 4 update
+
+- [x] Browser flows covered three-protocol comparison, valuation and farm details, category and chain filters, distribution counts, numeric input validation, CSV download and layout at 390 px.
+- [x] Three fresh browser captures show the board, Steakhouse Financial detail and the verified RWA/Ethereum filter. The generator rebuilds the dossier from the current dashboard and screenshots.
+- [ ] Make.fun submission checks and signature remain pending. The Stage 3A results below are historical; use a fresh CLI report tied to the Stage 4 commit for transcript attribution.
+
 Updated 2026-12-01. `[x]` records an executed or directly verified check. A `[ ]` is a real outstanding item, not a passed test.
 
 ## Data and selection

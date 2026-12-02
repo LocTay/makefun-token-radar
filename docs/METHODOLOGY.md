@@ -85,3 +85,9 @@ Board chọn đủ 40 watchlist bắt buộc và 60 outsider: 58 outsider core c
 Valuation vẫn là hypothetical token market capitalization nếu protocol có token; đây không phải giá token, FDV, xác suất phát hành, airdrop eligibility hay lợi nhuận farm. Range dùng OOF q90 absolute-log-error như Stage 2, không thu hẹp theo kết quả board.
 
 Chi tiết source cutoff và quyết định outsider ở [CANDIDATE_SELECTION.md](CANDIDATE_SELECTION.md), [PROTOCOL_VERIFICATION.md](PROTOCOL_VERIFICATION.md), [SOURCE_REGISTRY.md](SOURCE_REGISTRY.md). Nội dung farm research xem [FARM_RESEARCH.md](FARM_RESEARCH.md).
+
+## Giai đoạn 4: cách đọc dashboard
+
+- Biểu đồ và bảng so sánh đặt ước lượng điểm cùng hai cận OOF trên trục log USD chung. Khoảng chồng lấn làm giảm ý nghĩa của chênh lệch nhỏ về thứ hạng. Biểu đồ drivers hiển thị đóng góp có dấu vào log(MCAP) và tách ảnh hưởng của chỉ báo thiếu dữ liệu.
+- Comparable hiển thị tối đa năm protocol có market cap quan sát dương trong cùng category. Thứ tự dựa trên khoảng cách TVL log, số chain, tăng trưởng đã biến đổi và tuổi. Danh sách dùng để đối chiếu với dự báo từ Model B, vốn fit trên toàn bộ mẫu huấn luyện.
+- Thống kê và CSV phản ánh các bộ lọc đang áp dụng. Một protocol có thể được tính trong nhiều blockchain. Trạng thái nguồn mô tả mức độ xác minh của bằng chứng. Các mốc tiền và thời gian trên Farm Roadmap là ước lượng công sức nghiên cứu. Phí và thời gian thực hiện cần đối chiếu theo từng deployment.
