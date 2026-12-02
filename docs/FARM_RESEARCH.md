@@ -1,4 +1,12 @@
-# Farm research - Stage 3A
+# Farm intelligence — Stage 6B
+
+The V2 generator builds 100 Farm Plans from the individually reviewed product, activity, restrictions, risk, exit and source records in `data/protocol-research.json`. The earlier source review remains the basis for the full board. Stage 6B revisited selected first-party pages for more concrete examples, including [Steakhouse’s Ethereum vault](https://app.steakhouse.financial/earn/1/0xbEEf0c18715ACDdC14a3123a608F491319F1C28C/safe-x-smokehouse-usdt), [Byreal’s fee schedule](https://docs.byreal.io/resources/knowledge/fees), [T3tris redemption](https://docs.t3tris.finance/depositors/redeem/), and [Felix Stability Pool](https://usefelix.gitbook.io/docs/lending-products/quickstart/earning-feusd-yield). The protocol-level records do not certify every deployment, contract, wallet or fee quote.
+
+The board keeps the Kit’s string-array `farm_steps`. The dashboard data carries the matching structured `farm_plan` and uses it for the detail timeline and readiness filter. Plans have four to six steps. A documented path describes an existing product workflow with conditional previews. Conditional review and research-required plans stop at read-only checks. Verify the contract or program ID, permissions, fees, exit liquidity and product terms before considering any use.
+
+The numeric examples are scenarios, with no claim about minimum size, suitability or return. Byreal's 0.00002–0.00004 SOL example multiplies its documented typical network fee by two assumed transactions. Priority, extra transactions, ticks and account rent are excluded, with refundable rent kept separate. Steakhouse fees come from the named vault page and may vary. Unknown amounts remain null. Zero cost applies only to the read-only scenario. Hands-on minutes sum analyst estimates and exclude queues, settlement and KYC. No holding period is inferred for rewards.
+
+## Historical Stage 3A notes
 
 Ngày rà soát nguồn: 2026-12-01. Snapshot định giá giữ nguyên ngày 2026-11-14 và SHA-256 đã ghi ở `docs/DATA_AUDIT.md`. Nguồn kiểm chứng sau snapshot chỉ quyết định danh tính, tình trạng tài liệu và nội dung farm research; không thay đổi feature, estimate, range hoặc rank của Model B.
 

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { buildFarmPlan } from '../src/farm-plan.mjs';
 import { bootDashboard, bootResearch } from '../test-support/dashboard-harness.mjs';
 
 function protocol(rank, slug, name, category, chains, tvl, value, watchlist = false) {
@@ -175,20 +176,25 @@ test('CSV exports the current filtered set with exact raw values, escaped cells 
 
 test('roadmaps distinguish reviewed sources from live verification and Escape returns to the opener', () => {
   const data = structuredClone(fixture);
-  data.rows[0].evidence.farm_plan_status = 'plan_from_official_docs';
-  data.rows[0].farm_steps[0] += ' Cost: $0 read-only; 15 min.';
+  const evidence = { verification_status: 'verified', farm_plan_status: 'plan_from_official_docs', sources: ['https://example.invalid/docs'] };
+  data.rows[0].farm_plan = buildFarmPlan(data.rows[0], evidence);
+  data.rows[1].farm_plan = buildFarmPlan(data.rows[1], {});
   const ui = bootDashboard(data);
   const opener = ui.rows.children[0].children.at(-1).children[0];
   opener.click();
-  assert.match(ui.detail.textContent, /Source-backed research plan/);
-  assert.match(ui.detail.textContent, /Planning time: 15 min/);
-  assert.match(ui.detail.textContent, /not verified transaction costs/);
-  assert.match(ui.detail.textContent, /Live terms require verification/);
+  assert.match(ui.detail.textContent, /Documented path/);
+  assert.match(ui.detail.textContent, /Estimated gasUnknown/);
+  assert.match(ui.detail.textContent, /Conditional preview/);
+  assert.match(ui.detail.textContent, /Principal and refundable reserves are separate/);
   assert.match(ui.detail.textContent, /not causal impacts/);
   ui.$document.dispatch('keydown', { key: 'Escape' });
   assert.equal(ui.detail.hidden, true);
   assert.equal(ui.$document.activeElement, opener);
   ui.rows.children[1].children.at(-1).children[0].click();
-  assert.match(ui.detail.textContent, /Further research required/);
-  assert.doesNotMatch(ui.detail.textContent, /Source-backed research plan/);
+  assert.match(ui.detail.textContent, /Research required/);
+  assert.match(ui.detail.textContent, /Total assumed fees0 USD/);
+  ui.farm.value = 'documented_path'; ui.farm.dispatch('change');
+  assert.equal(ui.detail.hidden, true);
+  assert.equal(ui.rows.children.length, 1);
+  assert.match(ui.rows.textContent, /Alpha/);
 });

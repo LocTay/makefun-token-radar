@@ -3,7 +3,8 @@ const R = window.TokenScope;
 const $ = (id) => document.getElementById(id);
 const rows = data.rows.map((row) => ({ ...row, watchlist_status: row.watchlist_status || 'screened_outsider' }));
 const bySlug = new Map(rows.map((row) => [row.slug, row]));
-const filterIds = ['search', 'category', 'chain', 'watch', 'sort', 'evidence', 'value-min', 'value-max', 'tvl-min', 'tvl-max'];
+const filterIds = ['search', 'category', 'chain', 'watch', 'sort', 'evidence', 'farm', 'value-min', 'value-max', 'tvl-min', 'tvl-max'];
+const readiness = { documented_path: 'Documented path', conditional_review: 'Conditional review', research_required: 'Research required' };
 let filteredRows = rows;
 let comparisonSlugs = [];
 let selectedSlug = null;
@@ -312,28 +313,39 @@ function peersCard(row) {
 
 function roadmapCard(row) {
   const content = node('div');
-  const evidence = row.evidence ?? {};
-  const documented = evidence.farm_plan_status === 'plan_from_official_docs' && R.evidenceStatus(row) === 'verified';
-  content.append(node('span', documented ? 'Source-backed research plan' : 'Further research required', `pill ${documented ? 'verified' : 'partial'}`));
-  content.append(node('p', `Recorded plan status: ${R.words(evidence.farm_plan_status || 'research_only_unverified')}.`, 'note'));
-  content.append(node('p', 'The steps below are research tasks. Time and $0 read-only costs are planning estimates, not verified transaction costs or withdrawal durations.', 'note'));
+  const plan = row.farm_plan;
+  if (!plan) return card('Farm roadmap', list(row.farm_steps), true);
+  const { gas, other_fees: fees, total_fees: total } = plan;
+  const amount = ({ amount, unit }) => amount === null ? 'Unknown' : `${amount} ${unit}`;
+  content.append(node('span', readiness[plan.readiness], 'pill'));
+  const facts = node('dl', undefined, 'facts');
+  for (const [label, value, note] of [
+    ['Capital scenario', amount(plan.capital), plan.capital.basis],
+    ['Capital at risk', amount(plan.capital_at_risk), plan.capital_at_risk.basis],
+    ['Estimated gas', gas.min === null ? 'Unknown' : `${gas.min}–${gas.max} ${gas.unit}`, gas.basis],
+    ['Other fees', amount(fees), fees.basis],
+    ['Total assumed fees', amount(total), 'Principal and refundable reserves are separate.'],
+    ['Hands-on time', `${plan.hands_on_minutes} min`, plan.time_basis],
+    ['Eligibility', plan.eligibility], ['Holding period', plan.holding_period],
+    ['Exit', plan.exit_conditions], ['Stop', plan.stop_conditions],
+    ['Evidence', R.words(plan.evidence_status)],
+  ]) {
+    const fact = node('div');
+    fact.append(node('dt', label), node('dd', value));
+    if (note) fact.append(node('small', note));
+    facts.append(fact);
+  }
+  content.append(facts);
   const timeline = node('ol', undefined, 'timeline');
-  const titles = ['Map the product & access', 'Review the activity & exposure', 'Document the exit path'];
-  row.farm_steps.forEach((step, index) => {
+  plan.steps.forEach(({ title, text, minutes, phase }) => {
     const item = node('li');
-    item.append(node('span', index + 1, 'step-number'), node('h4', titles[index] || `Research step ${index + 1}`), node('p', step));
-    const meta = node('div', undefined, 'step-meta');
-    const cost = step.match(/Cost:\s*([^;.]*)/i)?.[1];
-    const time = step.match(/\b\d+(?:[-–]\d+)?\s*min\b/i)?.[0];
-    if (cost) meta.append(node('span', `Research cost estimate: ${cost}`));
-    if (time) meta.append(node('span', `Planning time: ${time}`));
-    meta.append(node('span', index === 0 && R.evidenceStatus(row) === 'verified' ? 'Sources reviewed; confirm exact deployment' : 'Live terms require verification'));
-    item.append(meta); timeline.append(item);
+    item.append(node('h4', title), node('p', text), node('small', `${minutes} min · ${phase === 'conditional' ? 'Conditional preview' : 'Read-only check'}`));
+    timeline.append(item);
   });
-  content.append(timeline);
-  if (evidence.withdrawal) content.append(node('p', `Recorded exit guidance: ${evidence.withdrawal}`, 'note'));
-  content.append(node('p', `Risk review: ${(evidence.risks ?? ['Not assessed']).map(R.words).join(' · ')}.`, 'note'));
-  return card('Farm roadmap · research before action', content, true);
+  content.append(timeline, node('h4', 'Source references'), list(plan.source_references.length ? plan.source_references : ['First-party source required']));
+  const panel = card(`Farm roadmap · ${row.name}`, content, true);
+  panel.id = 'farm-roadmap';
+  return panel;
 }
 
 function evidenceCard(row) {
@@ -343,17 +355,9 @@ function evidenceCard(row) {
   if (evidence.product) content.append(node('p', evidence.product));
   content.append(node('p', evidence.token_metadata_status || 'Current token status not established.'));
   content.append(list((evidence.data_limitations ?? []).map(R.words)));
-  content.append(node('p', 'Source review dates may be later than the snapshot. None of those later facts changes valuation or ranking.', 'note'));
+  content.append(list((evidence.risks ?? []).map(R.words)));
+  if (!row.farm_plan) content.append(list(evidence.sources ?? []));
   return card('Evidence & data limits', content);
-}
-
-function sourcesCard(row) {
-  const content = node('div');
-  content.append(list((row.evidence?.risks ?? ['Not assessed']).map(R.words)));
-  const sources = list(row.evidence?.sources ?? []);
-  sources.className = 'source-list';
-  content.append(sources, node('p', 'References are shown as text for offline use. Recheck current contracts, access and eligibility before interacting.', 'note'));
-  return card('Risk notes & source references', content);
 }
 
 function showDetail(row, focus = true) {
@@ -369,10 +373,12 @@ function showDetail(row, focus = true) {
     $('detail').querySelector('h2').focus({ preventScroll: true });
   });
   compare.disabled = !chosen && comparisonSlugs.length >= 3;
+  const farm = node('a', 'Farm roadmap'); farm.href = '#farm-roadmap';
+  if (row.farm_plan) actions.append(farm);
   actions.append(compare, button('Close dossier', () => closeDetail(true)));
   head.append(identity, actions);
   const grid = node('div', undefined, 'detail-grid');
-  grid.append(valuationCard(row), driversCard(row), peersCard(row), roadmapCard(row), evidenceCard(row), sourcesCard(row));
+  grid.append(valuationCard(row), driversCard(row), peersCard(row), roadmapCard(row), evidenceCard(row));
   $('detail').replaceChildren(head, grid);
   $('detail').hidden = false;
   if (focus) focusSection($('detail'), title);

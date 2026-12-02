@@ -43,6 +43,7 @@ window.TokenScope = (() => {
         && (!filters.chain || row.chains.includes(filters.chain))
         && (!filters.watch || row.watchlist_status === filters.watch)
         && (!filters.evidence || evidenceStatus(row) === filters.evidence)
+        && (!filters.farm || row.farm_plan?.readiness === filters.farm)
         && (bounds.valueMin === null || row.implied_value_usd >= bounds.valueMin)
         && (bounds.valueMax === null || row.implied_value_usd <= bounds.valueMax)
         && (bounds.tvlMin === null || row.tvl_usd >= bounds.tvlMin)

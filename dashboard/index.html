@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Offline DeFi research: compare hypothetical valuations, inspect uncertainty and plan source-backed research.">
   <title>TokenScope — DeFi Launch Intelligence</title>
   <link rel="stylesheet" href="app.css">
 </head>
@@ -27,7 +26,7 @@
     </section>
     <section id="comparison" class="panel comparison" aria-labelledby="comparison-title" hidden>
       <div class="section-head"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="comparison-title" tabindex="-1">Protocol comparison</h2></div><button id="compare-close" type="button">Close comparison</button></div>
-      <p class="note">Select up to three protocols in the explorer. Comparison preserves snapshot values and the full empirical ranges.</p>
+      <p class="note">Select up to three protocols in the explorer.</p>
       <div id="comparison-content"></div>
     </section>
     <section id="detail" class="panel detail" aria-label="Protocol research dossier" hidden></section>
@@ -41,15 +40,16 @@
         <label>Blockchain<select id="chain"><option value="">All blockchains</option></select></label>
         <label>Source verification<select id="evidence"><option value="">All evidence</option><option value="verified">Verified sources</option><option value="partial">Partial evidence</option><option value="unverified">Unverified</option></select></label>
         <label>Coverage<select id="watch"><option value="">All coverage</option><option value="mandatory_watchlist">Watchlist</option><option value="screened_outsider">Screened outsiders</option></select></label>
+        <label>Farm readiness<select id="farm"><option value="">All plans</option><option value="documented_path">Documented path</option><option value="conditional_review">Conditional review</option><option value="research_required">Research required</option></select></label>
       </div>
       <div class="controls numeric-controls">
-        <fieldset><legend>Implied MCAP · USD</legend><label><span class="sr-only">Minimum implied market cap in USD</span><input id="value-min" type="number" min="0" step="any" placeholder="Minimum"></label><span>to</span><label><span class="sr-only">Maximum implied market cap in USD</span><input id="value-max" type="number" min="0" step="any" placeholder="Maximum"></label></fieldset>
-        <fieldset><legend>TVL · USD</legend><label><span class="sr-only">Minimum TVL in USD</span><input id="tvl-min" type="number" min="0" step="any" placeholder="Minimum"></label><span>to</span><label><span class="sr-only">Maximum TVL in USD</span><input id="tvl-max" type="number" min="0" step="any" placeholder="Maximum"></label></fieldset>
+        <fieldset><legend>Implied MCAP · USD</legend><input id="value-min" aria-label="Minimum implied market cap in USD" type="number" min="0" step="any" placeholder="Minimum"><input id="value-max" aria-label="Maximum implied market cap in USD" type="number" min="0" step="any" placeholder="Maximum"></fieldset>
+        <fieldset><legend>TVL · USD</legend><input id="tvl-min" aria-label="Minimum TVL in USD" type="number" min="0" step="any" placeholder="Minimum"><input id="tvl-max" aria-label="Maximum TVL in USD" type="number" min="0" step="any" placeholder="Maximum"></fieldset>
         <label>Sort by<select id="sort"><option value="rank">Implied MCAP: high to low</option><option value="value-low">Implied MCAP: low to high</option><option value="tvl">TVL: high to low</option><option value="growth">7d TVL growth</option><option value="name">Name A–Z</option></select></label>
         <button id="reset" type="button">Reset filters</button><button id="export" type="button">Export CSV</button>
       </div>
       <p id="filter-error" class="error" role="alert" hidden></p>
-      <div class="explorer-meta"><p id="filter-summary"></p><p class="note">Source verification describes research evidence, not safety or reward eligibility.</p></div>
+      <p id="filter-summary"></p>
       <details class="breakdowns"><summary>Category &amp; blockchain distribution</summary><p class="note">Counts reflect the filtered set. A protocol can belong to several chains; chain counts overlap.</p><div class="breakdown-grid"><div><h3>By category</h3><div id="category-stats"></div></div><div><h3>By blockchain</h3><div id="chain-stats"></div></div></div></details>
       <div class="compare-tray"><div><strong id="compare-count">0 / 3 selected</strong><div id="selection-chips" class="chips"></div></div><div class="actions"><button id="compare-open" class="primary" type="button" disabled>Compare selected</button><button id="compare-clear" type="button" disabled>Clear selection</button></div></div>
       <p id="selection-status" class="note" role="status" aria-live="polite"></p>
@@ -60,12 +60,12 @@
     </section>
     <section class="panel" aria-labelledby="chart-title">
       <div class="section-head"><div><p class="eyebrow">VALUATION INTELLIGENCE</p><h2 id="chart-title">Point estimates in context</h2></div><span class="count">Top 10 of filtered results</span></div>
-      <p class="note">Shared logarithmic USD axis. The line is the full empirical error envelope; the diamond is the Model B estimate. Wide overlap makes fine rank differences uncertain.</p>
+      <p class="note">Log USD axis. Lines show the empirical error envelope. Diamonds show Model B estimates.</p>
       <div id="chart-axis" class="chart-axis"></div><div id="top-chart" class="top-chart"></div>
     </section>
     <section id="token-records" class="panel" aria-labelledby="records-title">
       <h2 id="records-title">Recorded Tokens &amp; Snapshot Audit</h2>
-      <p class="note">Positive snapshot market cap with a token identifier is evidence of a priced token at the snapshot date. A CoinGecko ID with missing market cap is a recorded token without valuation. Symbol-only evidence, nonpositive cap and cap without an identifier are uncertain. Null fields indicate no token was recorded. No live status is inferred.</p>
+      <p class="note">Positive cap plus an identifier counts as priced. CoinGecko ID with null cap counts as recorded without a price. Partial or conflicting evidence is uncertain. Status is frozen to the snapshot.</p>
       <p id="token-totals"></p>
       <details><summary>How all protocols were classified</summary><ul id="audit-groups"></ul></details>
       <div class="actions audit-controls"><label>Token status<select id="audit-status"></select></label><label>Protocol or slug<input id="audit-query" type="search"></label></div>
@@ -75,22 +75,17 @@
     <section id="model-replay" class="panel" aria-labelledby="replay-title">
       <h2 id="replay-title">Reproduce Model B</h2>
       <p id="replay-metrics"></p>
-      <p class="note">Huber IRLS with ridge on natural log market cap. Cross-sectional leave-one-out and leave-category-out use the frozen comparable sample. Out-of-fold error envelopes do not guarantee future coverage, and the snapshot supplies no time series.</p>
+      <p class="note">Huber IRLS with ridge. Cross-sectional holdouts use the frozen sample. Error envelopes do not guarantee future coverage.</p>
       <p><code>log(MCAP) = Σ coefficient × feature</code>. Clamp the log prediction to the USD bounds, exponentiate, then round to whole dollars.</p>
-      <p class="note">Standardize each numeric input by subtracting its training mean and dividing by its training scale. Inputs are ln(TVL), asinh(7d growth / 10), ln(1 + age in days), ln(1 + chain count), and binary missing indicators. Impute growth with its transformed mean and age with its transformed median. Category uses one-hot encoding with a baseline and a pooled rare or unseen category.</p>
+      <p class="note">Standardize by training mean and scale after ln(TVL), asinh(7d growth / 10), ln(1 + age days), or ln(1 + chain count). Impute transformed growth by mean and age by median, with missing indicators. One-hot encoding omits the baseline and pools rare or unseen categories.</p>
       <div class="actions audit-controls"><label>Ranked protocol<select id="replay-protocol"></select></label></div>
       <p id="replay-result" class="value" role="status"></p>
       <details><summary>Full fitted coefficients and protocol inputs</summary><p id="replay-inputs" class="note"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Model coefficients"><table class="audit-table"><thead><tr><th scope="col">Feature</th><th scope="col">Training mean / scale</th><th scope="col">Coefficient</th><th scope="col">Transformed input</th><th scope="col">Contribution</th></tr></thead><tbody id="replay-terms"></tbody></table></div></details>
     </section>
     <section id="method" class="method">
-      <p class="eyebrow">RESEARCH FRAMEWORK</p><h2>Useful estimates.<br><em>Honest uncertainty.</em></h2>
-      <div class="method-grid">
-        <article><h3>Conditional valuation</h3><p>Model B estimates market capitalization if a protocol had a token. It does not estimate token price, FDV, launch probability, airdrop eligibility or profit.</p></article>
-        <article><h3>Empirical error, not certainty</h3><p>Ranges use the 90th percentile of absolute out-of-fold log error. Sparse categories use the wider LOO or category-holdout calibration. This does not guarantee 90% coverage of future outcomes.</p></article>
-        <article><h3>Peers provide context</h3><p>Named peers share the snapshot category and are ordered by feature distance. Model B fits across the training set; it does not simply average the listed peers. Category labels can hide substantial economic differences.</p></article>
-        <article><h3>One snapshot, known limits</h3><p>There is no temporal backtest, revenue, token supply or tokenomics in this model. Model B was selected for valuation error, not superior rank stability. Later source reviews never change its estimates.</p></article>
-      </div>
-      <p class="disclaimer">Research information only. Null token fields do not prove a protocol has no token today. Farm roadmaps are due-diligence tasks; live access, fees, eligibility and exit terms require fresh verification.</p>
+      <h2>Research limits</h2>
+      <p>Valuation is conditional market cap. The model excludes issuance odds, revenue and tokenomics. Ranges use the 90th-percentile holdout log error, widened for sparse categories where applicable. Peer examples contextualize the fitted estimate. No temporal backtest was performed.</p>
+      <p class="note">Farm readiness describes documented evidence. Verify deployment, access, costs and exit before any use.</p>
     </section>
   </main>
   <footer><strong>TokenScope</strong><span>OFFLINE RESEARCH · NO LIVE PRICES</span></footer>

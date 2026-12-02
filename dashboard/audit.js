@@ -33,12 +33,6 @@
   if (!data?.audit) return;
   const { audit, valuation, rows } = data;
   const { money } = window.TokenScope;
-  const $ = (id) => document.getElementById(id);
-  const node = (tag, text) => {
-    const el = document.createElement(tag);
-    if (text !== undefined) el.textContent = text;
-    return el;
-  };
   function addOption(select, value, label) {
     const option = node('option', label);
     option.value = value;

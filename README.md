@@ -10,6 +10,8 @@ TokenScope is an offline research engine and board generator for Make.fun's **Bu
 
 **V2 audit:** The Pre-token Radar lists every required Kit slug and its board rank. Recorded Tokens separates priced and unpriced token records from uncertain evidence. The Model panel recomputes each board valuation from frozen inputs and the full fitted parameters. See the [Stage 6A audit](docs/STAGE6A_AUDIT.md).
 
+**Farm Intelligence:** Every ranked protocol has a source-linked plan with deployment checks, fees versus principal, preflight time and stop conditions. Use Farm readiness to filter by documentation coverage. See [Farm research](docs/FARM_RESEARCH.md).
+
 ## Project files
 
 - `main.ts`: offline board and research-output generator.

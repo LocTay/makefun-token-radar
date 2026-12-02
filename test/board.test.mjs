@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -60,7 +61,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
     assert(snapshot.protocols.some((protocol) => protocol.slug === row.slug), `${row.slug} must be in the snapshot`);
     assert(Number.isSafeInteger(row.implied_value_usd) && row.implied_value_usd > 0 && row.implied_value_usd <= 100_000_000_000_000);
     assert.equal(row.token_status, 'pre-token');
-    assert.equal(row.farm_steps.length, 3);
+    assert(row.farm_steps.length >= 3 && row.farm_steps.length <= 12);
     for (const step of row.farm_steps) assert(step.trim().length >= 20 && step.trim().length <= 600, `${row.slug} farm step length`);
   }
   for (let index = 1; index < board.length; index++) assert(board[index - 1].implied_value_usd >= board[index].implied_value_usd);
@@ -88,6 +89,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.deepEqual(readFileSync(join(outputDirs[0], 'data.js')), generatedDataJs);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'z-data.js')), generatedDataJs);
   assert(Buffer.byteLength(dossier.text, 'utf8') <= 65_536);
+  assert(Buffer.byteLength(dossier.text, 'utf8') < 55_000);
   for (const file of ['app.css', 'app.js', 'audit.js', 'index.html', 'research.js']) {
     assert(dossier.text.includes(readFileSync(join(repoRoot, 'dashboard', file), 'utf8')), `${file} must fit whole in the dossier text`);
   }
@@ -146,7 +148,23 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.match(dashboard.detail.textContent, new RegExp(sidecar.rows[0].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.equal(sidecar.rows.every((row) => row.token_issuance_probability === null && row.airdrop_profit_estimate_usd === null), true);
   assert.equal(new Set(board.map((row) => JSON.stringify(row.farm_steps))).size, board.length);
+  assert(new Set(board.map((row) => row.farm_steps.length)).size > 1);
+  const unchanged = board.map(({ farm_steps, ...row }) => row);
+  assert.equal(createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'), '1fdf6e9bbe4c9f636eff180f27699b991db37b2044f6bc58fcb6f7d583382a04');
   for (const row of sidecar.rows) {
+    const plan = row.farm_plan;
+    assert.equal(plan.hands_on_minutes, plan.steps.reduce((sum, step) => sum + step.minutes, 0));
+    assert.deepEqual(row.farm_steps, plan.steps.map(({ title, text }) => `${title}: ${text}`));
+    assert(plan.eligibility && plan.exit_conditions && plan.stop_conditions && plan.time_basis);
+    assert.deepEqual(plan.source_references.slice(0, row.evidence.sources.length), row.evidence.sources);
+    if (plan.readiness !== 'documented_path') {
+      assert.equal(plan.capital_at_risk.amount, 0);
+      assert.equal(plan.total_fees.amount, 0);
+      assert(plan.steps.every((step) => step.phase === 'check'));
+    } else {
+      assert.equal(plan.total_fees.amount, null);
+      assert(plan.steps.some((step) => step.phase === 'conditional'));
+    }
     assert.equal(Array.isArray(row.evidence.sources), true);
     assert.equal(Array.isArray(row.evidence.risks), true);
     assert.equal(typeof row.evidence.protocol_identity, 'string');
@@ -166,6 +184,23 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   assert.equal(sidecar.rows.find((row) => row.slug === 'nonce-capital').evidence.quality, 'C');
   assert(statSync(join(outputDirs[0], 'board.json')).size <= 8 * 1024 * 1024);
+});
+
+test('documented fee examples separate principal, gas, fees and unknowns', async () => {
+  const { buildFarmPlan } = await import('../src/farm-plan.mjs');
+  const research = JSON.parse(readFileSync(join(repoRoot, 'data', 'protocol-research.json'), 'utf8')).protocols;
+  const make = (slug) => buildFarmPlan({ slug, name: slug, category: 'Dexs', chains: ['Solana'] }, research[slug] ?? {});
+  const byreal = make('byreal');
+  assert.equal(byreal.capital.amount, 100);
+  assert.equal(byreal.capital_at_risk.amount, 100);
+  assert.deepEqual([byreal.gas.min, byreal.gas.max, byreal.gas.unit], [0.00002, 0.00004, 'SOL']);
+  assert.match(byreal.other_fees.basis, /refundable/);
+  assert.equal(byreal.total_fees.amount, null);
+  const unpublished = make('unknown-project');
+  assert.equal(unpublished.readiness, 'research_required');
+  assert.deepEqual(unpublished.source_references, []);
+  assert.equal(unpublished.capital.amount, 0);
+  assert.match(unpublished.holding_period, /read-only/);
 });
 
 test('token status separates priced, identified without price, absent and conflicting records', () => {
