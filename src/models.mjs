@@ -325,3 +325,5 @@ export function predictAll(models, protocol) {
 export const MODEL_IDS = ['tvl_median_ratio', 'kit_starter', 'category_robust_multiple', 'robust_nearest_comparable', 'robust_log_linear_ridge', 'shrunk_ensemble'];
 export const SELECTION_MODEL_IDS = ['tvl_median_ratio', 'kit_starter', 'category_robust_multiple', 'robust_log_linear_ridge', 'shrunk_ensemble'];
 export const MODEL_CONFIG = { RIDGE_ALPHA, HUBER_K, HUBER_STEPS, RARE_CATEGORY_MIN, CATEGORY_SHRINK_K, NEIGHBOR_K, NEIGHBOR_CATEGORY_PENALTY };
+
+export { fitPreprocessor, vectorFor, weightedRidge };
