@@ -226,6 +226,8 @@ test('farm simulator reconciles net, break-even, no-airdrop and marginal changes
 test('simulator preserves protocol inputs, updates live and resets unknown fees to blank', () => {
   const data = structuredClone(fixture);
   for (const row of data.rows.slice(0, 2)) row.farm_plan = buildFarmPlan(row, { evidence_quality: 'A', farm_plan_status: 'plan_from_official_docs', sources: ['https://example.invalid/docs'] });
+  data.rows[0].slug = 'byreal';
+  data.rows[0].farm_plan = buildFarmPlan(data.rows[0], {});
   const ui = bootDashboard(data);
   function find(root, predicate) {
     if (predicate(root)) return root;
@@ -237,6 +239,15 @@ test('simulator preserves protocol inputs, updates live and resets unknown fees 
   open(0);
   assert.equal(byId('sim-gas').value, '');
   assert.match(byId('sim-output').textContent, /Insufficient evidence/);
+  const capitalChoice = find(ui.detail, (el) => el.attributes['aria-label'] === 'Farm Plan capital scenario');
+  capitalChoice.value = '1';
+  byText('Use Farm Plan').click();
+  assert.equal(byId('sim-capital').value, 500);
+  assert.equal(byId('sim-minutes').value, data.rows[0].farm_plan.hands_on_minutes);
+  for (const key of ['gas', 'bridge', 'trade', 'reward', 'days']) assert.equal(byId('sim-' + key).value, '');
+  byId('sim-gas').value = '7';
+  byText('Use Farm Plan').click();
+  assert.equal(byId('sim-gas').value, '7');
   byText('Load illustration').click();
   assert.match(byId('sim-output').textContent, /Positive scenario/);
   const reward = byId('sim-reward'); reward.value = '0'; reward.dispatch('input');

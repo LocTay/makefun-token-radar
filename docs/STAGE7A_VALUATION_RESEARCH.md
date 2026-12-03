@@ -8,7 +8,7 @@ Nhánh `tokenscope-v3` xuất phát từ V2 `cd779bd9ea08d0fc0611dfecafc3a739cd2
 
 ## Tái lập thí nghiệm
 
-Chạy với Node 22.18 trở lên và snapshot chính thức đã giải nén. Kết quả nghiên cứu được sinh vào thư mục `output/` được Git bỏ qua.
+Chạy tại commit 7A `ac0dca497be8f61fd6d3691b9986434e32760c10` với Node 22.18 trở lên và snapshot chính thức đã giải nén. Script kiểm tra checksum board và dossier V2, nên cần generator tại commit này. Kết quả nghiên cứu được sinh vào thư mục `output/` được Git bỏ qua.
 
 ```powershell
 $snapshot = 'C:\path\to\token-radar-01-kit\input\snapshot.json'

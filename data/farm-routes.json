@@ -1,0 +1,463 @@
+{
+  "reviewed_at": "2026-12-04",
+  "routes": {
+    "steakhouse-financial": {
+      "source": "https://app.steakhouse.financial/earn/1/0xbEEf0c18715ACDdC14a3123a608F491319F1C28C/safe-x-smokehouse-usdt",
+      "claim": "Ethereum Morpho V1 USDT vault, displayed fee rates, allocation and liquidity, Supply and Withdraw controls.",
+      "product": "Safe x Smokehouse USDT · Ethereum Morpho V1",
+      "access": "Match vault 0xbEEf0c18715ACDdC14a3123a608F491319F1C28C, canonical USDT and Ethereum gas in ETH. Check terms and supply capacity.",
+      "entry": "Compare the supply amount with shares quoted for this vault. Preview the matching USDT withdrawal and record the allowance and transaction count.",
+      "monitor": "Review available liquidity and concentration in the largest collateral markets. Record any allocation or fee changes and the resulting estimated exit.",
+      "exit": "Preview Withdraw in USDT against the vault's available liquidity. Skip entry if you cannot verify that liquidity and the vault address.",
+      "risk": "Collateral liquidations, allocation concentration and liquidity shortfall can impair the value or timing of exit.",
+      "scenario": true,
+      "fees": [
+        { "label": "Performance fee", "min": 11.5, "max": 11.5, "unit": "%", "status": "verified", "basis": "Rate shown for this vault. Applies to performance. Dollar cost depends on outcome." },
+        { "label": "Management fee", "min": 0, "max": 0, "unit": "%", "status": "verified", "basis": "Named vault rate only. Excludes all gas and other costs." }
+      ]
+    },
+    "veda": {
+      "source": "https://docs.veda.tech",
+      "claim": "Veda documents multi-chain vault infrastructure for pricing, accounting and capital routing.",
+      "product": "Veda-powered partner vault",
+      "access": "Identify the partner vault, chain, underlying asset and operator. The Veda documentation describes infrastructure that can serve different deployments.",
+      "entry": "Record the deposit-side share conversion and which partner controls asset routing. Check whether the vault has its own queue before comparing quotes.",
+      "monitor": "Compare current share conversion with the vault's NAV update and operator notices.",
+      "exit": "Use the selected partner's documented liquidity and redemption rules. Confirm a usable redemption path before opening the position."
+    },
+    "gauntlet": {
+      "source": "https://morpho.org/curators",
+      "claim": "Host protocol Morpho lists Gauntlet as a curator. The provider URL did not load and exact vault terms were unverified.",
+      "product": "Gauntlet-curated market or vault",
+      "scope_only": true,
+      "entry": "Identify the exact curator and vault in the underlying host's official registry. Compare its caps and the loan markets that determine available liquidity.",
+      "exit": "Require a match between Gauntlet and the host protocol before relying on the vault's redemption route."
+    },
+    "usdd": {
+      "source": "https://docs.usdd.io/user-guide/close-a-vault",
+      "claim": "The TRON guide covers gas in TRX, USDD repayment and collateral release.",
+      "product": "USDD collateralized vault · TRON guide",
+      "access": "Match approved collateral, TRON wallet, TRX fee balance and the exact collateral ratio, debt floor and stability fee for the chosen vault.",
+      "entry": "Compare the collateral and proposed USDD debt against the liquidation ratio. Preview Payback & Withdraw and calculate the USDD needed to cover principal plus accrued stability fees.",
+      "monitor": "Watch collateral ratio and accrued debt in the vault portfolio. Recheck oracle and collateral settings after a material price move.",
+      "exit": "On the documented vault, repay remaining USDD and fees before freeing all collateral. Stop if sourcing repayment USDD or maintaining a liquidation buffer is uncertain.",
+      "risk": "Liquidation, rate changes and USDD liquidity can change the amount of collateral recovered."
+    },
+    "bittensor-dtao": {
+      "source": "https://www.bittensor.com/dtao-whitepaper",
+      "claim": "The dTAO whitepaper describes TAO-to-Alpha staking and reversing it through the subnet pool.",
+      "product": "Dynamic TAO subnet Alpha pool",
+      "scope_only": true,
+      "entry": "Use a subnet's TAO and Alpha reserves to inspect both swap directions. Verify current chain rules separately from the whitepaper.",
+      "exit": "Assess Alpha-to-TAO price impact and native transaction fees on the exact subnet before relying on an unwind.",
+      "risk": "Subnet Alpha price and pool liquidity can change the amount of TAO recoverable."
+    },
+    "b14g": {
+      "source": "https://docs.b14g.xyz",
+      "claim": "The project documentation describes dual staking that pairs BTC with a network token.",
+      "product": "b14g dual-staking market",
+      "scope_only": true,
+      "entry": "Identify the actual BTC representation and paired native token for the intended chain. Verify who selects operators and which assets can be slashed.",
+      "exit": "Require written unbonding and claim rules for both assets before considering either side of the strategy."
+    },
+    "onre": {
+      "source": "https://docs.onre.finance/for-capital-providers/introduction",
+      "sources": ["https://docs.onre.finance/introduction/onre-tokenized-reinsurance-onyc"],
+      "claim": "ONyc capital provider and redemption scope, separate access paths, NAV exposure to reinsurance claims.",
+      "product": "ONyc open-access capital provider route · Solana",
+      "access": "Verify the eligible open-access route and accepted stablecoin mint separately from institutional onboarding. Match the Solana wallet and redemption terms.",
+      "entry": "Preview mint and redemption in the supported settlement asset. Use the current NAV and order status to estimate units and net settlement.",
+      "monitor": "Track ONyc NAV and redemption liquidity. Underwriting claims can reduce NAV.",
+      "exit": "Confirm the applicable redemption window, holding terms and available liquidity before relying on a specific payout date.",
+      "risk": "Exposure includes underwriting, settlement and NAV loss. ONyc can trade away from NAV."
+    },
+    "plume-vaults": {
+      "source": "https://www.plume.org/vaults",
+      "claim": "The Plume vault guide describes vault tokens issued against eligible assets and identifies USDC, USDT and pUSD examples.",
+      "product": "Plume vault share route",
+      "access": "Identify the specific manager, vault, chain and accepted mint in the app. The assets listed on the product page vary by vault.",
+      "entry": "Check the vault's expected share quantity against its asset terms. Confirm issuer exposure and whether your deposit asset matches the redemption asset.",
+      "monitor": "Track issuer notices, share value, asset concentration and the selected vault's redemption status.",
+      "exit": "Confirm both the share-redemption route and restrictions on transferring the underlying. Do not substitute a secondary-market quote for a primary redemption quote."
+    },
+    "opentrade": {
+      "source": "https://docs.opentrade.io",
+      "claim": "OpenTrade identifies institutional stablecoin lending, treasury and partner-distributed yield products.",
+      "product": "OpenTrade partner or institutional credit product",
+      "scope_only": true,
+      "entry": "Identify which partner or fund owns the product, credit portfolio and legal onboarding. Obtain its eligibility and asset statement before comparing it.",
+      "exit": "Read the specific fund's maturity and redemption terms. Public documentation does not establish retail access to the institution's product."
+    },
+    "rockawayx": {
+      "source": "https://rockawayx.com/",
+      "claim": "RockawayX describes its RWA curation, liquidity and accelerator services.",
+      "product": "RockawayX partner curation or liquidity program",
+      "scope_only": true,
+      "entry": "Use the partner's official vault listing to match RockawayX's role and the exact strategy. Distinguish a partner deposit from the accelerator's services.",
+      "exit": "Require the host product's terms and redemption instructions before treating any specific offer as accessible."
+    },
+    "symbiotic": {
+      "source": "https://docs.symbiotic.fi/learn/mechanics/epochs-and-delays",
+      "claim": "Vault-specific epochs, request and claim timing, and slashability while requested funds await the claim boundary.",
+      "product": "Symbiotic collateral vault · epoch-based withdrawal",
+      "access": "Record the vault address, collateral mint, network/operator allocation and epoch duration. Read the current slashing terms for that vault.",
+      "entry": "Preview collateral deposit and a withdrawal request against the vault cap and configured epoch. Keep collateral and exit gas budgets separate.",
+      "monitor": "Watch the vault epoch boundary and operator/network changes. Queued collateral can remain slashable until the claim boundary.",
+      "exit": "Track a request made in epoch k until the end of k+1, then confirm it is claimable for the original depositor.",
+      "holding": "Documented withdrawal delay: one to less than two vault epochs after request. Use the configured epoch duration.",
+      "risk": "Restaking slashability can persist during the exit delay. Recovery can be lower than the initial amount."
+    },
+    "k3-capital": {
+      "source": "https://github.com/K3-Capital/k3-vault-docs",
+      "claim": "K3 distinguishes proprietary vaults from strategies run through partner vault infrastructure.",
+      "product": "K3-managed vault · native or partner infrastructure",
+      "scope_only": true,
+      "entry": "Identify which stack hosts the vault. Match the actual asset, oracle, liquidation and governance terms to its official specification.",
+      "exit": "Obtain the exact host's redemption rules and confirm settlement before sizing any allocation."
+    },
+    "r25": {
+      "source": "https://www.r25.xyz/",
+      "claim": "R25 identifies a multi-strategy managed vault infrastructure and eligible curators.",
+      "product": "R25 issuer-specific vault",
+      "scope_only": true,
+      "entry": "Identify the named manager, funded asset and underlying credit, treasury or arbitrage strategy. Seek the issuer's settlement and access terms.",
+      "exit": "Require a chain contract, current redemption terms and fund-specific withdrawal instructions."
+    },
+    "clearstar": {
+      "source": "https://clearstar.xyz",
+      "claim": "Clearstar describes lending-market curation and use of VALIS for collateral, oracle and control assessment.",
+      "product": "Clearstar-curated lending deployment",
+      "scope_only": true,
+      "entry": "Match the curator on the host market. Inspect its oracle dependencies, exposure and control rights before relying on any displayed liquidity.",
+      "exit": "Check the host's liquidity and withdrawal limits. The corporate site does not identify terms for an exact position."
+    },
+    "upshift": {
+      "source": "https://docs.upshift.finance/introduction/integration-guide",
+      "claim": "Upshift documents queued and instant redemptions, reference assets, pause controls and vault-specific fee settings.",
+      "product": "Upshift tokenized vault · queued or instant route",
+      "access": "Identify the vault version, asset allowlist, reference asset, capacity and independent deposit/withdrawal pause flags.",
+      "entry": "Compare deposit and redemption quotes. For multi-asset vaults, compare the deposit asset with the reference asset paid out on redemption.",
+      "monitor": "Record the share amount, pause flags, request status and the applicable withdrawal period or liquidity buffer.",
+      "exit": "Compare queued claim after the vault's lag with fee-bearing instant redemption where supported and liquid. Stop if both routes are unusable.",
+      "holding": "Queued lag and fees are vault-specific. Daily processing of claimable requests is distinct from the withdrawal period."
+    },
+    "lightning-network": {
+      "source": "https://lightning.network/",
+      "claim": "Lightning is Bitcoin off-chain payment-channel infrastructure.",
+      "product": "Bitcoin Lightning payment channel",
+      "scope_only": true,
+      "entry": "Map receiving versus sending liquidity and the cost of opening and closing a funded channel. Keep this a read-only payment-infrastructure review.",
+      "exit": "Check the channel implementation's cooperative and unilateral close, timelock and Bitcoin settlement requirements."
+    },
+    "hyperithm": {
+      "source": "https://www.hyperithm.com",
+      "claim": "The public site identifies a digital-asset-management business. The exact consumer deposit flow was unverified.",
+      "product": "Hyperithm digital-asset management mandate",
+      "scope_only": true,
+      "entry": "Identify the relevant mandate and custodian. Ask which strategy, if any, corresponds to the onchain snapshot entry.",
+      "exit": "Obtain mandate-specific eligibility, notice periods and redemption terms before any commitment."
+    },
+    "anemoy-capital": {
+      "source": "https://www.anemoy.io/",
+      "claim": "Anemoy names tokenized fund products and eligible-investor access. Funds have distinct terms.",
+      "product": "Anemoy tokenized fund share",
+      "scope_only": true,
+      "entry": "Identify the specific fund, issuer and administrator. Compare investor eligibility, subscription, asset valuation and transfer restrictions in its offering materials.",
+      "exit": "Confirm the fund's redemption windows and settlement rules. A fund share onchain does not establish a general cash exit."
+    },
+    "hive-protocol": {
+      "source": "https://hive.bsquared.network/",
+      "claim": "The linked page describes B² BTC staking. The exact Hive snapshot-product mapping remains unconfirmed.",
+      "product": "Hive snapshot identity · B² staking page",
+      "scope_only": true,
+      "entry": "Separate the B² page's BTC staking flow from the Hive snapshot label. Confirm the identity, network, contracts and role of any advertised token before considering activity.",
+      "exit": "Require first-party confirmation of the exact product and custodial recovery path."
+    },
+    "ember": {
+      "source": "https://learn.ember.so",
+      "claim": "Ember describes multi-chain vault infrastructure supporting both permissioned and open deployments.",
+      "product": "Ember curator-managed vault",
+      "scope_only": true,
+      "entry": "Match vault, share-price model, chain and whether its setup is permissioned. Inspect the strategy from the named curator.",
+      "exit": "Read the exact vault's redemption timing and liquidity statement. Do not infer Solana availability from the roadmap."
+    },
+    "lagoon": {
+      "source": "https://docs.lagoon.finance",
+      "claim": "Lagoon documents ERC-7540 asynchronous vault infrastructure, operator roles, NAV and fee controls.",
+      "product": "Lagoon ERC-7540 managed vault",
+      "access": "Match the vault's asset, contract, manager, access mode and who can update NAV.",
+      "entry": "Review the asset request, settlement and claim stages for the selected vault. Compare the quoted NAV with its actual valuation cadence.",
+      "monitor": "Track request state, share price and manager settlement reports separately from onchain block confirmation.",
+      "exit": "Record how a redeem request is settled and claimed. Obtain the manager's queue terms before previewing a deposit.",
+      "holding": "Asynchronous request settlement is vault-specific."
+    },
+    "valos": {
+      "source": "https://valos.io/",
+      "claim": "Valos describes institutional investment management and formal onboarding. Exact onchain retail terms were unverified.",
+      "product": "Valos managed strategy · issuer review",
+      "scope_only": true,
+      "entry": "Require the issuer to match the listed Monad strategy and asset contract to the actual offering and onboarding terms.",
+      "exit": "Obtain the offering's notice, liquidity and redemption schedule before relying on the apparent vault balance."
+    },
+    "doppler-finance": {
+      "source": "https://docs.doppler.finance",
+      "claim": "The registered source describes asset utilization, custody, liquidity and settlement infrastructure. It did not validate the earlier token-auction interpretation.",
+      "product": "Doppler asset-utilization infrastructure · exact product pending",
+      "scope_only": true,
+      "entry": "Identify the exact chain deployment and custody provider. Verify the asset and whether participation is via an institution, a partner or a public route.",
+      "exit": "Require the selected venue's custody release, settlement timing and redemption guide before considering exposure."
+    },
+    "saturn": {
+      "source": "https://docs.saturnbtc.io",
+      "claim": "The linked SaturnBTC documentation covers a Bitcoin base-layer DEX. Its mapping to this stablecoin-wrapper row was not confirmed.",
+      "product": "Saturn snapshot wrapper · identity check",
+      "scope_only": true,
+      "entry": "Match the wrapper's token contract, issuer and chain before relying on the linked Bitcoin DEX documentation.",
+      "exit": "Require an issuer-level redemption route for the actual wrapper. The reviewed spot-DEX docs are insufficient."
+    },
+    "lofty": {
+      "source": "https://www.lofty.ai/",
+      "claim": "Lofty describes fractional property exposure and KYC/KYB requirements for withdrawals and certain deposit methods and investment amounts.",
+      "product": "Lofty property-specific share",
+      "scope_only": true,
+      "entry": "Check the specific property's legal structure, payment method and identity requirements. Distinguish rent balance from proceeds of a property-token sale.",
+      "exit": "Check that a buyer or marketplace route exists for the property share and that withdrawals are permitted for the account."
+    },
+    "reti-pooling": {
+      "source": "https://txnlab.gitbook.io/reti-open-pooling/core-concepts/rewards",
+      "claim": "Réti describes stake withdrawals, minimum remaining stake on a partial exit and validator commission mechanics.",
+      "product": "Réti validator pool · Algorand",
+      "access": "Check the exact validator and pool app ID, minimum, entry gating, capacity and commission. Account for ALGO needed for any opt-in or balance reserve.",
+      "entry": "Compare candidate pools' onchain settings and preview the stake group. Confirm the pool's current minimum and ALGO requirements.",
+      "monitor": "Monitor validator status, changed parameters and stake concentration. Keep fee spend separate from ALGO held as reserve.",
+      "exit": "Preview a full or partial unstake. A partial removal must leave at least the pool's minimum entry balance.",
+      "holding": "Docs describe removal at any time subject to pool rules. Neither network confirmation nor future pool settings are guaranteed."
+    },
+    "mezo-earn": {
+      "source": "https://mezo.org/docs/users/mezo-earn/overview",
+      "claim": "Mezo Earn describes veBTC and veMEZO, gauge voting, fees and epoch-based accounting.",
+      "product": "Mezo Earn lock and voting routes",
+      "scope_only": true,
+      "entry": "Identify whether the route locks BTC or MEZO, read the current expiry and check which gauge, if any, is used. Separate protocol fees from token emissions.",
+      "monitor": "Track the chosen lock and its expiry separately from governance votes and fee epochs.",
+      "exit": "Require the expiry and exact unlock operation before selecting a duration. The documented voting epoch is not a deposit or withdrawal SLA."
+    },
+    "tulipa-capital": {
+      "source": "https://www.tulipa.capital/",
+      "claim": "Tulipa describes curator services for lending markets and public vaults and says each arrangement is bespoke.",
+      "product": "Tulipa-curated host vault",
+      "scope_only": true,
+      "entry": "Verify where Tulipa acts as curator on the host chain. Compare that market's underlying assets, controls and caps.",
+      "exit": "Use the host's published liquidity and withdrawal terms for the exact vault."
+    },
+    "firelight": {
+      "source": "https://docs.firelight.finance",
+      "claim": "Firelight differentiates backing-capital stakers, program operators and covered vault depositors.",
+      "product": "Firelight backing capital or operator-covered vault",
+      "scope_only": true,
+      "entry": "Separate the staking pool from an operator's covered vault. Identify the published covered events, payout criteria and exact position before comparing terms.",
+      "exit": "Check phase-specific unstake and claim conditions or the operator vault's own withdrawal terms, depending on which position is reviewed."
+    },
+    "noble": {
+      "source": "https://docs.noble.xyz",
+      "claim": "Noble describes asset issuance on an IBC-enabled Cosmos SDK chain.",
+      "product": "Noble asset issuance and transfer infrastructure",
+      "scope_only": true,
+      "entry": "Identify the asset issuer, official denom and supported IBC channel. Distinguish a transfer from providing liquidity or subscribing to a separate product.",
+      "exit": "Verify issuer redemption and the exact return channel before attributing any cash-out path to the Noble chain."
+    },
+    "keyrock": {
+      "source": "https://keyrock.com/service/market-making/",
+      "claim": "Keyrock's service documentation describes institutional market-making across trading venues.",
+      "product": "Keyrock market-making mandate",
+      "scope_only": true,
+      "entry": "Identify a separate onchain strategy, if any, and its operator and host protocol. A market-making client service alone does not identify a retail deposit.",
+      "exit": "Require counterparty, custody and withdrawal terms for the specific mandate."
+    },
+    "tori-finance": {
+      "source": "https://tori.finance",
+      "claim": "The site identifies trUSD, staking into strUSD, and custody controls for off-chain collateral.",
+      "product": "Tori trUSD → strUSD",
+      "scope_only": true,
+      "entry": "Map trUSD backing and the strUSD stake conversion. Check the mint chain, current contracts and who can use the route.",
+      "exit": "Require the strUSD unstake and trUSD redemption terms for the exact deployment. Custody timelocks are distinct from depositor liquidity."
+    },
+    "tydro": {
+      "source": "https://docs.tydro.com",
+      "claim": "The Tydro docs describe Ink lending markets and separate secured-loan and custody routes.",
+      "product": "Tydro Ink app · supply-only market review",
+      "access": "Match Ink mainnet, the supported supply asset and the market type. Keep the kBTC secured-loan product distinct.",
+      "entry": "Compare supply and withdraw previews for the exact Aave-derived market, with utilization and caps visible. Avoid assuming supply makes an asset eligible as collateral.",
+      "monitor": "Track caps, utilization, asset liquidity and market pausability. A separate collateral or debt position changes the exit.",
+      "exit": "Verify the pool can satisfy the requested withdrawal. If there is debt, resolve collateral restrictions before considering an exit."
+    },
+    "yuzu-money": {
+      "source": "https://app.yuzu.money/docs",
+      "claim": "Yuzu describes a Marketplace with open self-custodial vaults and distinct assets and strategies.",
+      "product": "Yuzu Marketplace vault",
+      "access": "Match the current app listing, vault chain and asset. Separate the Marketplace vault from other Yuzu products.",
+      "entry": "Compare the selected share quote, underlying strategy and available liquidity. Record the deposit asset, fee quote and whether a bridge is involved.",
+      "monitor": "Track strategy disclosures or material changes to vault-specific liquidity and pricing.",
+      "exit": "Confirm redemption for this vault and the settlement asset. Open-access documentation does not establish venue liquidity."
+    },
+    "galaxy-curation": {
+      "source": "https://curation.galaxy.com/",
+      "claim": "The Galaxy curation site exposes individual vaults and allocation disclosures.",
+      "product": "Galaxy-curated lending vault",
+      "scope_only": true,
+      "entry": "Record the vault's host, curator, position size, assets and concentration from the current allocation disclosure.",
+      "exit": "Verify liquidity, user terms and the exact withdrawal route at the host protocol."
+    },
+    "armitage-by-wintermute": {
+      "source": "https://armitage.wintermute.com/docs",
+      "claim": "Armitage distinguishes Core and Ecosystem vaults and provides depositor and risk guides.",
+      "product": "Armitage Core or Ecosystem lending vault",
+      "access": "Match the strategy family, vault contract, underlying network and asset. Review the applicable Terms of Use and restrictions.",
+      "entry": "Compare the depositor quote with the published strategy allocations, role of downstream lending markets and available liquidity.",
+      "monitor": "Monitor allocations and downstream utilization. Access and exits can vary across vault families.",
+      "exit": "Use the underlying vault's withdrawal controls and verify its available liquidity before relying on an immediate payout."
+    },
+    "curvance": {
+      "source": "https://app.curvance.com/transparency.html",
+      "sources": ["https://curvance.com/terms-of-use", "https://blog.curvance.com/posts/how-to-exit-a-defi-loop/"],
+      "claim": "Curvance documents isolated market accounting, cToken liquidity and pause controls. The official exit note describes the post-deposit or post-borrow restriction.",
+      "product": "Curvance isolated Liquidity Market · supply review",
+      "access": "Match the pair, chain, cToken and exact role of the supplied asset. Check the interface terms, caps and market pause state.",
+      "entry": "Compare supply and withdrawal quotes with local market utilization and cToken liquidity. Record whether the action is a supply or a collateral deposit.",
+      "monitor": "Monitor redemption liquidity, oracle staleness and local pause signals. Read separate terms if a vault redistributes funds among markets.",
+      "exit": "Check redeem availability for the selected cToken. If there is debt, establish repayment in the original borrowed asset before releasing collateral.",
+      "holding": "The official exit note describes a 20-minute restriction after collateral deposit or borrowing in Liquidity Markets. Confirm it for the selected action."
+    },
+    "strato-cdp": {
+      "source": "https://docs.strato.nexus/guides/mint-cdp/",
+      "claim": "STRATO documents separate vaults per collateral with asset-specific fee rates, debt floors, collateral ratios and pauses.",
+      "product": "STRATO USDST · one CDP per collateral asset",
+      "access": "Match STRATO mainnet and read the selected collateral's current debt floor, stability fee, liquidation ratio and pause status in the app.",
+      "entry": "Compare minted USDST with the collateral value and debt after accrued fees. If the interface allocates across assets, review each resulting CDP separately.",
+      "monitor": "Track each vault's collateral ratio and compounded debt. A well-collateralized second vault does not cover a liquidation in the first.",
+      "exit": "Preview repaying all USDST debt for the exact collateral vault and then releasing that collateral. Check pause status and any optional off-chain exit separately.",
+      "risk": "Oracle movements, a pause or liquidation can impair collateral recovery. Governance sets live asset parameters."
+    },
+    "infinifi": {
+      "source": "https://docs.infinifi.xyz",
+      "claim": "infiniFi distinguishes iUSD, liquid siUSD and locked exposure. The products have different conversions.",
+      "product": "infiniFi liquid iUSD → siUSD route",
+      "access": "Choose the verified deployment and canonical USDC address. Verify liquidity and access for the liquid route independently of locked products.",
+      "entry": "Preview USDC to iUSD and liquid iUSD to siUSD. Compare share units with the opposite conversions before interpreting net exposure.",
+      "monitor": "Track USDC liquidity, iUSD conversion and whether the selected receipt is liquid or locked.",
+      "exit": "Check liquid siUSD conversion to iUSD, then the independent USDC redemption route. The first conversion does not establish instant cash exit."
+    },
+    "axis": {
+      "source": "https://axisdefi.com/docs/Axis_DeFi_Light_Paper.pdf",
+      "claim": "The registered light paper was unavailable during the 7B check. Current deployment and unwind were unverified.",
+      "scope_only": true,
+      "unconfirmed": true,
+      "product": "Axis basis exposure · deployment unverified",
+      "entry": "Confirm which strategy contracts and trading venues are current. Check margin, funding and unwind assumptions separately from any advertised benchmark.",
+      "exit": "Require current first-party settlement and withdrawal terms before considering capital."
+    },
+    "gami-labs": {
+      "source": "https://gamilabs.io/about",
+      "claim": "Gami describes curated yield infrastructure for institutions and partner platforms.",
+      "product": "Gami curator or partner vault",
+      "scope_only": true,
+      "entry": "Identify which partner publishes the vault contract, curator permissions, asset and allocator mandate.",
+      "exit": "Require the partner's current eligibility and withdrawal terms before assessing retail availability."
+    },
+    "byreal": {
+      "source": "https://docs.byreal.io/resources/knowledge/fees",
+      "sources": ["https://docs.byreal.io/"],
+      "claim": "Byreal documents network fee ranges, account rent, tick initialization and platform-fee treatment for liquidity in an existing pool.",
+      "product": "Byreal existing concentrated-liquidity pool · Solana",
+      "access": "Match the Solana program and two pool mints. Check whether position accounts and the selected range's tick arrays exist.",
+      "entry": "Preview paired deposits and the chosen range. Keep pool inventory, position rent and nonrefundable costs separate. Count extra transactions before quoting total gas.",
+      "monitor": "Track range, token balances, uncollected fees and current removal composition. Keep a record of fees and refundable rent.",
+      "exit": "Preview removal and whether closing the associated accounts returns rent. Stop if liquidity or inventory composition is outside the intended exposure.",
+      "risk": "Price and range shifts may materially change the value and asset mix recovered.",
+      "scenario": true,
+      "gas": { "min": 0.00002, "max": 0.00004, "unit": "SOL", "basis": "Two assumed transactions at the documented 0.00001–0.00002 SOL each. Excludes priority fees, additional transactions, tick initialization and rent." },
+      "fees": [
+        { "label": "Existing-pool liquidity platform fee", "min": 0, "max": 0, "unit": "SOL", "status": "verified", "basis": "Limited to this LP operation, with gas and other components separate." },
+        { "label": "Tick initialization, if needed", "min": 0.00116928, "max": 0.00356352, "unit": "SOL", "status": "verified", "basis": "Published conditional nonrefundable charge. Quote whether it applies to the chosen range." }
+      ],
+      "reserve": "The fee schedule separates refundable account rent from fees for the position, NFT and associated token account. Verify closure and refund for the exact accounts."
+    },
+    "t3tris-finance": {
+      "source": "https://docs.t3tris.finance/depositors/redeem/",
+      "claim": "The guide documents request, settlement-time pricing, claim and an optional vault-specific exit fee.",
+      "product": "T3tris curator vault · request/settle/claim",
+      "access": "Choose one existing vault and check underlying asset, deployment, manager, access mode and settlement cadence.",
+      "entry": "Preview deposit and redeem for the same vault and log the share and asset conversion. Check the fee schedule before sizing either request.",
+      "monitor": "Track Pending versus Ready to claim and settlement PPS. An unsettled redemption can be changed or cancelled under the documented flow.",
+      "exit": "Request redeem, wait for the curator's settlement and claim underlying. Exit price is set at settlement.",
+      "holding": "Next curator settlement determines redemption processing. No protocol-wide number of days was verified."
+    },
+    "felix-cdp": {
+      "source": "https://usefelix.gitbook.io/docs/lending-products/quickstart/earning-feusd-yield",
+      "claim": "The Felix guide identifies the feUSD Stability Pool route. Exact branch conditions and live quotes remain to be checked.",
+      "product": "Felix feUSD Stability Pool · HyperEVM",
+      "access": "Verify HyperEVM, official branch and canonical feUSD. Check applicable pool and asset restrictions before approving any transaction.",
+      "entry": "Preview a deposit and inspect the branch's current exposure. A liquidation can consume feUSD and credit collateral, which can be volatile.",
+      "monitor": "Compare remaining feUSD and acquired collateral after liquidation events. Do not treat the position as cash-equivalent.",
+      "exit": "Confirm how to remove the remaining deposit and how to claim or dispose of collateral received. Close any separate borrowing position under its own terms.",
+      "risk": "Liquidation collateral price and feUSD liquidity can reduce exit value."
+    },
+    "metalx-swap": {
+      "source": "https://docs.metalx.com/swap-pools-and-farms/what-is-metal-x-swap/swap-fees-and-discounts",
+      "sources": ["https://docs.metalx.com/swap-pools-and-farms/what-is-metal-x-swap"],
+      "claim": "XPR Network swap docs specify an undiscounted per-swap rate and discuss wrapped assets.",
+      "product": "Metal X Swap pool and optional asset acquisition · XPR Network",
+      "access": "Match the XPR Network account, verified pool and token representation. Check any cross-chain funding or identity conditions before relying on them.",
+      "entry": "Preview liquidity addition for the chosen pair. If you need to obtain an asset through a swap, include that trade and applicable discount in the cost budget.",
+      "monitor": "Track pool balances, asset backing and effects of price divergence. Keep any optional farm contract terms separate from ordinary liquidity.",
+      "exit": "Verify how to unstake from an optional farm, then remove liquidity and confirm a redemption path for any wrapped assets.",
+      "fees": [
+        { "label": "Undiscounted optional spot swap", "min": 0.3, "max": 0.3, "unit": "%", "status": "verified", "basis": "Per-swap rate in the docs. If the position uses both assets already, there may be no swap. Excludes gas, exit, slippage and bridge costs." }
+      ]
+    },
+    "stablehodl": {
+      "source": "https://docs.stablehodl.com/",
+      "claim": "The official introduction describes HeLa HLUSD payments and exchange funding exposure. Its no-minimum example is historical and current terms were unverified.",
+      "product": "StableHodl fixed-term stablecoin staking",
+      "scope_only": true,
+      "entry": "Verify a current supported asset and network, strategy counterparty, maturity and how deposit value converts to HLUSD.",
+      "exit": "Obtain the actual maturity and payout/unstaking terms for the current product. Do not apply pre-mainnet onboarding terms to current deposits."
+    },
+    "nuva": {
+      "source": "https://nuva.finance/terms-policies/terms-of-service",
+      "sources": ["https://nuva.finance/docs/nvylds-deep-dive", "https://nuva.finance/docs/home-deep-dive"],
+      "claim": "NUVA terms distinguish nvYLDS/nvPRIME from HOME redemption. The nvYLDS quick facts specify a 1 USDC deposit minimum for its Ethereum route.",
+      "product": "NUVA nvYLDS · Ethereum USDC subscription and redemption",
+      "access": "Check eligibility and jurisdiction in the Terms of Service. Match the nvYLDS contract and Ethereum USDC route to the current official app.",
+      "minimum": { "amount": 1, "unit": "USDC", "status": "verified", "source": "https://nuva.finance/docs/nvylds-deep-dive", "basis": "Published nvYLDS quick facts. Verify the current app, since the same guide's narrative uses broader no-minimum wording." },
+      "entry": "Preview the USDC amount against the nvYLDS units and check the rights attached to those shares. Compare the primary redemption with a secondary quote only if both routes are available.",
+      "monitor": "Track NAV, underlying asset disclosure, redemption status and any issuer notices.",
+      "exit": "Check the nvYLDS issuer window and request details. HOME has its own longer published window and should not share the nvYLDS timing assumption.",
+      "holding": "The published redemption period is two U.S. business days for nvYLDS/nvPRIME and three for HOME. This is distinct from a required holding period.",
+      "risk": "Eligibility, issuer settlement, asset NAV and secondary liquidity can all affect exit."
+    },
+    "yieldfi": {
+      "source": "https://docs.yield.fi/",
+      "claim": "YieldFi documents multiple vault strategies and places the specific fee stack in each vault factsheet.",
+      "product": "YieldFi selected tokenized vault",
+      "access": "Match the vault's factsheet and asset to the actual chain and share token. Verify investor access and distinguish treasury, credit and directional strategies.",
+      "entry": "Record the asset, quoted shares and all fees shown in the factsheet. Keep the deposit, management, performance and exit basis separate.",
+      "monitor": "Track NAV, composition, redemption status and any fee or strategy change from the vault's own disclosures.",
+      "exit": "Use the selected vault's redemption schedule rather than assuming an immediate market sale. Compare primary and any secondary liquidity separately."
+    },
+    "snuggle": {
+      "source": "https://www.snuggle.fi/docs",
+      "claim": "Snuggle documents Base/Arbitrum liquidity routes, withdrawal and a 15% performance fee on earnings.",
+      "product": "Snuggle automated concentrated liquidity · Base or Arbitrum",
+      "access": "Identify one supported chain, DEX, pool pair and fee tier. Verify position ownership and rebalancing settings on the official interface.",
+      "entry": "Compare the deposit preview, range width and expected position token mix. Separate protocol fees from underlying swaps and chain gas.",
+      "monitor": "Watch range, rebalance configuration and position token composition alongside any pending fees.",
+      "exit": "Match the position ID and preview removal through the official withdrawal interface or verified contracts.",
+      "risk": "Pool price movements and range concentration can reduce position value even when protocol fees are low.",
+      "scenario": true,
+      "fees": [
+        { "label": "Performance fee", "min": 15, "max": 15, "unit": "%", "status": "verified", "basis": "Rate on earnings. Excludes network fees and any cost of obtaining or unwinding the assets." }
+      ]
+    }
+  }
+}

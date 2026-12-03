@@ -315,32 +315,40 @@ function roadmapCard(row) {
   if (!plan) return card('Farm roadmap', list(row.farm_steps), true);
   const { gas, other_fees: fees, total_fees: total } = plan;
   const amount = ({ amount, unit }) => amount === null ? 'Unknown' : `${amount} ${unit}`;
-  content.append(node('span', readiness[plan.readiness], 'pill'));
+  const simulate = node('a', 'Open Farm Simulator'); simulate.href = '#farm-simulator';
+  content.append(node('span', readiness[plan.readiness], 'pill'), node('p', plan.product), simulate);
+  const layout = node('div', undefined, 'detail-grid');
   const facts = node('dl', undefined, 'facts');
   for (const [label, value, note] of [
-    ['Capital scenario', amount(plan.capital), plan.capital.basis],
-    ['Capital at risk', amount(plan.capital_at_risk), plan.capital_at_risk.basis],
+    ['Capital scenario', plan.capital_scenarios.map((x) => `${x.label} ${amount(x)}`).join(' · ') || amount(plan.capital), plan.capital.basis],
+    ['Product minimum', amount(plan.minimum), plan.minimum.basis],
+    ['Capital at risk', plan.capital_scenarios.length ? 'Up to the chosen principal' : amount(plan.capital_at_risk), plan.capital_at_risk.basis],
+    ['Recoverable principal', amount(plan.recoverable_capital), plan.recoverable_capital.basis],
     ['Estimated gas', gas.min === null ? 'Unknown' : `${gas.min}–${gas.max} ${gas.unit}`, gas.basis],
     ['Other fees', amount(fees), fees.basis],
     ['Total assumed fees', amount(total), 'Principal and refundable reserves are separate.'],
     ['Hands-on time', `${plan.hands_on_minutes} min`, plan.time_basis],
     ['Eligibility', plan.eligibility], ['Holding period', plan.holding_period],
-    ['Exit', plan.exit_conditions], ['Stop', plan.stop_conditions],
-    ['Evidence', R.words(plan.evidence_status)],
+    ['Position risk', plan.risk], ['Exit', plan.exit_conditions], ['Stop', plan.stop_conditions],
+    ['Evidence', R.words(plan.evidence_status), plan.source_review?.checked_at || plan.source_review?.prior_checked_at],
   ]) {
     const fact = node('div');
     fact.append(node('dt', label), node('dd', value));
     if (note) fact.append(node('small', note));
     facts.append(fact);
   }
-  content.append(facts);
+  const flow = node('div');
   const timeline = node('ol', undefined, 'timeline');
-  plan.steps.forEach(({ title, text, minutes, phase }) => {
+  plan.steps.forEach(({ title, text, minutes, phase, stage }) => {
     const item = node('li');
-    item.append(node('h4', title), node('p', text), node('small', `${minutes} min · ${phase === 'conditional' ? 'Conditional preview' : 'Read-only check'}`));
+    item.append(node('small', `${R.words(stage)} · ${minutes} min · ${phase === 'conditional' ? 'Conditional preview' : 'Read-only check'}`),
+      node('h4', title), node('p', text));
     timeline.append(item);
   });
-  content.append(timeline, node('h4', 'Source references'), list(plan.source_references.length ? plan.source_references : ['First-party source required']));
+  flow.append(timeline, node('h4', 'Source references'));
+  if (plan.source_review?.claim) flow.append(node('p', plan.source_review.claim, 'note'));
+  flow.append(list(plan.source_references.length ? plan.source_references : ['First-party source required']));
+  layout.append(facts, flow); content.append(layout);
   const panel = card(`Farm roadmap · ${row.name}`, content, true);
   panel.id = 'farm-roadmap';
   return panel;
@@ -350,7 +358,7 @@ function evidenceCard(row) {
   const content = node('div');
   const evidence = row.evidence ?? {};
   content.append(badge(row), node('p', `${R.words(evidence.protocol_identity)} · reviewed ${evidence.verification_date || 'date not reported'}`, 'note'));
-  if (evidence.product) content.append(node('p', evidence.product));
+  if (evidence.product) content.append(node('p', row.farm_plan?.product ?? evidence.product));
   content.append(node('p', evidence.token_metadata_status || 'Current token status not established.'));
   content.append(list((evidence.data_limitations ?? []).map(R.words)));
   content.append(list((evidence.risks ?? []).map(R.words)));
@@ -379,7 +387,7 @@ function showDetail(row, focus = true) {
   actions.append(compare, button('Close dossier', () => closeDetail(true)));
   head.append(identity, actions);
   const grid = node('div', undefined, 'detail-grid');
-  grid.append(valuationCard(row), driversCard(row), peersCard(row), roadmapCard(row), evidenceCard(row));
+  grid.append(roadmapCard(row), valuationCard(row), driversCard(row), peersCard(row), evidenceCard(row));
   if (row.farm_plan) grid.append(window.FarmSimulator.render(row));
   $('detail').replaceChildren(head, grid);
   $('detail').hidden = false;

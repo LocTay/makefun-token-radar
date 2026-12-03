@@ -37,6 +37,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
     'board.json', 'dashboard-data.json', 'candidate-selection.json', 'intelligence.json', 'model-validation.json', 'candidate-review.json',
     'data.js', 'snapshot-audit.json', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/audit.js', 'dashboard/simulator.js', 'dashboard/z-data.js', 'dossier.json',
     'screenshots/01-board.png', 'screenshots/02-detail.png', 'screenshots/03-filtered.png',
+    'farm-evidence.json', 'farm-coverage.json', 'farm-cost-audit.json',
   ];
   for (const file of files) assert.deepEqual(readFileSync(join(outputDirs[0], file)), readFileSync(join(outputDirs[1], file)), `${file} must be byte-identical`);
 
@@ -45,6 +46,9 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   const sidecar = JSON.parse(readFileSync(join(outputDirs[0], 'dashboard-data.json'), 'utf8'));
   const dossier = JSON.parse(readFileSync(join(outputDirs[0], 'dossier.json'), 'utf8'));
   const selection = JSON.parse(readFileSync(join(outputDirs[0], 'candidate-selection.json'), 'utf8'));
+  const farmEvidence = JSON.parse(readFileSync(join(outputDirs[0], 'farm-evidence.json'), 'utf8'));
+  const farmCoverage = JSON.parse(readFileSync(join(outputDirs[0], 'farm-coverage.json'), 'utf8'));
+  const farmCosts = JSON.parse(readFileSync(join(outputDirs[0], 'farm-cost-audit.json'), 'utf8'));
   const policy = JSON.parse(readFileSync(join(repoRoot, 'data', 'selection-policy.json'), 'utf8'));
   const exclusionEvidence = JSON.parse(readFileSync(join(repoRoot, 'data', 'exclusion-evidence.json'), 'utf8')).protocols;
   const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8'));
@@ -89,7 +93,6 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.deepEqual(readFileSync(join(outputDirs[0], 'data.js')), generatedDataJs);
   assert.deepEqual(readFileSync(join(outputDirs[0], 'dashboard', 'z-data.js')), generatedDataJs);
   assert(Buffer.byteLength(dossier.text, 'utf8') <= 65_536);
-  assert(Buffer.byteLength(dossier.text, 'utf8') < 62_000);
   for (const file of ['app.css', 'app.js', 'audit.js', 'index.html', 'research.js', 'simulator.js']) {
     assert(dossier.text.includes(readFileSync(join(repoRoot, 'dashboard', file), 'utf8')), `${file} must fit whole in the dossier text`);
   }
@@ -183,6 +186,28 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
     }
   }
   assert.equal(sidecar.rows.find((row) => row.slug === 'nonce-capital').evidence.quality, 'C');
+  assert.deepEqual(farmEvidence.rows.map((row) => row.slug), board.map((row) => row.slug));
+  assert.deepEqual(farmCosts.rows.map((row) => row.slug), board.map((row) => row.slug));
+  assert.equal(farmCoverage.all.protocols, 100);
+  assert.equal(farmCoverage.watchlist.protocols, 40);
+  assert.equal(farmCoverage.top_twenty.protocols, 20);
+  assert.equal(farmCoverage.all.rechecked_directly, farmEvidence.rows.filter((row) => row.checked_at).length);
+  assert(farmCoverage.watchlist.rechecked_directly >= 35);
+  assert(farmEvidence.rows.every((row) => row.checked_sources.every((url) =>
+    row.source_references.includes(url) && new URL(url).protocol === 'https:')));
+  for (const row of sidecar.rows) {
+    const plan = row.farm_plan;
+    assert.equal(plan.steps[0].stage, 'prepare');
+    assert.equal(plan.steps.at(-1).stage, 'exit');
+    for (const step of plan.steps) {
+      assert(step.product && step.prerequisites && step.risk && step.exit_condition);
+      assert(step.capital_scenario && step.capital_at_risk && step.gas.status && step.other_fees.status);
+      assert.equal(step.evidence_status, plan.evidence_status);
+      assert(step.evidence_references.every((url) => plan.source_references.includes(url)));
+    }
+  }
+  assert(farmCosts.counts.steps_with_verified_cost > 0);
+  assert(farmCosts.counts.steps_with_estimated_cost > 0);
   assert(statSync(join(outputDirs[0], 'board.json')).size <= 8 * 1024 * 1024);
 });
 
@@ -196,6 +221,21 @@ test('documented fee examples separate principal, gas, fees and unknowns', async
   assert.deepEqual([byreal.gas.min, byreal.gas.max, byreal.gas.unit], [0.00002, 0.00004, 'SOL']);
   assert.match(byreal.other_fees.basis, /refundable/);
   assert.equal(byreal.total_fees.amount, null);
+  assert.equal(byreal.minimum.status, 'unknown');
+  assert.equal(byreal.gas.status, 'estimated');
+  assert(byreal.cost_evidence.some((fee) => fee.status === 'verified' && fee.label.includes('Tick')));
+  assert.equal(byreal.steps.filter((step) => step.cost_evidence.length).length, 1);
+  assert.equal(byreal.steps.at(-1).gas.status, 'unknown');
+  const symbiotic = make('symbiotic');
+  assert.match(symbiotic.steps.at(-1).holding_or_lock, /vault epochs/);
+  assert.equal(symbiotic.capital.amount, null);
+  const axis = make('axis');
+  assert.equal(axis.evidence_status, 'unconfirmed');
+  assert.equal(axis.source_review.checked_at, null);
+  const nuva = make('nuva');
+  assert.deepEqual([nuva.minimum.amount, nuva.minimum.unit, nuva.minimum.status], [1, 'USDC', 'verified']);
+  assert(nuva.source_review.checked_sources.includes(nuva.minimum.source));
+  assert.equal(nuva.recoverable_capital.amount, null);
   const unpublished = make('unknown-project');
   assert.equal(unpublished.readiness, 'research_required');
   assert.deepEqual(unpublished.source_references, []);

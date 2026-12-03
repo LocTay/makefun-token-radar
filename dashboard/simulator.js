@@ -61,8 +61,6 @@
     const quote = plan.gas.min === null ? 'Unknown' : `${plan.gas.min}–${plan.gas.max} ${plan.gas.unit}`;
     content.append(node('p', `${labels[plan.readiness]} · Gas evidence: ${quote}. ${plan.gas.basis}`, 'note'),
       node('p', 'Enter USD assumptions for entry and exit. Use 0 only for costs that do not apply. This simulation gives no forecast or odds.', 'note'));
-    const defaults = { minutes: plan.hands_on_minutes };
-    if (plan.capital.amount > 0 && ['USD', 'USD equivalent'].includes(plan.capital.unit)) defaults.capital = plan.capital.amount;
     const form = node('div', undefined, 'sim-inputs');
     const output = node('div'); output.id = 'sim-output';
     output.setAttribute('aria-live', 'polite');
@@ -105,10 +103,23 @@
       node('p', 'Direct fees = gas + bridge + trade. Opportunity cost = capital × annual rate / 100 × days / 365 (simple). Loss = capital × loss rate / 100. Break-even = direct fees + opportunity cost + loss. Net = reward − break-even. No airdrop = −break-even. Net/hour = net × 60 / minutes. Net/capital = 100 × net / capital.'),
       node('p', 'Conservative: fees ×1.25, reward ×0.5, loss rate ×1.5. Optimistic: fees ×0.75, reward ×1.5, loss rate ×0.5. Loss capped at 100%. Base uses your inputs. Sensitivity varies one input at a time.'));
     const actions = node('div', undefined, 'actions');
-    actions.append(button('Load illustration', () => fill({ capital: 100, days: 30, gas: 1, bridge: 1, trade: 1, minutes: 45, rate: 5, reward: 10, loss: 2 })),
-      button('Reset Scenario', () => fill(defaults)));
-    content.append(form, actions, node('small', 'Illustration values are invented solely to demonstrate the math.'), help, output);
-    fill(saved.get(row.slug) ?? defaults);
+    const capital = node('select');
+    capital.setAttribute('aria-label', 'Farm Plan capital scenario');
+    const choices = plan.capital_scenarios ?? [];
+    for (const [label, value] of [['No capital import', ''], ...choices.map((x, i) => [`${x.label} · ${x.amount} ${x.unit}`, String(i)])]) {
+      const option = node('option', label); option.value = value; capital.append(option);
+    }
+    if (choices.length) actions.append(capital);
+    actions.append(button('Use Farm Plan', () => {
+      const values = Object.fromEntries(inputs.map(([key, input]) => [key, input.value]));
+      const choice = capital.value ? choices[Number(capital.value)] : null;
+      if (choice && ['USD', 'USD equivalent'].includes(choice.unit)) values.capital = choice.amount;
+      values.minutes = plan.hands_on_minutes;
+      fill(values);
+    }), button('Load illustration', () => fill({ capital: 100, days: 30, gas: 1, bridge: 1, trade: 1, minutes: 45, rate: 5, reward: 10, loss: 2 })),
+    button('Reset Scenario', () => { capital.value = ''; fill({}); }));
+    content.append(form, actions, node('small', 'Farm Plan imports estimated planning minutes and optional hypothetical USD capital. Enter fees, duration and rewards separately. The illustration uses example inputs.'), help, output);
+    fill(saved.get(row.slug) ?? {});
     const panel = card(`Farm Simulator · ${row.name}`, content, true); panel.id = 'farm-simulator';
     return panel;
   }

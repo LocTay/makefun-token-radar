@@ -116,7 +116,7 @@ export function buildBoard(snapshot, intelligence, candidateReview, policy, rese
   const farmPlans = new Map();
   const rows = chosen.selected.map(({ protocol, candidate }) => {
     const research = researchBySlug[protocol.slug] ?? fallbackResearch(protocol);
-    const plan = buildFarmPlan(protocol, research);
+    const plan = buildFarmPlan(protocol, { ...research, verification_date: research.verification_date ?? researchData.verification_date });
     farmPlans.set(protocol.slug, plan);
     return {
       rank: 0,

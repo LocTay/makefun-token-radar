@@ -107,6 +107,8 @@ dt { font-size: .85rem; }
 dd { margin: 0; }
 .timeline { padding-left: 1.5rem; }
 .timeline li { padding: .65rem; border-top: 1px solid var(--line); }
+#farm-roadmap { overflow-wrap: anywhere; }
+#farm-roadmap .facts { align-content: start; }
 .method { margin-block: 2rem; }
 footer { border-top: 1px solid var(--line); padding-block: 1rem; }
 .watchlist-proof { columns: 3 13rem; padding-left: 1.4rem; font-size: .875rem; }

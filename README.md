@@ -8,9 +8,9 @@ TokenScope is an offline research engine and board generator for Make.fun's **Bu
 
 **V2 coverage:** The Pre-token Radar ranks 100 protocols, including all 40 watchlist slugs in the official 2026-11-14 snapshot. The snapshot audit accounts for all 758 protocols. Recorded Tokens separates priced and unpriced records from uncertain token evidence. The Model panel recomputes all 100 implied market caps from frozen inputs and the fitted parameters. The board supports sorting, filtering, comparison of up to three protocols and filtered CSV export. See the [final V2 audit](docs/STAGE6D_FINAL_AUDIT.md).
 
-**Farm Intelligence:** Every ranked protocol has a source-linked plan with deployment checks, fees versus principal, preflight time and stop conditions. Use Farm readiness to filter by documentation coverage. See [Farm research](docs/FARM_RESEARCH.md).
+**Farm Intelligence:** Every ranked protocol has a plan tailored to its product or evidence gap. The detail view starts with the roadmap, including entry and exit checks, fee assumptions, time estimates and the scope of source verification. Use Farm readiness to filter by documentation coverage. See the [Stage 7B Farm Intelligence audit](docs/STAGE7B_FARM_INTELLIGENCE.md).
 
-**Farm Simulator:** Open a protocol's details to model capital, time, fees, opportunity cost, a hypothetical reward and principal loss. The simulator shows break-even, no-airdrop results, three scenarios and sensitivity to capital, fees and reward. Unknown fees start blank. Inputs and results run entirely in the browser without a wallet.
+**Farm Simulator:** Open a protocol's details to model capital, time, fees, opportunity cost, a hypothetical reward and principal loss. Use Farm Plan can load estimated planning minutes and, when available and selected, a hypothetical capital scenario. Unknown fees and rewards start blank. Results run entirely in the browser without a wallet.
 
 ## Project files
 

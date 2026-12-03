@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { runResearch } from './src/engine.mjs';
 import { boardBytes, buildBoard, buildDashboardData, dashboardBytes } from './src/board.mjs';
 import { auditSnapshotCoverage } from './src/snapshot-audit.mjs';
+import { farmAudits } from './src/farm-audit.mjs';
 
 const repoRoot = dirname(fileURLToPath(import.meta.url));
 
@@ -71,6 +72,9 @@ if (process.argv.includes('--help')) {
     mkdirSync(outputDir, { recursive: true });
     writeFileSync(join(outputDir, 'board.json'), boardBytes(board.rows));
     writeFileSync(join(outputDir, 'snapshot-audit.json'), JSON.stringify(audit, null, 2) + '\n');
+    for (const [name, evidence] of Object.entries(farmAudits(board, snapshot, result.intelligence.snapshot.sha256))) {
+      writeFileSync(join(outputDir, name + '.json'), JSON.stringify(evidence, null, 2) + '\n');
+    }
     writeFileSync(join(outputDir, 'dashboard-data.json'), dashboardBytes(dashboardData));
     cpSync(join(repoRoot, 'dashboard'), join(outputDir, 'dashboard'), { recursive: true });
     cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), { recursive: true });
