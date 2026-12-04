@@ -348,13 +348,22 @@
       "exit": "Check liquid siUSD conversion to iUSD, then the independent USDC redemption route. The first conversion does not establish instant cash exit."
     },
     "axis": {
-      "source": "https://axisdefi.com/docs/Axis_DeFi_Light_Paper.pdf",
-      "claim": "The registered light paper was unavailable during the 7B check. Current deployment and unwind were unverified.",
+      "source": "https://www.axis.to/onboard",
+      "sources": ["https://axis.to/", "https://www.axis.to/insights/Whats-Next-for-USDx-and-Coordinates"],
+      "claim": "Axis documents USDx, primary-market eligibility and distinct Origin Vault redemption paths.",
       "scope_only": true,
-      "unconfirmed": true,
-      "product": "Axis basis exposure · deployment unverified",
-      "entry": "Confirm which strategy contracts and trading venues are current. Check margin, funding and unwind assumptions separately from any advertised benchmark.",
-      "exit": "Require current first-party settlement and withdrawal terms before considering capital."
+      "product": "Axis USDx primary market and Origin Vault",
+      "entry": "Distinguish the restricted institutional or accredited primary route from secondary USDx and existing Origin Vault shares. Verify which option is actually open to you.",
+      "exit": "The published Origin plan describes standard queued redemption into USDx and an instant option with a fee. Verify current terms and how USDx itself can be exchanged.",
+      "holding": "Axis described a seven-day standard Origin Vault exit queue. Recheck the timeline for the named vault; this is not a minimum holding period."
+    },
+    "nonce-capital": {
+      "source": "https://veda.tech/ecosystem/nonce-capital",
+      "claim": "Infrastructure provider Veda identifies Nonce Capital as curator of ether.fi vault strategies.",
+      "scope_only": true,
+      "product": "Nonce-curated ether.fi Liquid vault",
+      "entry": "Match the particular ether.fi Liquid vault, strategy, chain and curator identity. Check fees and whether deposits are currently enabled at the host.",
+      "exit": "Verify the selected host vault's withdrawal permissions, settlement asset and available liquidity before considering any allocation."
     },
     "gami-labs": {
       "source": "https://gamilabs.io/about",

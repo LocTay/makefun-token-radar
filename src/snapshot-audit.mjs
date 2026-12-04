@@ -5,7 +5,7 @@ export function snapshotTokenStatus({ mcap_usd: cap, gecko_id: gecko, symbol }) 
   return 'uncertain_token_evidence';
 }
 
-export function auditSnapshotCoverage(snapshot, snapshotHash, board, candidateReview) {
+export function auditSnapshotCoverage(snapshot, snapshotHash, board, candidateReview, discovery = { reviews: {} }) {
   const ranked = new Map(board.rows.map((row) => [row.slug, row.rank]));
   const reviewed = new Map(candidateReview.rows.map((row) => [row.slug, row]));
   const exclusions = new Map(board.selection.selectionRows.map((row) => [row.slug, row]));
@@ -21,11 +21,12 @@ export function auditSnapshotCoverage(snapshot, snapshotHash, board, candidateRe
     const watchlist = required.has(slug);
     const rank = ranked.get(slug) ?? null;
     if (rank !== null && status !== 'no_token_recorded') throw new Error(`token evidence on ranked board: ${slug}`);
-    const decision = promotions.get(slug) ?? exclusions.get(slug);
+    const direct = discovery.reviews[slug];
+    const decision = direct ?? promotions.get(slug) ?? exclusions.get(slug);
     let group;
     if (rank !== null) group = watchlist ? 'ranked_watchlist' : 'ranked_screened_outsider';
     else if (status !== 'no_token_recorded') group = status;
-    else if (review.decision.startsWith('ambiguous_')) group = 'held_candidate_uncertain';
+    else if (direct?.decision === 'held' || (!direct && review.decision.startsWith('ambiguous_'))) group = 'held_candidate_uncertain';
     else if (decision?.decision === 'eligible_reserve_by_value_cutoff') group = 'eligible_reserve';
     else group = 'excluded_screen_or_review';
     counts[group] = (counts[group] ?? 0) + 1;

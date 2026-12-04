@@ -1,0 +1,211 @@
+{
+  "reviewed_at": "2026-12-04",
+  "snapshot_sha256": "42a71213519479f3a180cc5010cbbf6bd18a2447fa0ad29e4c5122b6c9184393",
+  "watchlist_followups": {
+    "nonce-capital": {
+      "current_token_status": "host_confirmed_curator_native_token_status_unverified",
+      "sources": ["https://veda.tech/ecosystem/nonce-capital"]
+    },
+    "axis": {
+      "current_token_status": "usdx_and_vault_receipts_documented_independent_token_status_unverified",
+      "sources": ["https://axis.to/", "https://www.axis.to/onboard", "https://www.axis.to/insights/Whats-Next-for-USDx-and-Coordinates"]
+    }
+  },
+  "reviews": {
+    "aera-v3": {
+      "decision": "accepted",
+      "family": "aera",
+      "held_family_slugs": ["aera-v2"],
+      "current_token_status": "independent_protocol_token_not_found_in_reviewed_sources",
+      "reason": "Current V3 depositor docs and contracts distinguish vault shares from a platform token. The snapshot version marker is a watchlist heuristic; only the current family representative is ranked. Operator and infrastructure TVL may overlap.",
+      "sources": ["https://docs.aera.finance/entry-exit-with-provisioner", "https://docs.aera.finance/aera-protocol-in-one-page", "https://docs.aera.finance/the-protocol/security"],
+      "farm": {
+        "source": "https://docs.aera.finance/entry-exit-with-provisioner",
+        "product": "Aera V3 MultiDepositorVault · Provisioner",
+        "claim": "Official V3 docs distinguish synchronous from solver-based requests, describe supply units and warn that exits can be delayed.",
+        "access": "Identify a public V3 vault on a supported chain. Match its Provisioner, deposit asset, transfer restrictions and solver settings. Treasury-only vaults have owner roles and a different entry path.",
+        "entry": "Compare the allowed deposit and redeem order types. Preview expected units, minimum output, deadline, share restrictions and any solver tip before considering a request.",
+        "monitor": "Monitor whether the request has been solved, price freshness and vault-level pause or liquidity conditions.",
+        "exit": "Read how to redeem units and whether an unmatched request can be cancelled. Check solver availability and the actual settlement asset before relying on a deadline.",
+        "holding": "Lock and redemption timing are vault- and order-specific; no common duration was verified.",
+        "risk": "Stale NAV, vault hooks, downstream assets, solver delays and liquidity can affect value and exit."
+      }
+    },
+    "loopscale-lending": {
+      "decision": "accepted",
+      "family": "loopscale",
+      "held_family_slugs": ["loopscale-curation"],
+      "current_token_status": "independent_protocol_token_not_found_in_reviewed_sources",
+      "reason": "Solana lending identity and standalone order-book workflow match the official site. Vault LP units and points are distinguished in the docs. One representative covers lending and its curation layer.",
+      "sources": ["https://docs.loopscale.com/using-loopscale/lend/lend", "https://docs.loopscale.com/using-loopscale/earn", "https://docs.loopscale.com/using-loopscale/points", "https://loopscale.com/"],
+      "farm": {
+        "source": "https://docs.loopscale.com/using-loopscale/lend/lend",
+        "product": "Loopscale Solana lending · direct credit order or Earn Vault",
+        "claim": "First-party guides describe lender-defined terms and distinguish unmatched cash, filled loans and vault units.",
+        "access": "Confirm the current Solana deployment, permitted account, asset mint, lending market and any pause notice. Use the lender workflow and keep the vault route separate.",
+        "entry": "Preview a lending order for one asset. Compare collateral rules and maturity with the amount being committed, and distinguish available cash from filled loans.",
+        "monitor": "Track loan matches, collateral quality, payment status and the withdrawable balance. Record the stated fees and any account reserve.",
+        "exit": "Check how to withdraw unmatched funds and collect loan repayments. For vault units, check liquid funds and any portion pledged as collateral before relying on redemption.",
+        "holding": "Filled loans follow their own maturity; availability of unused cash or vault liquidity is a separate constraint.",
+        "risk": "Borrower default, collateral gaps and temporary operation pauses can restrict capital recovery."
+      }
+    },
+    "rysk-v12": {
+      "decision": "accepted",
+      "family": "rysk",
+      "current_token_status": "independent_protocol_token_not_found_in_reviewed_sources",
+      "reason": "The official V12 docs describe a standalone collateralized RFQ protocol, not a packaged receipt of an unrelated platform. Points and generic governance terms do not establish a specific issued token.",
+      "sources": ["https://docs.rysk.finance/getting-started/solution-rysk-v12", "https://docs.rysk.finance/getting-started/protocol-and-product/points", "https://docs.rysk.finance/resources/terms-of-service"],
+      "farm": {
+        "source": "https://docs.rysk.finance/getting-started/solution-rysk-v12",
+        "product": "Rysk V12 fully collateralized option RFQ",
+        "claim": "V12 documents quoted premiums, per-position collateral and physical settlement at expiry.",
+        "access": "Match the V12 deployment, selected network, asset, collateral contract and jurisdiction rules. Do not reuse old pooled-vault instructions.",
+        "entry": "Review one unsigned RFQ and write out both expiry outcomes. Record collateral, strike, expiry, premium and whether an early unwind quote exists.",
+        "monitor": "Track the selected position terms and collateral currency. Monitor the expiry and settlement status separately from changes in the quoted premium.",
+        "exit": "Confirm what asset will be delivered or returned at expiry. Stop if you cannot bear assignment, collateral being unavailable until expiry or a deficient exit quote.",
+        "holding": "Collateral is locked for a position whose terms are set by its quote. Do not assume an early exit.",
+        "risk": "Assignment, option exposure and smart-contract risk can materially change asset recovery. Premium is not guaranteed profit."
+      }
+    },
+    "sentora-curator": {
+      "decision": "accepted",
+      "family": "sentora",
+      "current_token_status": "independent_protocol_token_not_found_in_reviewed_sources",
+      "reason": "Sentora identifies its deployed Morpho vault family on chains including Tempo. Morpho and the settlement assets are host or underlying tokens. The reviewed disclosures do not identify a separate Sentora protocol token.",
+      "sources": ["https://sentora.com/research/articles/sentora-launches-morpho-ousd-vault-on-tempo", "https://sentora.com/legal/terms-of-use", "https://docs.morpho.org/learn/concepts/curator/"],
+      "farm": {
+        "source": "https://sentora.com/research/articles/sentora-launches-morpho-ousd-vault-on-tempo",
+        "product": "Sentora-managed Morpho OUSD vault · Tempo",
+        "claim": "The curator identifies this vault, network and OUSD underlying; Morpho documents curator roles and controls.",
+        "access": "Match the host vault, curator, Tempo chain and the Open USD contract. Check terms and withdrawal gating on the exact position.",
+        "entry": "Preview OUSD shares and compare available liquidity against the selected vault allocations. Read actual fees and caps from the host listing.",
+        "monitor": "Track collateral and venue concentration, caps, allocation changes and withdrawable OUSD.",
+        "exit": "Confirm whether liquidity suffices for the intended share redemption and whether the resulting OUSD can be exited separately.",
+        "risk": "Host-protocol and curator controls, issuer liquidity and credit concentration all matter. Curated TVL can overlap the underlying markets."
+      }
+    },
+    "vfat.io": {
+      "decision": "accepted",
+      "family": "vfat",
+      "current_token_status": "independent_protocol_token_not_found_in_reviewed_sources",
+      "reason": "Current vfat documentation identifies Sickle deployments and the strategies it executes. This supports a distinct aggregation protocol rather than only an analytics front end. Reward assets belong to underlying venues.",
+      "sources": ["https://vfat.io/docs", "https://docs.vfat.io/sickle/", "https://vfat.io/docs/deposits", "https://docs.vfat.io/automation/harvest/"],
+      "farm": {
+        "source": "https://vfat.io/docs/deposits",
+        "product": "vfat Sickle-managed LP position · supported EVM chain",
+        "claim": "vfat documents direct deposit or LP import, partial withdrawal and full exit, plus optional separately priced auto-harvest.",
+        "access": "Match the Sickle deployment, pool, token pair and gauge on one chosen chain. Review wallet authorization and underlying venue restrictions.",
+        "entry": "Compare LP import with a new deposit preview. Record the input tokens, quoted output, range, slippage and whether any automation is enabled.",
+        "monitor": "Use the position view to check liquidity, active range and underlying rewards separately. Record fees by transaction and avoid repeated actions without a position-management need.",
+        "exit": "Compare a partial Withdraw with full Exit. Check whether the quote pays the underlying tokens, an LP token or an NFT, and stop if slippage or liquidity is unacceptable.",
+        "risk": "Underlying protocol, Sickle permissions, pool price movements, slippage and automation can change exit value.",
+        "fees": [{ "label": "Optional auto-harvest", "min": 1.2, "max": 1.2, "unit": "%", "status": "verified", "basis": "Published rate applies to harvested rewards when enabled. Excludes user transaction costs.", "source": "https://docs.vfat.io/automation/harvest/" }]
+      }
+    },
+    "pangolins": {
+      "decision": "accepted",
+      "family": "pangolins",
+      "current_token_status": "independent_protocol_token_not_found_in_reviewed_sources",
+      "reason": "Pangolins and Morpho identify the same Base USDC vault and curator. This resolves the earlier advisory-only exclusion. The reviewed disclosures identify the host and vault shares without a separate Pangolins token.",
+      "sources": ["https://pangolins.io/monitoring/", "https://app.morpho.org/base/vault/0x1401d1271C47648AC70cBcdfA3776D4A87CE006B/pangolins-usdc"],
+      "farm": {
+        "source": "https://app.morpho.org/base/vault/0x1401d1271C47648AC70cBcdfA3776D4A87CE006B/pangolins-usdc",
+        "product": "Pangolins USDC · Morpho on Base",
+        "claim": "Both sites identify vault 0x1401d1271C47648AC70cBcdfA3776D4A87CE006B; the host shows a 10% performance fee and underlying allocation.",
+        "access": "Match the Base vault, curator, canonical USDC and ETH for gas. Verify use restrictions and the exact vault status.",
+        "entry": "Preview USDC supply and record the share quote, fee basis and current allocation. Check whether the largest collateral market dominates exposure.",
+        "monitor": "Track cbBTC market exposure, host market utilization, risk notices and the vault's current withdrawable liquidity.",
+        "exit": "Preview redemption for the intended USDC amount. Stop if the curator, contract, asset or withdrawable liquidity cannot be confirmed.",
+        "risk": "Utilization, loss in the underlying collateral market and curator controls may affect redemption.",
+        "scenario": true,
+        "fees": [{ "label": "Named vault performance fee", "min": 10, "max": 10, "unit": "%", "status": "verified", "basis": "Published rate for this specific Base vault. Actual charge depends on performance; total fees remain unknown." }]
+      }
+    },
+    "aera-v2": {
+      "decision": "excluded", "current_token_status": "same_family_older_version",
+      "reason": "Aera documents V2 and V3 as versions within its treasury-vault family. Only V3 is used to represent this family.",
+      "sources": ["https://docs.aera.finance/"]
+    },
+    "loopscale-curation": {
+      "decision": "excluded", "current_token_status": "same_lending_family",
+      "reason": "The Earn Vault guide shows that curation and vault positions use Loopscale Markets; a distinct protocol entry would double-count the family.",
+      "sources": ["https://docs.loopscale.com/using-loopscale/earn"]
+    },
+    "aegis-yusd": {
+      "decision": "excluded", "current_token_status": "governance_token_documented_launch_unconfirmed",
+      "reason": "Aegis separately documents YUSD as a strategy asset and $AEG as DAO governance. Do not read null snapshot fields as a clean token status. Direct mint/redeem also has eligibility and KYC limits.",
+      "sources": ["https://foundation.aegis.im/aegis-dao-guides/openapi", "https://aegis.im/due-diligence"]
+    },
+    "boros": {
+      "decision": "excluded", "current_token_status": "existing_parent_token_product",
+      "reason": "Pendle identifies Boros as its Arbitrum platform. Yield Units are dated position units; the parent PENDLE token has its own documented governance role.",
+      "sources": ["https://docs.pendle.finance/boros-docs/Introduction", "https://docs.pendle.finance/pendle-v2/TermsOfUse"]
+    },
+    "cian-yield-layer": {
+      "decision": "excluded", "current_token_status": "named_protocol_token_planned_issuance_unconfirmed",
+      "reason": "The first-party points documentation states conversion to CIAN tokens. This is a named protocol-token signal separate from Yield Layer receipt assets.",
+      "sources": ["https://docs.cian.app/point-system/cian-voyage-points", "https://docs.cian.app/yieldlayer/for-users-quick-start/core-concepts-and-yield-layer-page-overview"]
+    },
+    "mellow-core": {
+      "decision": "held", "current_token_status": "named_governance_token_proposed_launch_unconfirmed",
+      "reason": "Mellow's proposal to Lido names MLW and describes distribution after TGE. Vault receipt units and a future governance token are separate.",
+      "sources": ["https://research.lido.fi/t/mellow-lido-alliance-proposal/7557", "https://docs.mellow.finance/simple-deployments"]
+    },
+    "liminal-basis": {
+      "decision": "held", "current_token_status": "strategy_receipts_documented_snapshot_product_match_unresolved",
+      "reason": "The documented Customized route has closed deposits. The active replacement xTokens and limUSD are product assets. Their relationship to the exact snapshot Basis row has not been resolved strongly enough to promote it.",
+      "sources": ["https://docs.liminal.money/customized/flows", "https://docs.liminal.money/tokenized/intro", "https://docs.liminal.money/tokenized/flows"]
+    },
+    "origami-finance": {
+      "decision": "held", "current_token_status": "external_assets_and_receipts_documented_parent_scope_unresolved",
+      "reason": "Docs distinguish leveraged vault shares and external incentives. Exact independence from the TempleDAO-operated repository and overlapping leveraged strategies was not resolved.",
+      "sources": ["https://docs.origami.finance/the-second-fold-v2/how-does-a-leveraged-origami-vault-work", "https://github.com/TempleDAO/origami-public/blob/main/docs/README.md"]
+    },
+    "decibel": {
+      "decision": "held", "current_token_status": "named_dcbl_in_official_terms_issuance_unconfirmed",
+      "reason": "Aptos DLP is a liquidity receipt. The listed terms separately name DCBL in the reward framework. Trading and issuance of that named asset were not established in this review.",
+      "sources": ["https://app.decibel.trade/announcements", "https://decibel.trade/terms-of-service"]
+    },
+    "extended-perps": {
+      "decision": "held", "current_token_status": "receipt_and_possible_later_distribution",
+      "reason": "XVS is a deposit share and current points are separate. The official program discusses how points may be considered for future benefit or distribution. The current independent token status remains uncertain.",
+      "sources": ["https://docs.extended.exchange/extended-resources/vault", "https://docs.extended.exchange/extended-resources/points-program.md"]
+    },
+    "ultrayield-curator": {
+      "decision": "held", "current_token_status": "curator_and_vault_overlap_unresolved",
+      "reason": "The provider combines curation and vault infrastructure. No independent mapping of the curation TVL to the issuer vault branch was verified.",
+      "sources": ["https://preview.ultrayield.app/"]
+    },
+    "ultrayield-vaults": {
+      "decision": "held", "current_token_status": "vault_shares_documented_independent_scope_unresolved",
+      "reason": "A term-vault agreement was available, but the exact live subscription and redemption route and separation from the curator row were not established.",
+      "sources": ["https://ultrayield.app/vaults/ultrayield-eth", "https://preview.ultrayield.app/static/ultrayield-eth-v2/token_purchase_agreement.pdf"]
+    },
+    "xion-finance": {
+      "decision": "excluded", "current_token_status": "first_party_token_contract_documented",
+      "reason": "Official Xion Finance docs show XGT contracts for this older finance deployment. This is distinct from the similarly named XION chain.",
+      "sources": ["https://xionwiki.gitbook.io/xion.finance/faq/smart-contracts", "https://xionwiki.gitbook.io/xion.finance/faq/whitepaper-and-tokenomics"]
+    },
+    "tempo-stablecoin-dex": {
+      "decision": "excluded", "current_token_status": "chain_native_feature_no_independent_launch_scope",
+      "reason": "The integration documentation describes the stablecoin DEX as built into Tempo itself. It does not identify an independent protocol suitable for a separate launch estimate.",
+      "sources": ["https://blog.uniswap.org/uniswap-is-live-on-tempo"]
+    },
+    "3f": {
+      "decision": "held", "current_token_status": "exact_live_interface_and_token_scope_unverified",
+      "reason": "The independent Grunt audit describes the leverage product and its asynchronous fund flows. A current official user-facing deployment and exit route were not verified.",
+      "sources": ["https://reports.chainsecurity.com/3F/ChainSecurity_3F_Grunt_Audit.pdf"]
+    },
+    "project-0": {
+      "decision": "held", "current_token_status": "older_marginfi_program_relationship",
+      "reason": "The official mainnet address list identifies the older mrgnLend program among the Project 0 deployment. A separate tokenless launch scope for this row versus marginfi lending is unresolved.",
+      "sources": ["https://docs.marginfi.com/protocol-overview/program-addresses"]
+    },
+    "marginfi-lending": {
+      "decision": "held", "current_token_status": "same_program_family_scope_unresolved",
+      "reason": "The Project 0 official address list directly records the Marginfi V2 program. Both rows are held while product TVL overlap and separate launch scope remain unverified.",
+      "sources": ["https://docs.marginfi.com/protocol-overview/program-addresses"]
+    }
+  }
+}

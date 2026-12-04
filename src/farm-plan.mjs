@@ -19,10 +19,11 @@ function quote({ label, min, max, unit }) {
 }
 
 export function buildFarmPlan(protocol, evidence) {
-  const route = routeReview.routes[protocol.slug];
+  const route = evidence.farm_route ?? routeReview.routes[protocol.slug];
   const quality = evidence.evidence_quality ?? evidence.verification_status;
   const fresh = Boolean(route && !route.unconfirmed);
-  const sources = [...new Set([...(evidence.sources ?? []), ...(route ? [route.source, ...(route.sources ?? [])] : [])])];
+  const routeSources = route ? [...new Set([route.source, ...(route.sources ?? [])])] : [];
+  const sources = [...new Set([...(evidence.sources ?? []), ...routeSources])];
   const level = route?.unconfirmed ? 'unconfirmed'
     : !sources.length || ['C', 'unverified'].includes(quality) ? 'research_required'
       : fresh ? route.scope_only ? 'scope_rechecked' : 'workflow_rechecked' : 'prior_source_review';
@@ -52,7 +53,7 @@ export function buildFarmPlan(protocol, evidence) {
   };
   const minimum = route?.minimum ?? unknownMoney;
   const gas = readOnly ? noGas : route?.gas ? { ...route.gas, status: 'estimated' } : unknownGas;
-  const charges = (route?.fees ?? []).map((fee) => ({ ...fee, source: route.source }));
+  const charges = (route?.fees ?? []).map((fee) => ({ ...fee, source: fee.source ?? route.source }));
   const otherFees = readOnly ? noSpend : { ...unknownFees,
     basis: [charges.map((fee) => `${quote(fee)} (${fee.status})`).join(' · '), route?.reserve, unknownFees.basis].filter(Boolean).join(' '),
   };
@@ -72,7 +73,7 @@ export function buildFarmPlan(protocol, evidence) {
       other_fees: costStep && position ? otherFees : stage === 'exit' && position ? unknownFees : noSpend,
       cost_evidence: costStep ? costEvidence : [],
       holding_or_lock: stage === 'exit' ? holding : null, risk, exit_condition: exit,
-      evidence_references: route?.source ? [route.source, ...(route.sources ?? [])] : sources.slice(0, 1),
+      evidence_references: routeSources.length ? routeSources : sources.slice(0, 1),
       evidence_status: level,
     });
   }
@@ -104,10 +105,10 @@ export function buildFarmPlan(protocol, evidence) {
     eligibility: prerequisites, exit_conditions: exit, stop_conditions: stop, risk,
     evidence_status: level, source_references: sources,
     source_review: {
-      attempted_at: route ? routeReview.reviewed_at : null,
-      checked_at: fresh ? routeReview.reviewed_at : null,
+      attempted_at: route ? route.reviewed_at ?? routeReview.reviewed_at : null,
+      checked_at: fresh ? route.reviewed_at ?? routeReview.reviewed_at : null,
       prior_checked_at: sources.length ? evidence.verification_date ?? null : null,
-      checked_sources: fresh ? [route.source, ...(route.sources ?? [])] : [],
+      checked_sources: fresh ? routeSources : [],
       claim: route?.claim ?? null,
     },
     steps,

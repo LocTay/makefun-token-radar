@@ -1,4 +1,5 @@
 import { buildFarmPlan } from './farm-plan.mjs';
+import { discoveryEntries } from './discovery.mjs';
 
 const MAX_USD = 100_000_000_000_000;
 const OUTSIDER_ROWS = 60;
@@ -110,12 +111,26 @@ export function selectCandidates(snapshot, intelligence, candidateReview, policy
   return { selected, selectionRows, promotedRows, outsiderCoreCount: outsiderCore.length, eligibleOutsiderCount: outsiderCandidates.length };
 }
 
-export function buildBoard(snapshot, intelligence, candidateReview, policy, researchData) {
+export function buildBoard(snapshot, intelligence, candidateReview, policy, researchData, discovery = { reviews: {} }) {
   const chosen = selectCandidates(snapshot, intelligence, candidateReview, policy);
-  const researchBySlug = researchData.protocols;
+  chosen.baselineRanks = chosen.selected.slice().sort((a, b) =>
+    b.candidate.estimated_token_valuation_usd - a.candidate.estimated_token_valuation_usd ||
+    cmpSlug(a.protocol.slug, b.protocol.slug)).map(({ protocol }) => protocol.slug);
+  const additions = discoveryEntries(snapshot, discovery, chosen.selected, candidateReview);
+  chosen.discoveredRows = additions.map(({ slug, family, reason, held_out_family_slugs }) => ({
+    slug, family, reason, held_out_family_slugs, decision: 'accepted_after_stage7c_evidence_review',
+  }));
+  const discoveryResearch = new Map(additions.map(({ slug, research }) => [slug, research]));
+  const predicted = new Map(intelligence.candidates.map((row) => [row.slug, row]));
+  const protocols = new Map(snapshot.protocols.map((protocol) => [protocol.slug, protocol]));
+  const discovered = additions.map(({ slug }) => {
+    const candidate = predicted.get(slug);
+    if (!candidate) throw new Error(`missing discovery valuation: ${slug}`);
+    return { protocol: protocols.get(slug), candidate };
+  });
   const farmPlans = new Map();
-  const rows = chosen.selected.map(({ protocol, candidate }) => {
-    const research = researchBySlug[protocol.slug] ?? fallbackResearch(protocol);
+  const rows = [...chosen.selected, ...discovered].map(({ protocol, candidate }) => {
+    const research = discoveryResearch.get(protocol.slug) ?? researchData.protocols[protocol.slug] ?? fallbackResearch(protocol);
     const plan = buildFarmPlan(protocol, { ...research, verification_date: research.verification_date ?? researchData.verification_date });
     farmPlans.set(protocol.slug, plan);
     return {
@@ -141,13 +156,14 @@ export function buildBoard(snapshot, intelligence, candidateReview, policy, rese
   rows.forEach((row, index) => { row.rank = index + 1; });
   const issue = validateBoard(snapshot, rows);
   if (issue) throw new Error(`official board validation failed: ${issue}`);
-  return { rows, selection: chosen, farmPlans };
+  return { rows, selection: chosen, farmPlans, discoveryResearch };
 }
 
 export function buildDashboardData(snapshot, intelligence, board, researchData, policy = {}) {
   const bySlug = new Map(intelligence.candidates.map((row) => [row.slug, row]));
   const snapshotBySlug = new Map(snapshot.protocols.map((row) => [row.slug, row]));
   const promotedBySlug = new Map((policy.promoted_ambiguous_outsiders ?? []).map((row) => [row.slug, row]));
+  const discoveries = new Map(board.selection.discoveredRows.map((row) => [row.slug, row]));
   return {
     schema: 'tokenscope/dashboard-data/v1',
     snapshot: { ...intelligence.snapshot, floor_usd: snapshot.floor_usd },
@@ -161,7 +177,7 @@ export function buildDashboardData(snapshot, intelligence, board, researchData, 
     filters: { categories: [...new Set(board.rows.map((row) => row.category).filter(Boolean))].sort(), chains: [...new Set(board.rows.flatMap((row) => row.chains))].sort() },
     rows: board.rows.map((row) => {
       const model = bySlug.get(row.slug);
-      const research = researchData.protocols[row.slug] ?? fallbackResearch({ slug: row.slug, name: row.name, category: row.category, chains: row.chains });
+      const research = board.discoveryResearch.get(row.slug) ?? researchData.protocols[row.slug] ?? fallbackResearch(row);
       const promotion = promotedBySlug.get(row.slug);
       return {
         ...row,
@@ -185,7 +201,7 @@ export function buildDashboardData(snapshot, intelligence, board, researchData, 
           decision: 'promoted_ambiguous_family_representative',
           reason: promotion.reason,
           held_out_family_slugs: promotion.held_out_family_slugs ?? [],
-        } : model.candidate_evidence,
+        } : discoveries.get(row.slug) ?? model.candidate_evidence,
         data_completeness: model.data_completeness,
         evidence: {
           quality: research.evidence_quality ?? research.verification_status ?? 'unverified',

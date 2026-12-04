@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bootDashboard } from '../test-support/dashboard-harness.mjs';
 import { snapshotTokenStatus } from '../src/snapshot-audit.mjs';
 import { fitModelB } from '../src/models.mjs';
+import { discoveryEntries } from '../src/discovery.mjs';
 
 const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const mainPath = join(repoRoot, 'main.ts');
@@ -38,6 +39,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
     'data.js', 'snapshot-audit.json', 'dashboard/index.html', 'dashboard/app.js', 'dashboard/app.css', 'dashboard/research.js', 'dashboard/audit.js', 'dashboard/simulator.js', 'dashboard/z-data.js', 'dossier.json',
     'screenshots/01-board.png', 'screenshots/02-detail.png', 'screenshots/03-filtered.png',
     'farm-evidence.json', 'farm-coverage.json', 'farm-cost-audit.json',
+    'candidate-screening.json', 'accepted-candidates.json', 'excluded-candidates.json', 'token-status-audit.json', 'ranking-changes.json',
   ];
   for (const file of files) assert.deepEqual(readFileSync(join(outputDirs[0], file)), readFileSync(join(outputDirs[1], file)), `${file} must be byte-identical`);
 
@@ -49,17 +51,26 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   const farmEvidence = JSON.parse(readFileSync(join(outputDirs[0], 'farm-evidence.json'), 'utf8'));
   const farmCoverage = JSON.parse(readFileSync(join(outputDirs[0], 'farm-coverage.json'), 'utf8'));
   const farmCosts = JSON.parse(readFileSync(join(outputDirs[0], 'farm-cost-audit.json'), 'utf8'));
+  const readDiscovery = (name) => JSON.parse(readFileSync(join(outputDirs[0], name + '.json'), 'utf8'));
+  const accepted = readDiscovery('accepted-candidates').rows;
+  const screened = readDiscovery('candidate-screening');
+  const excluded = readDiscovery('excluded-candidates').rows;
+  const currentStatus = readDiscovery('token-status-audit');
+  const rankings = readDiscovery('ranking-changes');
+  const discovered = new Set(accepted.map((row) => row.slug));
+  const total = 100 + discovered.size;
   const policy = JSON.parse(readFileSync(join(repoRoot, 'data', 'selection-policy.json'), 'utf8'));
   const exclusionEvidence = JSON.parse(readFileSync(join(repoRoot, 'data', 'exclusion-evidence.json'), 'utf8')).protocols;
   const snapshot = JSON.parse(readFileSync(snapshotPath, 'utf8'));
   const candidates = new Map(JSON.parse(readFileSync(join(outputDirs[0], 'intelligence.json'), 'utf8')).candidates.map((row) => [row.slug, row]));
   const expectedFields = ['rank', 'slug', 'name', 'category', 'chains', 'tvl_usd', 'change_7d', 'mcap_usd', 'listed_at', 'gecko_id', 'symbol', 'token_status', 'age_days', 'implied_value_usd', 'model', 'farm_steps'];
 
-  assert.equal(board.length, 100);
-  assert.equal(new Set(board.map((row) => row.slug)).size, 100);
-  assert.deepEqual(board.map((row) => row.rank), Array.from({ length: 100 }, (_, index) => index + 1));
+  assert.equal(discovered.size, 6);
+  assert.equal(board.length, total);
+  assert.equal(new Set(board.map((row) => row.slug)).size, total);
+  assert.deepEqual(board.map((row) => row.rank), Array.from({ length: total }, (_, index) => index + 1));
   assert.equal(board.filter((row) => snapshot.watchlist.includes(row.slug)).length, 40);
-  assert.equal(board.filter((row) => !snapshot.watchlist.includes(row.slug)).length, 60);
+  assert.equal(board.filter((row) => !snapshot.watchlist.includes(row.slug)).length, 60 + discovered.size);
   assert.deepEqual(board[0] && Object.keys(board[0]), expectedFields);
   for (const row of board) {
     assert(snapshot.protocols.some((protocol) => protocol.slug === row.slug), `${row.slug} must be in the snapshot`);
@@ -71,10 +82,10 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   for (let index = 1; index < board.length; index++) assert(board[index - 1].implied_value_usd >= board[index].implied_value_usd);
   assert(board[0].implied_value_usd > board.at(-1).implied_value_usd);
   assert.equal(selection.outsider_core_reviewed, 100);
-  assert.equal(selection.outsider_selected, 60);
-  assert.equal(selection.outsider_excluded_by_policy, 42);
-  assert.equal(selection.outsider_eligible_after_policy, 60);
-  assert.equal(selection.ambiguous_stage2_rows_held, 25);
+  assert.equal(selection.outsider_selected, 60 + discovered.size);
+  assert.equal(selection.outsider_excluded_by_policy, 40);
+  assert.equal(selection.outsider_eligible_after_policy, 60 + discovered.size);
+  assert.equal(selection.ambiguous_stage2_rows_held, 23);
   assert.deepEqual(selection.promoted_ambiguous_outsiders.map((row) => row.slug), ['exponent-yield-exchange', 'felix-cdp']);
   assert.equal(selection.outsider_decisions.find((row) => row.slug === 'monarq').decision, 'excluded_after_evidence_review');
   assert.equal(policy.exclusions.length, 42);
@@ -123,7 +134,7 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   for (const { slug, board_rank } of audit.watchlist) assert.equal(board_rank, ranks.get(slug));
   assert.match(dashboard['kit-coverage'].textContent, /40\/40.*0 missing/);
   assert.equal(dashboard['kit-watchlist'].children.length, 40);
-  assert.match(dashboard['replay-metrics'].textContent, /100\/100 browser recalculations/);
+  assert(dashboard['replay-metrics'].textContent.includes(`${total}/${total} browser recalculations`));
   assert.match(dashboard['replay-result'].textContent, /Exact match/);
   dashboard['audit-status'].value = 'all'; dashboard['audit-status'].dispatch('change');
   assert.equal(dashboard['audit-rows'].children.length, 758);
@@ -135,14 +146,14 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   const fitted = fitModelB(snapshot.protocols.filter((row) => row.mcap_usd > 0 && (row.gecko_id !== null || row.symbol !== null)), snapshot.as_of);
   const sparse = { ...protocols.get(board[0].slug), listed_at: null, change_7d: null, category: 'Unseen category', chains: [] };
   assert.equal(model.calculate(sparse, snapshot.as_of, sidecar.valuation.parameters).log, fitted.predict(sparse).log_value);
-  assert.equal(dashboard.total.textContent, '100');
-  assert.equal(dashboard.rows.children.length, 100);
+  assert.equal(dashboard.total.textContent, String(total));
+  assert.equal(dashboard.rows.children.length, total);
   assert.equal(dashboard['top-chart'].children.length, 10);
   assert.equal(dashboard['top-name'].textContent, board[0].name);
   dashboard.watch.value = 'mandatory_watchlist'; dashboard.watch.dispatch('change');
   assert.equal(dashboard.rows.children.length, 40);
   dashboard.watch.value = 'screened_outsider'; dashboard.watch.dispatch('change');
-  assert.equal(dashboard.rows.children.length, 60);
+  assert.equal(dashboard.rows.children.length, 60 + discovered.size);
   dashboard.reset.click();
   dashboard.search.value = sidecar.rows[0].slug; dashboard.search.dispatch('input');
   assert.equal(dashboard.rows.children.length, 1);
@@ -152,8 +163,15 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   assert.equal(sidecar.rows.every((row) => row.token_issuance_probability === null && row.airdrop_profit_estimate_usd === null), true);
   assert.equal(new Set(board.map((row) => JSON.stringify(row.farm_steps))).size, board.length);
   assert(new Set(board.map((row) => row.farm_steps.length)).size > 1);
-  const unchanged = board.map(({ farm_steps, ...row }) => row);
-  assert.equal(createHash('sha256').update(JSON.stringify(unchanged)).digest('hex'), '1fdf6e9bbe4c9f636eff180f27699b991db37b2044f6bc58fcb6f7d583382a04');
+  const digest = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const unchanged = board.filter((r) => !discovered.has(r.slug)).map(({ rank, farm_steps, ...row }) => row);
+  assert.equal(digest(unchanged), '347183eb749bae0081d06e8f457ee323164476360e1ccb78c78af5c16243c759');
+  const valuation = sidecar.rows.filter((row) => !discovered.has(row.slug))
+    .map(({ slug, implied_value_usd, valuation_range_usd, valuation_drivers, model_confidence }) =>
+      ({ slug, implied_value_usd, valuation_range_usd, valuation_drivers, model_confidence }));
+  assert.equal(digest(valuation), 'f4c5b3a08119a3b33ea83f0ba6622eb5260e08019865fef653aeef8be8619b8c');
+  assert.equal(digest(sidecar.valuation.parameters), 'c03526083040cbc66c6525097906ad1cb53d47fd01f4e12450b4909221614de4');
+  assert.equal(digest(sidecar.valuation.validation), '91d4cea13b34ced25103d6b4cce29dc6d0dafabe26de12daa11c70baedc7f9ac');
   for (const row of sidecar.rows) {
     const plan = row.farm_plan;
     assert.equal(plan.hands_on_minutes, plan.steps.reduce((sum, step) => sum + step.minutes, 0));
@@ -185,10 +203,10 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
       assert(peer.mcap_usd > 0);
     }
   }
-  assert.equal(sidecar.rows.find((row) => row.slug === 'nonce-capital').evidence.quality, 'C');
+  assert.equal(sidecar.rows.find((row) => row.slug === 'nonce-capital').evidence.quality, 'B');
   assert.deepEqual(farmEvidence.rows.map((row) => row.slug), board.map((row) => row.slug));
   assert.deepEqual(farmCosts.rows.map((row) => row.slug), board.map((row) => row.slug));
-  assert.equal(farmCoverage.all.protocols, 100);
+  assert.equal(farmCoverage.all.protocols, total);
   assert.equal(farmCoverage.watchlist.protocols, 40);
   assert.equal(farmCoverage.top_twenty.protocols, 20);
   assert.equal(farmCoverage.all.rechecked_directly, farmEvidence.rows.filter((row) => row.checked_at).length);
@@ -208,6 +226,24 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   }
   assert(farmCosts.counts.steps_with_verified_cost > 0);
   assert(farmCosts.counts.steps_with_estimated_cost > 0);
+  assert.equal(screened.screened, 658);
+  assert.equal(screened.rows.length, accepted.length + excluded.length);
+  assert.equal(new Set(screened.rows.map((row) => row.slug)).size, screened.screened);
+  assert.equal(currentStatus.rows.length, 758);
+  assert.equal(rankings.rows.filter((row) => row.prior_rank !== null).length, 100);
+  assert.deepEqual(rankings.top_10.entered, ['sentora-curator']);
+  assert.deepEqual(rankings.top_20.entered, ['sentora-curator']);
+  for (const row of accepted) {
+    assert.equal(row.snapshot_token_status, 'no_token_recorded');
+    assert.equal(row.rank, ranks.get(row.slug));
+    assert(row.sources.length > 1 && row.reviewed_at);
+    const plan = sidecar.rows.find((r) => r.slug === row.slug).farm_plan;
+    assert.equal(plan.evidence_status, 'workflow_rechecked');
+    assert.equal(plan.total_fees.amount, null);
+    assert(row.held_family_slugs.every((slug) => !ranks.has(slug)));
+  }
+  assert(excluded.every((row) => !ranks.has(row.slug)));
+  assert.equal(currentStatus.rows.find((row) => row.slug === 'decibel').current_status, 'named_dcbl_in_official_terms_issuance_unconfirmed');
   assert(statSync(join(outputDirs[0], 'board.json')).size <= 8 * 1024 * 1024);
 });
 
@@ -230,8 +266,9 @@ test('documented fee examples separate principal, gas, fees and unknowns', async
   assert.match(symbiotic.steps.at(-1).holding_or_lock, /vault epochs/);
   assert.equal(symbiotic.capital.amount, null);
   const axis = make('axis');
-  assert.equal(axis.evidence_status, 'unconfirmed');
-  assert.equal(axis.source_review.checked_at, null);
+  assert.equal(axis.evidence_status, 'scope_rechecked');
+  assert.equal(axis.readiness, 'conditional_review');
+  assert.match(axis.holding_period, /seven-day/);
   const nuva = make('nuva');
   assert.deepEqual([nuva.minimum.amount, nuva.minimum.unit, nuva.minimum.status], [1, 'USDC', 'verified']);
   assert(nuva.source_review.checked_sources.includes(nuva.minimum.source));
@@ -241,6 +278,20 @@ test('documented fee examples separate principal, gas, fees and unknowns', async
   assert.deepEqual(unpublished.source_references, []);
   assert.equal(unpublished.capital.amount, 0);
   assert.match(unpublished.holding_period, /read-only/);
+});
+
+test('discovery rejects a positively identified token and two promotions from one family', () => {
+  const { reviews } = JSON.parse(readFileSync(join(repoRoot, 'data', 'protocol-discovery.json'), 'utf8'));
+  const slugs = ['sentora-curator', 'pangolins'];
+  const prototypes = slugs.map((slug) => ({ slug, mcap_usd: null, gecko_id: null, symbol: null }));
+  const candidateReview = { rows: slugs.map((slug) => ({ slug, official_rule_signals: [] })) };
+  const run = (protocols, direct) => discoveryEntries({ protocols }, { reviewed_at: '2026-12-04', reviews: direct }, [], candidateReview);
+  const original = Object.fromEntries(slugs.map((slug) => [slug, reviews[slug]]));
+  assert.equal(run(prototypes, original).length, 2);
+  assert.throws(() => run([{ ...prototypes[0], gecko_id: 'token' }, prototypes[1]], original), /eligibility/);
+  assert.throws(() => run(prototypes, {
+    ...original, 'pangolins': { ...original.pangolins, family: original['sentora-curator'].family },
+  }), /eligibility/);
 });
 
 test('token status separates priced, identified without price, absent and conflicting records', () => {

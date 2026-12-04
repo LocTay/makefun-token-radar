@@ -28,11 +28,12 @@
     },
     "axis": {
       "verification_status": "partial",
-      "identity_status": "official_product_material",
+      "identity_status": "official_usdx_issuer_and_basis_strategy",
       "evidence_quality": "B",
-      "product": "Axis basis-trading strategy",
-      "activity": "read the official light paper and inspect funding, basis, venue and liquidation exposures; do not use leverage until liquidation paths are understood",
-      "withdrawal": "confirm strategy-specific exit and settlement terms in the live official interface",
+      "verification_date": "2026-12-04",
+      "product": "Axis liquidity engine · USDx and sUSDx",
+      "activity": "Distinguish eligible primary-market onboarding, Origin Vault and secondary USDx liquidity. Confirm the asset and available route from Axis.",
+      "withdrawal": "Confirm redemption eligibility and whether the selected route exits to USDx or an external settlement asset.",
       "farm_plan_status": "research_only_until_live_terms_checked",
       "token_status": "snapshot token fields null; no current protocol-token conclusion",
       "risks": [
@@ -41,7 +42,9 @@
         "custody_or_venue_risk"
       ],
       "sources": [
-        "https://axisdefi.com/docs/Axis_DeFi_Light_Paper.pdf"
+        "https://axis.to/",
+        "https://www.axis.to/onboard",
+        "https://www.axis.to/insights/Whats-Next-for-USDx-and-Coordinates"
       ],
       "limitations": [
         "The cited light paper is not a live fee or withdrawal schedule."
@@ -471,21 +474,22 @@
       ]
     },
     "nonce-capital": {
-      "verification_status": "unverified",
-      "identity_status": "snapshot_identity_only_first_party_docs_not_located",
-      "evidence_quality": "C",
-      "product": "Snapshot category Risk Curators; exact first-party product documentation was not confirmed.",
-      "activity": "Research only: identify a first-party Nonce Capital domain and verify the specific third-party vaults it curates; do not treat a partner vault as a Nonce deposit product.",
-      "withdrawal": "Not applicable until an underlying vault is identified; follow that vault's own redemption terms.",
-      "farm_plan_status": "research_only_first_party_identity_unconfirmed",
+      "verification_status": "partial",
+      "identity_status": "host_confirmed_etherfi_liquid_curator",
+      "evidence_quality": "B",
+      "verification_date": "2026-12-04",
+      "product": "Nonce Capital curation for ether.fi Liquid on Veda infrastructure",
+      "activity": "Match an eligible ether.fi Liquid vault and deployment to the Nonce curator role reported by Veda before reviewing access, asset and allocation.",
+      "withdrawal": "Review the exact host vault's exit and liquidity terms. A curator listing is not a separate deposit route.",
+      "farm_plan_status": "research_only_until_live_terms_checked",
       "token_status": "Snapshot token fields null; current native-token status unverified.",
       "risks": [
-        "identity_and_product_mapping_unverified",
+        "specific_vault_access_unverified",
         "underlying_vault_and_liquidity_risk"
       ],
-      "sources": [],
+      "sources": ["https://veda.tech/ecosystem/nonce-capital"],
       "limitations": [
-        "Nonce Capital is mandatory on the watchlist. No first-party source URL was confirmed, so no transaction route is proposed."
+        "Veda confirms the curation relationship. No universal retail access or withdrawal terms are inferred."
       ]
     },
     "onre": {
