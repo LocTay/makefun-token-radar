@@ -46,6 +46,8 @@ Tests cover snapshot and board validation, watchlist coverage, offline byte-for-
 
 ## Method and limits
 
-Implied value estimates hypothetical token market capitalization using a fixed snapshot. Model validation uses cross-sectional out-of-fold tests because the snapshot has no time series. First-party research checked after the snapshot informs identity, board inclusion and farm evidence. Stage 7C preserves the snapshot features, Model B parameters, calibration and valuations of the original 100 rows. Ranks can move when a newly qualified protocol enters the board.
+Implied value estimates hypothetical token market capitalization using a fixed snapshot. Model validation uses cross-sectional out-of-fold tests because the snapshot has no time series. The empirical envelope spans about 37.25× on either side. Category transfer covered 112 of 128 comparables (87.5%) at 90% nominal coverage. Accuracy at token launch remains untested. First-party research checked after the snapshot informs identity, board inclusion and farm evidence. Stage 7C preserves the snapshot features, Model B parameters, calibration and valuations of the original 100 rows. Ranks can move when a newly qualified protocol enters the board.
 
 See [model validation](docs/MODEL_VALIDATION.md), [candidate selection](docs/CANDIDATE_SELECTION.md), [farm research](docs/FARM_RESEARCH.md), [protocol verification](docs/PROTOCOL_VERIFICATION.md), [source registry](docs/SOURCE_REGISTRY.md) and [validation checklist](docs/VALIDATION_CHECKLIST.md).
+
+The [V3 final audit](docs/STAGE7E_FINAL_AUDIT.md) records Kit verification, reproducibility, the dossier and the outstanding transcript requirement.
