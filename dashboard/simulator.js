@@ -5,7 +5,6 @@
     minutes: ['Hands-on time (min)', 1e7], rate: ['Annual opportunity rate (%)', 100],
     reward: ['Hypothetical reward (USD)', 1e9], loss: ['Principal loss (%)', 100],
   };
-  const labels = { documented_path: 'Documented path', conditional_review: 'Conditional review', research_required: 'Research required' };
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   const scenarios = [['Conservative', 1.25, .5, 1.5], ['Base', 1, 1, 1], ['Optimistic', .75, 1.5, .5]];
   const saved = new Map();
@@ -59,8 +58,8 @@
     const plan = row.farm_plan;
     const content = node('div');
     const quote = plan.gas.min === null ? 'Unknown' : `${plan.gas.min}–${plan.gas.max} ${plan.gas.unit}`;
-    content.append(node('p', `${labels[plan.readiness]} · Gas evidence: ${quote}. ${plan.gas.basis}`, 'note'),
-      node('p', 'Enter USD assumptions for entry and exit. Use 0 only for costs that do not apply. This simulation gives no forecast or odds.', 'note'));
+    content.append(node('p', `${readiness[plan.readiness]} · Gas ${quote}. ${plan.gas.basis}`, 'note'),
+      node('p', 'Use USD for entry and exit. Enter 0 only for costs that do not apply. Results describe a scenario.', 'note'));
     const form = node('div', undefined, 'sim-inputs');
     const output = node('div'); output.id = 'sim-output';
     output.setAttribute('aria-live', 'polite');
@@ -118,7 +117,7 @@
       fill(values);
     }), button('Load illustration', () => fill({ capital: 100, days: 30, gas: 1, bridge: 1, trade: 1, minutes: 45, rate: 5, reward: 10, loss: 2 })),
     button('Reset Scenario', () => { capital.value = ''; fill({}); }));
-    content.append(form, actions, node('small', 'Farm Plan imports estimated planning minutes and optional hypothetical USD capital. Enter fees, duration and rewards separately. The illustration uses example inputs.'), help, output);
+    content.append(form, actions, node('small', 'Use Farm Plan imports estimated minutes and optional hypothetical capital. Enter fees, duration and rewards separately.'), help, output);
     fill(saved.get(row.slug) ?? {});
     const panel = card(`Farm Simulator · ${row.name}`, content, true); panel.id = 'farm-simulator';
     return panel;

@@ -5,6 +5,7 @@ const rows = data.rows.map((row) => ({ ...row, watchlist_status: row.watchlist_s
 const bySlug = new Map(rows.map((row) => [row.slug, row]));
 const filterIds = ['search', 'category', 'chain', 'watch', 'sort', 'evidence', 'farm', 'value-min', 'value-max', 'tvl-min', 'tvl-max'];
 const readiness = { documented_path: 'Documented path', conditional_review: 'Conditional review', research_required: 'Research required' };
+const driverLabels = { log_TVL: 'TVL scale', '7d_growth_transform': '7d growth', protocol_age: 'Protocol age', chain_breadth: 'Chain breadth', category_effect: 'Category effect', '7d_growth_transform_missing_indicator': 'Growth missingness', protocol_age_missing_indicator: 'Age missingness' };
 let filteredRows = rows;
 let comparisonSlugs = [];
 let selectedSlug = null;
@@ -26,10 +27,16 @@ function button(text, action, className) {
   return element;
 }
 
-function list(values) {
-  const ul = node('ul');
-  for (const value of values) ul.append(node('li', value));
-  return ul;
+function jump(label, id) {
+  const link = node('a', label);
+  link.href = '#' + id;
+  return link;
+}
+
+function list(values, className) {
+  const items = node(className ? 'ol' : 'ul', undefined, className);
+  items.append(...values.map((value) => node('li', value)));
+  return items;
 }
 
 function card(title, content, wide = false) {
@@ -47,6 +54,11 @@ function badge(row) {
 function focusSection(section, heading) {
   section.scrollIntoView({ behavior: 'auto', block: 'start' });
   heading.focus({ preventScroll: true });
+}
+
+function detailButton(label, row) {
+  const open = button(label, () => { detailTrigger = open; showDetail(row); });
+  return open;
 }
 
 function rangeGraphic(row, axis, labels = false) {
@@ -125,7 +137,6 @@ function renderTable() {
     const tvl = node('td', R.money(row.tvl_usd), 'money');
     tvl.append(node('span', `${R.percent(row.change_7d)} · 7d`, `sub ${row.change_7d < 0 ? 'negative' : row.change_7d > 0 ? 'positive' : ''}`));
     const value = node('td', R.money(row.implied_value_usd), 'value');
-    value.append(node('span', 'Hypothetical token MCAP', 'sub'));
     const evidence = node('td');
     evidence.append(badge(row));
     if (row.watchlist_status === 'mandatory_watchlist') evidence.append(node('span', 'WATCHLIST', 'sub'));
@@ -142,7 +153,7 @@ function renderTable() {
     compareInputs.set(row.slug, checkbox);
     compare.append(checkbox);
     const action = node('td');
-    const open = button('Details', () => { detailTrigger = open; showDetail(row); });
+    const open = detailButton('Details', row);
     open.setAttribute('aria-label', `View details for ${row.name}`);
     action.append(open);
     tr.append(node('td', String(row.rank).padStart(2, '0'), 'rank'), identity, category, tvl, value, evidence, compare, action);
@@ -158,7 +169,7 @@ function renderChart() {
   const content = document.createDocumentFragment();
   for (const row of top) {
     const line = node('div', undefined, 'chart-row');
-    const open = button(row.name, () => { detailTrigger = open; showDetail(row); });
+    const open = detailButton(row.name, row);
     line.append(open, rangeGraphic(row, axis), node('b', R.shortMoney(row.implied_value_usd)));
     content.append(line);
   }
@@ -179,7 +190,7 @@ function renderSelection(message = '') {
   });
   $('selection-chips').replaceChildren(...chips);
   const hidden = comparisonSlugs.filter((slug) => !filteredRows.some((row) => row.slug === slug)).length;
-  $('selection-status').textContent = message || (hidden ? `${hidden} selected protocol(s) are outside these filters. Your comparison is preserved.` : 'Choose 2–3 protocols using the Compare column.');
+  $('selection-status').textContent = message || (hidden ? `${hidden} selected protocols outside these filters.` : 'Compare 2–3 protocols.');
 }
 
 function changeSelection(slug, checked) {
@@ -194,7 +205,7 @@ function changeSelection(slug, checked) {
 function renderComparison() {
   const selected = comparisonSlugs.map((slug) => bySlug.get(slug));
   if (selected.length < 2) {
-    $('comparison-content').replaceChildren(node('p', 'Choose at least two protocols in the explorer to compare their valuations, evidence and risk.', 'empty'));
+    $('comparison-content').replaceChildren(node('p', 'Select at least two protocols.', 'empty'));
     return;
   }
   const table = node('table', undefined, 'compare-table');
@@ -232,9 +243,9 @@ function renderComparison() {
   const scroll = node('div', undefined, 'table-wrap');
   scroll.tabIndex = 0;
   scroll.setAttribute('role', 'region');
-  scroll.setAttribute('aria-label', 'Protocol comparison; horizontal scrolling available');
+  scroll.setAttribute('aria-label', 'Protocol comparison');
   scroll.append(table);
-  $('comparison-content').replaceChildren(scroll, node('p', 'Ranges share one log USD axis. Risk notes are qualitative; no safety score or reward ranking is inferred.', 'note'));
+  $('comparison-content').replaceChildren(scroll, node('p', 'Ranges share a log USD axis. Risk notes are qualitative.', 'note'));
 }
 
 function openComparison(trigger) {
@@ -255,7 +266,7 @@ function valuationCard(row) {
   const content = node('div');
   content.append(node('p', R.money(row.implied_value_usd), 'detail-value'), node('p', `TVL ${R.money(row.tvl_usd)} · 7d ${R.percent(row.change_7d)}`, 'note'));
   content.append(rangeGraphic(row, R.rangeAxis([row]), true));
-  content.append(node('p', 'Full empirical OOF envelope · logarithmic scale. This is not a guaranteed 90% future interval.', 'note'));
+  content.append(node('p', 'Empirical holdout envelope · log USD.', 'note'));
   const confidence = row.model_confidence ?? {};
   const facts = node('dl', undefined, 'facts');
   for (const [label, value] of [
@@ -264,13 +275,12 @@ function valuationCard(row) {
     ['Missing core fields', (confidence.missing_core_features ?? []).join(', ') || 'None recorded'],
     ['Model A/B log gap', Number.isFinite(confidence.model_disagreement_abs_log) ? confidence.model_disagreement_abs_log.toFixed(3) : 'Not reported'],
   ]) { const fact = node('div'); fact.append(node('dt', label), node('dd', value)); facts.append(fact); }
-  content.append(facts, node('p', 'Few same-category peers and model disagreement limit comparability. No revenue, supply or tokenomics is modeled.', 'note'));
+  content.append(facts);
   return card('Valuation & uncertainty', content);
 }
 
 function driversCard(row) {
   const content = node('div');
-  const labels = { log_TVL: 'TVL scale', '7d_growth_transform': '7d growth', protocol_age: 'Protocol age', chain_breadth: 'Chain breadth', category_effect: 'Category effect', '7d_growth_transform_missing_indicator': 'Growth missingness', protocol_age_missing_indicator: 'Age missingness' };
   const contributions = R.driverRows(row);
   const magnitude = Math.max(.01, ...contributions.map((item) => Math.abs(item.value)));
   const drivers = node('div', undefined, 'drivers');
@@ -282,30 +292,28 @@ function driversCard(row) {
     bar.style.left = `${item.value < 0 ? 50 - width : 50}%`;
     bar.style.width = `${width}%`;
     track.append(bar);
-    line.append(node('span', labels[item.name] || R.words(item.name)), track, node('b', `${item.value > 0 ? '+' : ''}${item.value.toFixed(3)}`));
+    line.append(node('span', driverLabels[item.name] || R.words(item.name)), track, node('b', `${item.value > 0 ? '+' : ''}${item.value.toFixed(3)}`));
     drivers.append(line);
   }
   const intercept = row.valuation_drivers?.find((item) => item.driver === 'model_intercept');
-  content.append(node('p', 'Signed log(MCAP) contributions from the fitted baseline, on a shared scale.', 'note'), drivers);
+  content.append(node('p', 'Signed log(MCAP) contributions, not causal impacts.', 'note'), drivers);
   if (intercept) content.append(node('p', `Model baseline: ${intercept.log_contribution.toFixed(3)} log USD.`, 'note'));
-  content.append(node('p', 'Missingness has separate terms. Contributions are not causal impacts or returns.', 'note'));
   return card('Valuation drivers', content);
 }
 
 function peersCard(row) {
   const peers = row.comparable_protocols ?? {};
   const content = node('div');
-  content.append(node('p', peers.selection_method || 'Same-category snapshot peers selected by the existing feature-distance ordering.', 'note'));
+  content.append(node('p', peers.selection_method || 'Same-category peers ordered by feature distance.', 'note'));
   if (!peers.slugs?.length) {
-    content.append(node('p', 'No same-category training peer. Model B uses its pooled fit.'));
+    content.append(node('p', 'No same-category peer. Model B pools categories.'));
   } else if (!peers.details?.length) {
-    content.append(node('p', peers.slugs.join(', ')), node('p', 'Peer metrics are not included in this data export.', 'note'));
+    content.append(node('p', peers.slugs.join(', ')));
   } else {
     content.append(dataTable(['Comparable', 'Category', 'TVL', 'Token MCAP', '7d TVL'], peers.details.map((p) => [
       `${p.name} · ${p.slug}`, p.category, R.money(p.tvl_usd), R.money(p.mcap_usd), R.percent(p.change_7d),
     ]), 'peer-table'));
   }
-  content.append(node('p', 'Ranking uses TVL, chain breadth, growth and age. Token economics may differ.', 'note'));
   return card('Comparable context · snapshot facts', content, true);
 }
 
@@ -315,21 +323,20 @@ function roadmapCard(row) {
   if (!plan) return card('Farm roadmap', list(row.farm_steps), true);
   const { gas, other_fees: fees, total_fees: total } = plan;
   const amount = ({ amount, unit }) => amount === null ? 'Unknown' : `${amount} ${unit}`;
-  const simulate = node('a', 'Open Farm Simulator'); simulate.href = '#farm-simulator';
-  content.append(node('span', readiness[plan.readiness], 'pill'), node('p', plan.product), simulate);
+  const status = plan.readiness === 'documented_path' ? 'verified' : plan.readiness === 'conditional_review' ? 'partial' : 'unverified';
+  content.append(node('span', readiness[plan.readiness], `pill ${status}`), node('p', plan.product), jump('Open Farm Simulator', 'farm-simulator'));
   const layout = node('div', undefined, 'detail-grid');
   const facts = node('dl', undefined, 'facts');
   for (const [label, value, note] of [
-    ['Capital scenario', plan.capital_scenarios.map((x) => `${x.label} ${amount(x)}`).join(' · ') || amount(plan.capital), plan.capital.basis],
+    ['Capital scenario', plan.capital_scenarios.map(({ amount }) => amount).join(' / ') || amount(plan.capital), plan.capital.basis],
     ['Product minimum', amount(plan.minimum), plan.minimum.basis],
     ['Capital at risk', plan.capital_scenarios.length ? 'Up to the chosen principal' : amount(plan.capital_at_risk), plan.capital_at_risk.basis],
     ['Recoverable principal', amount(plan.recoverable_capital), plan.recoverable_capital.basis],
     ['Estimated gas', gas.min === null ? 'Unknown' : `${gas.min}–${gas.max} ${gas.unit}`, gas.basis],
     ['Other fees', amount(fees), fees.basis],
-    ['Total assumed fees', amount(total), 'Principal and refundable reserves are separate.'],
+    [total.status === 'read_only' ? 'Read-only fees' : 'Total fees', amount(total)],
     ['Hands-on time', `${plan.hands_on_minutes} min`, plan.time_basis],
-    ['Eligibility', plan.eligibility], ['Holding period', plan.holding_period],
-    ['Position risk', plan.risk], ['Exit', plan.exit_conditions], ['Stop', plan.stop_conditions],
+    ['Holding period', plan.holding_period], ['Position risk', plan.risk],
     ['Evidence', R.words(plan.evidence_status), plan.source_review?.checked_at || plan.source_review?.prior_checked_at],
   ]) {
     const fact = node('div');
@@ -339,16 +346,26 @@ function roadmapCard(row) {
   }
   const flow = node('div');
   const timeline = node('ol', undefined, 'timeline');
-  plan.steps.forEach(({ title, text, minutes, phase, stage }) => {
+  const sources = plan.source_references;
+  const budgetSources = [plan.minimum.source, ...plan.cost_evidence.map(({ source }) => source)];
+  for (const { title, text, minutes, phase, stage, evidence_references: refs } of plan.steps) {
     const item = node('li');
-    item.append(node('small', `${R.words(stage)} · ${minutes} min · ${phase === 'conditional' ? 'Conditional preview' : 'Read-only check'}`),
-      node('h4', title), node('p', text));
+    const primary = refs.find((url) => text.endsWith(` Source: ${url}.`));
+    const cited = primary ? [primary] : stage === 'budget' ? budgetSources : refs;
+    const meta = node('small', `${minutes} min · ${phase === 'conditional' ? 'Conditional preview' : 'Read-only check'}`);
+    for (const url of new Set(cited)) {
+      const i = sources.indexOf(url) + 1;
+      if (i) meta.append(jump(` [${i}]`, `farm-source-${i}`));
+    }
+    item.append(node('h4', title), node('p', primary ? text.replace(` Source: ${primary}.`, '') : text), meta);
     timeline.append(item);
-  });
+  }
   flow.append(timeline, node('h4', 'Source references'));
   if (plan.source_review?.claim) flow.append(node('p', plan.source_review.claim, 'note'));
-  flow.append(list(plan.source_references.length ? plan.source_references : ['First-party source required']));
-  layout.append(facts, flow); content.append(layout);
+  const references = list(sources, 'note source-list');
+  Array.from(references.children).forEach((item, i) => { item.id = `farm-source-${i + 1}`; });
+  flow.append(sources.length ? references : node('p', 'First-party source required', 'note'));
+  layout.append(flow, facts); content.append(layout);
   const panel = card(`Farm roadmap · ${row.name}`, content, true);
   panel.id = 'farm-roadmap';
   return panel;
@@ -358,7 +375,7 @@ function evidenceCard(row) {
   const content = node('div');
   const evidence = row.evidence ?? {};
   content.append(badge(row), node('p', `${R.words(evidence.protocol_identity)} · reviewed ${evidence.verification_date || 'date not reported'}`, 'note'));
-  if (evidence.product) content.append(node('p', row.farm_plan?.product ?? evidence.product));
+  if (!row.farm_plan && evidence.product) content.append(node('p', evidence.product));
   content.append(node('p', evidence.token_metadata_status || 'Current token status not established.'));
   content.append(list((evidence.data_limitations ?? []).map(R.words)));
   content.append(list((evidence.risks ?? []).map(R.words)));
@@ -371,7 +388,12 @@ function showDetail(row, focus = true) {
   const head = node('div', undefined, 'detail-top');
   const identity = node('div');
   const title = node('h2', row.name); title.tabIndex = -1;
-  identity.append(node('p', `PROTOCOL DOSSIER / RANK ${row.rank}`, 'eyebrow'), title, node('p', `${row.category || 'Uncategorized'} · ${row.chains.join(', ')}`, 'note'));
+  identity.append(title, node('p', `Rank ${row.rank} · ${row.category || 'Uncategorized'} · ${row.chains.join(', ')}`, 'note'));
+  const range = row.valuation_range_usd;
+  const drivers = R.driverRows(row).sort((a, b) => Math.abs(b.value) - Math.abs(a.value)).slice(0, 2);
+  identity.append(node('p', `Implied MCAP ${R.money(row.implied_value_usd)} · ${range ? `range ${R.money(range.lower)}–${R.money(range.upper)}` : 'range unknown'}`, 'value'));
+  if (drivers.length) identity.append(node('small', 'Leading drivers (log USD) · ' +
+    drivers.map(({ name, value }) => `${driverLabels[name] || R.words(name)} ${value.toFixed(3)}`).join(' · ')));
   const actions = node('div', undefined, 'actions');
   const chosen = comparisonSlugs.includes(row.slug);
   const compare = button(chosen ? 'Remove from comparison' : 'Add to comparison', () => {
@@ -379,10 +401,8 @@ function showDetail(row, focus = true) {
     $('detail').querySelector('h2').focus({ preventScroll: true });
   });
   compare.disabled = !chosen && comparisonSlugs.length >= 3;
-  const farm = node('a', 'Farm roadmap'); farm.href = '#farm-roadmap';
   if (row.farm_plan) {
-    const sim = node('a', 'Farm Simulator'); sim.href = '#farm-simulator';
-    actions.append(farm, sim);
+    actions.append(jump('Farm roadmap', 'farm-roadmap'), jump('Farm Simulator', 'farm-simulator'));
   }
   actions.append(compare, button('Close dossier', () => closeDetail(true)));
   head.append(identity, actions);
@@ -424,7 +444,7 @@ $('coverage-label').textContent = `${allStats.watchlist} watchlist · ${rows.len
 $('snapshot-label').textContent = `OFFLINE SNAPSHOT · ${data.snapshot?.as_of || 'DATE NOT REPORTED'}`;
 $('sample-count').textContent = data.valuation?.validation?.loo_residual_count ?? 'Not reported';
 const q90 = data.valuation?.validation?.loo_abs_log_error_q90;
-if (Number.isFinite(q90)) $('error-factor').textContent = `≈ ${Math.exp(q90).toFixed(1)}× each side`;
+if (Number.isFinite(q90)) $('error-factor').textContent = `≈ ${Math.exp(q90).toFixed(2)}× each side`;
 for (const id of filterIds) $(id).addEventListener(id === 'search' || id.includes('-') ? 'input' : 'change', render);
 $('reset').addEventListener('click', () => {
   for (const id of filterIds) $(id).value = id === 'sort' ? 'rank' : '';

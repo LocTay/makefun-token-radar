@@ -15,27 +15,27 @@
   </header>
   <main>
     <section class="hero">
-      <div><h1>DeFi <em>Launch Intelligence</em></h1><p class="lede">Explore hypothetical valuations, evidence and farm scenarios across the frozen snapshot.</p></div>
-      <div class="hero-stat"><span>PROTOCOLS IN SCOPE</span><b id="total">—</b><small id="coverage-label">Snapshot-based research</small></div>
+      <h1>DeFi <em>Launch Intelligence</em></h1>
+      <div class="hero-stat"><b id="total">—</b><span>ranked protocols</span><small id="coverage-label"></small></div>
     </section>
     <section class="summary" aria-label="Research overview">
       <article><span>HIGHEST IMPLIED MCAP</span><b id="top-value">—</b><small id="top-name">—</small></article>
-      <article><span>VALUATION MODEL</span><b>Huber + ridge</b><small>Hypothetical token market cap</small></article>
+      <article><span>MODEL B</span><b>Huber + ridge</b><small><a href="#model-replay">Research across 10 models</a></small></article>
       <article><span>CALIBRATION SAMPLE</span><b id="sample-count">—</b><small>Cross-sectional, out of fold</small></article>
-      <article><span>ERROR ENVELOPE</span><b id="error-factor">Wide ranges</b><small>Not guaranteed future coverage</small></article>
+      <article><span>ERROR ENVELOPE</span><b id="error-factor">Wide ranges</b><small>87.5% category transfer · 90% nominal</small></article>
     </section>
     <section id="comparison" class="panel comparison" aria-labelledby="comparison-title" hidden>
-      <div class="section-head"><div><p class="eyebrow">SIDE BY SIDE</p><h2 id="comparison-title" tabindex="-1">Protocol comparison</h2></div><button id="compare-close" type="button">Close comparison</button></div>
-      <p class="note">Select up to three protocols in the explorer.</p>
+      <div class="section-head"><h2 id="comparison-title" tabindex="-1">Protocol comparison</h2><button id="compare-close" type="button">Close comparison</button></div>
       <div id="comparison-content"></div>
     </section>
     <section id="detail" class="panel detail" aria-label="Protocol research dossier" hidden></section>
     <section id="radar" class="panel" aria-labelledby="explorer-title">
-      <div class="section-head"><div><p class="eyebrow">OPPORTUNITY EXPLORER</p><h2 id="explorer-title">Pre-token Radar</h2></div><span class="count" id="shown" role="status" aria-live="polite"></span></div>
+      <div class="section-head"><h2 id="explorer-title">Pre-token Radar</h2><span class="count" id="shown" role="status" aria-live="polite"></span></div>
       <p id="kit-coverage" class="value"></p>
+      <p class="note"><span id="token-summary"></span> <a href="#token-records">Token audit</a></p>
       <details><summary>Required Kit slugs and board ranks</summary><p id="kit-snapshot" class="note"></p><ul id="kit-watchlist" class="watchlist-proof"></ul></details>
       <div class="controls">
-        <label class="search-field">Search<input id="search" type="search" placeholder="Protocol, category or blockchain"></label>
+        <label>Search<input id="search" type="search" placeholder="Protocol, category or chain"></label>
         <label>Category<select id="category"><option value="">All categories</option></select></label>
         <label>Blockchain<select id="chain"><option value="">All blockchains</option></select></label>
         <label>Source verification<select id="evidence"><option value="">All evidence</option><option value="verified">Verified sources</option><option value="partial">Partial evidence</option><option value="unverified">Unverified</option></select></label>
@@ -50,22 +50,22 @@
       </div>
       <p id="filter-error" class="error" role="alert" hidden></p>
       <p id="filter-summary"></p>
-      <details class="breakdowns"><summary>Category &amp; blockchain distribution</summary><p class="note">Counts reflect the filtered set. A protocol can belong to several chains; chain counts overlap.</p><div class="breakdown-grid"><div><h3>By category</h3><div id="category-stats"></div></div><div><h3>By blockchain</h3><div id="chain-stats"></div></div></div></details>
+      <details class="breakdowns"><summary>Category &amp; blockchain distribution</summary><p class="note">Chain counts overlap.</p><div class="breakdown-grid"><div><h3>By category</h3><div id="category-stats"></div></div><div><h3>By blockchain</h3><div id="chain-stats"></div></div></div></details>
       <div class="compare-tray"><div><strong id="compare-count">0 / 3 selected</strong><div id="selection-chips" class="chips"></div></div><div class="actions"><button id="compare-open" class="primary" type="button" disabled>Compare selected</button><button id="compare-clear" type="button" disabled>Clear selection</button></div></div>
       <p id="selection-status" class="note" role="status" aria-live="polite"></p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Protocol results">
         <table class="radar-table"><thead><tr><th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Category / chain</th><th scope="col">TVL / 7d</th><th scope="col">Implied MCAP</th><th scope="col">Sources</th><th scope="col">Compare</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead><tbody id="rows"></tbody></table>
       </div>
-      <div id="empty" class="empty" hidden>No protocols match. Widen the ranges or reset your filters.</div>
+      <div id="empty" class="empty" hidden>No matches. Widen or reset the filters.</div>
     </section>
     <section class="panel" aria-labelledby="chart-title">
-      <div class="section-head"><div><p class="eyebrow">VALUATION INTELLIGENCE</p><h2 id="chart-title">Point estimates in context</h2></div><span class="count">Top 10 of filtered results</span></div>
+      <div class="section-head"><h2 id="chart-title">Point estimates in context</h2><span class="count">Top 10 of filtered results</span></div>
       <p class="note">Log USD axis. Lines show the empirical error envelope. Diamonds show Model B estimates.</p>
       <div id="chart-axis" class="chart-axis"></div><div id="top-chart" class="top-chart"></div>
     </section>
     <section id="token-records" class="panel" aria-labelledby="records-title">
       <h2 id="records-title">Recorded Tokens &amp; Snapshot Audit</h2>
-      <p class="note">Positive cap plus an identifier counts as priced. CoinGecko ID with null cap counts as recorded without a price. Partial or conflicting evidence is uncertain. Status is frozen to the snapshot.</p>
+      <p class="note">Priced requires positive cap and an identifier. A CoinGecko ID with null cap counts as unpriced. Partial or conflicting evidence stays uncertain.</p>
       <p id="token-totals"></p>
       <details><summary>How all protocols were classified</summary><ul id="audit-groups"></ul></details>
       <div class="actions audit-controls"><label>Token status<select id="audit-status"></select></label><label>Protocol or slug<input id="audit-query" type="search"></label></div>
@@ -73,22 +73,30 @@
       <div class="table-wrap" tabindex="0" role="region" aria-label="Snapshot audit results"><table class="audit-table"><thead><tr><th scope="col">Protocol</th><th scope="col">Token evidence</th><th scope="col">Snapshot MCAP</th><th scope="col">Board disposition and reason</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
     </section>
     <section id="model-replay" class="panel" aria-labelledby="replay-title">
-      <h2 id="replay-title">Reproduce Model B</h2>
+      <h2 id="replay-title">Model B research &amp; replay</h2>
       <p id="replay-metrics"></p>
-      <p class="note">Huber IRLS with ridge. Cross-sectional holdouts use the frozen sample. Error envelopes do not guarantee future coverage.</p>
+      <h3>Model B vs Elastic Net</h3>
+      <ul id="study-results">
+        <li>LOO log MAE 1.6416 vs 1.6724 · Spearman 0.3286 vs 0.3204</li>
+        <li>Grouped log MAE 1.6772 vs 1.6738 · LOCO macro log MAE 1.7707 vs 1.7683</li>
+      </ul>
+      <p>B led on LOO and averaged 1.6965 log MAE vs 1.7048 across the three tests. Elastic Net's category-holdout gains fell short of the replacement thresholds.</p>
+      <p class="note">LOO holds out one protocol. LOCO holds out one category and weights categories equally. Grouped CV keeps categories intact (3 repeats × 5 folds).</p>
+      <p>On the 100-row 7A board, Elastic Net shared 7/10 and 19/20 of B's top ranks. Across 15 B refits, overlap was 7–10 of 10 and 13–20 of 20.</p>
+      <p class="note">×37.25 each side. At 90% nominal, category transfer covered 112/128 (87.5%). This cross-sectional study leaves accuracy at launch untested.</p>
       <p><code>log(MCAP) = Σ coefficient × feature</code>. Clamp the log prediction to the USD bounds, exponentiate, then round to whole dollars.</p>
-      <p class="note">Standardize by training mean and scale after ln(TVL), asinh(7d growth / 10), ln(1 + age days), or ln(1 + chain count). Impute transformed growth by mean and age by median, with missing indicators. One-hot encoding omits the baseline and pools rare or unseen categories.</p>
+      <p class="note">Transform with ln(TVL), asinh(7d growth / 10), ln(1 + age days) and ln(1 + chain count), then standardize. Impute transformed growth by mean and age by median with missing flags. One-hot encode categories, omitting the baseline and pooling rare or unseen categories.</p>
       <div class="actions audit-controls"><label>Ranked protocol<select id="replay-protocol"></select></label></div>
       <p id="replay-result" class="value" role="status"></p>
       <details><summary>Full fitted coefficients and protocol inputs</summary><p id="replay-inputs" class="note"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Model coefficients"><table class="audit-table"><thead><tr><th scope="col">Feature</th><th scope="col">Training mean / scale</th><th scope="col">Coefficient</th><th scope="col">Transformed input</th><th scope="col">Contribution</th></tr></thead><tbody id="replay-terms"></tbody></table></div></details>
     </section>
     <section id="method" class="method">
       <h2>Research limits</h2>
-      <p>Valuation is conditional market cap. The model excludes issuance odds, revenue and tokenomics. Ranges use the 90th-percentile holdout log error, widened for sparse categories where applicable. Peer examples contextualize the fitted estimate. No temporal backtest was performed.</p>
-      <p class="note">Farm readiness describes documented evidence. Verify deployment, access, costs and exit before any use.</p>
+      <p>Valuation estimates hypothetical market cap. The model excludes issuance odds, revenue and tokenomics. Ranges use the 90th-percentile holdout log error, widened for sparse categories where applicable.</p>
+      <p class="note">Farm readiness covers documentation. Verify live access, fees and exit before use.</p>
     </section>
   </main>
-  <footer><strong>TokenScope</strong><span>OFFLINE RESEARCH · NO LIVE PRICES</span></footer>
+  <footer><strong>TokenScope</strong><span>OFFLINE RESEARCH</span></footer>
   <script src="z-data.js"></script><script src="research.js"></script><script src="app.js"></script><script src="audit.js"></script><script src="simulator.js"></script>
 </body>
 </html>

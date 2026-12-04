@@ -39,19 +39,19 @@ input[type=checkbox] { min-height: 0; width: 1.1rem; height: 1.1rem; accent-colo
 nav a { text-decoration: none; color: var(--light); }
 .snapshot { margin-left: auto; color: var(--mint); }
 .hero, .section-head, .compare-tray, footer { justify-content: space-between; }
-.hero { min-height: 12rem; padding-block: 1.5rem; }
+.hero { padding-block: 1.35rem; }
 .hero-stat { border-left: 2px solid var(--mint); padding-left: 1rem; }
-.hero-stat b { display: block; font-size: 2.5rem; color: var(--mint); }
+.hero-stat b { margin-right: .4rem; font-size: 2rem; color: var(--mint); }
+.hero-stat small { display: block; }
 h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; margin: .25rem 0; }
 h2 { font-size: 1.6rem; margin: 0; }
 h3, h4 { margin: 0 0 .3rem; }
 h1 em, h2 em { color: var(--mint); font-style: normal; }
 p { margin: .4rem 0 .65rem; }
-.lede { max-width: 42rem; }
-.note, .sub, .rank, .count, small, legend, dt, .lede { color: var(--muted); }
-.note, .sub, .snapshot, small, .eyebrow { font-size: .85rem; }
+.note, .sub, .rank, .count, small, legend, dt { color: var(--muted); }
+.note, .sub, .snapshot, small { font-size: .85rem; }
 .sub, .summary small { display: block; }
-.eyebrow, th { letter-spacing: .055em; }
+th { letter-spacing: .035em; }
 .summary, .detail-grid, .breakdown-grid, .controls, .facts { display: grid; gap: .7rem; }
 .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 1rem; }
 .summary article, .panel, .detail-card { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem; }
@@ -105,9 +105,9 @@ td { overflow-wrap: anywhere; }
 .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 dt { font-size: .85rem; }
 dd { margin: 0; }
-.timeline { padding-left: 1.5rem; }
-.timeline li { padding: .65rem; border-top: 1px solid var(--line); }
-#farm-roadmap { overflow-wrap: anywhere; }
+.timeline, .source-list { padding-left: 1.4rem; }
+.timeline li { padding: .4rem .4rem .55rem; border-top: 1px solid var(--line); }
+.timeline p { margin: 0; }
 #farm-roadmap .facts { align-content: start; }
 .method { margin-block: 2rem; }
 footer { border-top: 1px solid var(--line); padding-block: 1rem; }

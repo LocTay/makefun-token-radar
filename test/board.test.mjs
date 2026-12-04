@@ -134,6 +134,13 @@ test('official board is schema-shaped, complete, sorted, offline and byte-reprod
   for (const { slug, board_rank } of audit.watchlist) assert.equal(board_rank, ranks.get(slug));
   assert.match(dashboard['kit-coverage'].textContent, /40\/40.*0 missing/);
   assert.equal(dashboard['kit-watchlist'].children.length, 40);
+  const counts = audit.token_counts;
+  assert(dashboard['token-summary'].textContent.includes(`${counts.recorded_market_cap} priced · ${counts.recorded_no_market_cap} unpriced · ${counts.uncertain_token_evidence} uncertain`));
+  const study = dossier.text.match(/<ul id="study-results">([\s\S]+?)<\/ul>/)?.[1];
+  const { loo, category_holdout: holdout } = sidecar.valuation.metrics;
+  for (const value of [loo.mae_log, loo.spearman, holdout.unweighted_category_mean_mae_log]) {
+    assert(study?.includes(value.toFixed(4)));
+  }
   assert(dashboard['replay-metrics'].textContent.includes(`${total}/${total} browser recalculations`));
   assert.match(dashboard['replay-result'].textContent, /Exact match/);
   dashboard['audit-status'].value = 'all'; dashboard['audit-status'].dispatch('change');

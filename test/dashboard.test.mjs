@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { buildFarmPlan } from '../src/farm-plan.mjs';
 import { bootDashboard, bootResearch } from '../test-support/dashboard-harness.mjs';
 
+function find(root, predicate) {
+  if (predicate(root)) return root;
+  return root.children.map((child) => find(child, predicate)).find(Boolean);
+}
+
 function protocol(rank, slug, name, category, chains, tvl, value, watchlist = false) {
   return {
     rank, slug, name, category, chains, tvl_usd: tvl, implied_value_usd: value,
@@ -185,14 +190,19 @@ test('roadmaps distinguish reviewed sources from live verification and Escape re
   assert.match(ui.detail.textContent, /Documented path/);
   assert.match(ui.detail.textContent, /Estimated gasUnknown/);
   assert.match(ui.detail.textContent, /Conditional preview/);
-  assert.match(ui.detail.textContent, /Principal and refundable reserves are separate/);
+  assert.match(ui.detail.textContent, /Keep principal, fees and any refundable reserve separate/);
+  const timeline = find(ui.detail, (element) => element.className === 'timeline');
+  const sourceLink = timeline.children[0].querySelector('a');
+  const reference = find(ui.detail, (element) => '#' + element.id === sourceLink.href);
+  assert.equal(reference.textContent, evidence.sources[0]);
+  assert.match(ui.detail.textContent, /Implied MCAP \$1,000.*range \$500–\$2,000.*TVL scale 1\.200/);
   assert.match(ui.detail.textContent, /not causal impacts/);
   ui.$document.dispatch('keydown', { key: 'Escape' });
   assert.equal(ui.detail.hidden, true);
   assert.equal(ui.$document.activeElement, opener);
   ui.rows.children[1].children.at(-1).children[0].click();
   assert.match(ui.detail.textContent, /Research required/);
-  assert.match(ui.detail.textContent, /Total assumed fees0 USD/);
+  assert.match(ui.detail.textContent, /Read-only fees0 USD/);
   ui.farm.value = 'documented_path'; ui.farm.dispatch('change');
   assert.equal(ui.detail.hidden, true);
   assert.equal(ui.rows.children.length, 1);
@@ -229,10 +239,6 @@ test('simulator preserves protocol inputs, updates live and resets unknown fees 
   data.rows[0].slug = 'byreal';
   data.rows[0].farm_plan = buildFarmPlan(data.rows[0], {});
   const ui = bootDashboard(data);
-  function find(root, predicate) {
-    if (predicate(root)) return root;
-    return root.children.map((child) => find(child, predicate)).find(Boolean);
-  }
   const byId = (id) => find(ui.detail, (el) => el.id === id);
   const byText = (term) => find(ui.detail, (el) => el.tagName === 'BUTTON' && el.textContent === term);
   const open = (index) => ui.rows.children[index].children.at(-1).children[0].click();

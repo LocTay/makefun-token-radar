@@ -61,6 +61,8 @@
   $('kit-snapshot').textContent = `Frozen ${audit.snapshot_as_of} · SHA-256 ${audit.snapshot_sha256}`;
   $('kit-watchlist').append(...audit.watchlist.map((entry) => node('li', `${entry.slug} — rank ${entry.board_rank ?? 'missing'}`)));
   $('token-totals').textContent = Object.entries(statusLabels).map(([key, label]) => `${label}: ${audit.token_counts[key] ?? 0}`).join(' · ');
+  const { recorded_market_cap: priced = 0, recorded_no_market_cap: unpriced = 0, uncertain_token_evidence: uncertain = 0 } = audit.token_counts;
+  $('token-summary').textContent = `Ranked · no token recorded. Separate · ${priced} priced · ${unpriced} unpriced · ${uncertain} uncertain.`;
   $('audit-groups').append(...Object.entries(audit.group_counts).map(([key, count]) => node('li', `${groupLabels[key]}: ${count}`)));
   const status = $('audit-status');
   addOption(status, 'recorded', 'Recorded tokens');
@@ -90,8 +92,7 @@
   const replay = new Map(rows.map((row) => [row.slug, calculate(row, audit.snapshot_as_of, parameters)]));
   const matched = rows.filter((row) => replay.get(row.slug).value === row.implied_value_usd).length;
   const fmt = (n) => Number(n).toPrecision(12);
-  const { loo, category_holdout: holdout } = valuation.metrics;
-  $('replay-metrics').textContent = `${loo.n} training comparables · LOO log MAE ${loo.mae_log.toFixed(3)} · leave-category-out log MAE ${holdout.unweighted_category_mean_mae_log.toFixed(3)} (equal weight per category) · ${matched}/${rows.length} browser recalculations match the board`;
+  $('replay-metrics').textContent = `10 tested models · ${valuation.metrics.loo.n} comparables · ${matched}/${rows.length} browser recalculations match the board`;
   const select = $('replay-protocol');
   for (const row of rows) addOption(select, row.slug, `${row.rank}. ${row.name}`);
   select.value = rows[0].slug;
